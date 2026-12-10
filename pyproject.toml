@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "linkyhub"
+version = "0.1.0"
+description = "Official Linky Hub SDK for Python."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+dependencies = ["urllib3>=2.1,<3", "python-dateutil>=2.8.2", "pydantic>=2", "typing-extensions>=4.7.1"]
+
+[project.urls]
+Homepage = "https://linkyhub.net"
+Documentation = "https://linkyhub.net/docs/calling-the-api"
+Source = "https://github.com/linky-hub/linkyhub-python"
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["linkyhub", "linkyhub_api"]
+
+[tool.hatch.build.targets.sdist]
+include = ["linkyhub", "linkyhub_api", "README.md", "LICENSE"]

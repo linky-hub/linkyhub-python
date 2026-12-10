@@ -1,0 +1,247 @@
+# linkyhub_api.SubscribersApi
+
+All URIs are relative to *https://linkyhub.net/api/v3*
+
+Method | HTTP request | Description
+------------- | ------------- | -------------
+[**subscribers_delete**](SubscribersApi.md#subscribers_delete) | **DELETE** /subscribers/{subscriberId} | Remove someone from the email list.
+[**subscribers_export**](SubscribersApi.md#subscribers_export) | **GET** /subscribers/export | The whole email list as CSV text, oldest first. Paid plans; three a day, shared with the dashboard.
+[**subscribers_list**](SubscribersApi.md#subscribers_list) | **GET** /subscribers | Email subscribers, 50 a page, optionally searched by email or name.
+
+
+# **subscribers_delete**
+> object subscribers_delete(subscriber_id)
+
+Remove someone from the email list.
+
+### Example
+
+* Bearer Authentication (personalKey):
+* OAuth Authentication (atlas):
+
+```python
+import linkyhub_api
+from linkyhub_api.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://linkyhub.net/api/v3
+# See configuration.py for a list of all supported configuration parameters.
+configuration = linkyhub_api.Configuration(
+    host = "https://linkyhub.net/api/v3"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: personalKey
+configuration = linkyhub_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
+
+# Enter a context with an instance of the API client
+with linkyhub_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = linkyhub_api.SubscribersApi(api_client)
+    subscriber_id = 'subscriber_id_example' # str | 
+
+    try:
+        # Remove someone from the email list.
+        api_response = api_instance.subscribers_delete(subscriber_id)
+        print("The response of SubscribersApi->subscribers_delete:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling SubscribersApi->subscribers_delete: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subscriber_id** | **str**|  | 
+
+### Return type
+
+**object**
+
+### Authorization
+
+[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Done. |  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  |
+**0** | An error. |  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **subscribers_export**
+> object subscribers_export()
+
+The whole email list as CSV text, oldest first. Paid plans; three a day, shared with the dashboard.
+
+### Example
+
+* Bearer Authentication (personalKey):
+* OAuth Authentication (atlas):
+
+```python
+import linkyhub_api
+from linkyhub_api.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://linkyhub.net/api/v3
+# See configuration.py for a list of all supported configuration parameters.
+configuration = linkyhub_api.Configuration(
+    host = "https://linkyhub.net/api/v3"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: personalKey
+configuration = linkyhub_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
+
+# Enter a context with an instance of the API client
+with linkyhub_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = linkyhub_api.SubscribersApi(api_client)
+
+    try:
+        # The whole email list as CSV text, oldest first. Paid plans; three a day, shared with the dashboard.
+        api_response = api_instance.subscribers_export()
+        print("The response of SubscribersApi->subscribers_export:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling SubscribersApi->subscribers_export: %s\n" % e)
+```
+
+
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**object**
+
+### Authorization
+
+[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Done. |  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  |
+**0** | An error. |  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **subscribers_list**
+> PagesList200Response subscribers_list(page=page, search=search)
+
+Email subscribers, 50 a page, optionally searched by email or name.
+
+### Example
+
+* Bearer Authentication (personalKey):
+* OAuth Authentication (atlas):
+
+```python
+import linkyhub_api
+from linkyhub_api.models.pages_list200_response import PagesList200Response
+from linkyhub_api.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://linkyhub.net/api/v3
+# See configuration.py for a list of all supported configuration parameters.
+configuration = linkyhub_api.Configuration(
+    host = "https://linkyhub.net/api/v3"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: personalKey
+configuration = linkyhub_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
+
+# Enter a context with an instance of the API client
+with linkyhub_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = linkyhub_api.SubscribersApi(api_client)
+    page = 56 # int |  (optional)
+    search = 'search_example' # str |  (optional)
+
+    try:
+        # Email subscribers, 50 a page, optionally searched by email or name.
+        api_response = api_instance.subscribers_list(page=page, search=search)
+        print("The response of SubscribersApi->subscribers_list:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling SubscribersApi->subscribers_list: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **page** | **int**|  | [optional] 
+ **search** | **str**|  | [optional] 
+
+### Return type
+
+[**PagesList200Response**](PagesList200Response.md)
+
+### Authorization
+
+[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Done. |  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  |
+**0** | An error. |  * RateLimit-Limit - Requests allowed in the current window. <br>  * RateLimit-Remaining - Requests left in the current window. <br>  * RateLimit-Reset - Seconds until the window resets. <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
