@@ -1,0 +1,22 @@
+name: Release
+# Push a tag like v0.1.0 (matching pyproject version) to publish to PyPI.
+on:
+  push:
+    tags: ["v*"]
+jobs:
+  pypi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e '.[test]' build twine
+      - run: pytest -q
+      - name: Check tag matches version
+        run: test "v$(python -c 'import linkyhub;print(linkyhub.__version__)')" = "$GITHUB_REF_NAME"
+      - run: python -m build
+      - run: twine upload dist/*
+        env:
+          TWINE_USERNAME: __token__
+          TWINE_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}
