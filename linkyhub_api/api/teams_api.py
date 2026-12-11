@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from pydantic import Field
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 from typing_extensions import Annotated
 from linkyhub_api.models.pages_list200_response import PagesList200Response
 from linkyhub_api.models.teams_branding_update_request import TeamsBrandingUpdateRequest
@@ -308,6 +308,7 @@ class TeamsApi:
         self,
         team_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         teams_branding_update_request: TeamsBrandingUpdateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -328,6 +329,8 @@ class TeamsApi:
         :type team_id: str
         :param teams_branding_update_request: (required)
         :type teams_branding_update_request: TeamsBrandingUpdateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -353,6 +356,7 @@ class TeamsApi:
         _param = self._teams_branding_update_serialize(
             team_id=team_id,
             teams_branding_update_request=teams_branding_update_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -378,6 +382,7 @@ class TeamsApi:
         self,
         team_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         teams_branding_update_request: TeamsBrandingUpdateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -398,6 +403,8 @@ class TeamsApi:
         :type team_id: str
         :param teams_branding_update_request: (required)
         :type teams_branding_update_request: TeamsBrandingUpdateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -423,6 +430,7 @@ class TeamsApi:
         _param = self._teams_branding_update_serialize(
             team_id=team_id,
             teams_branding_update_request=teams_branding_update_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -448,6 +456,7 @@ class TeamsApi:
         self,
         team_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         teams_branding_update_request: TeamsBrandingUpdateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -468,6 +477,8 @@ class TeamsApi:
         :type team_id: str
         :param teams_branding_update_request: (required)
         :type teams_branding_update_request: TeamsBrandingUpdateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -493,6 +504,7 @@ class TeamsApi:
         _param = self._teams_branding_update_serialize(
             team_id=team_id,
             teams_branding_update_request=teams_branding_update_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -513,6 +525,7 @@ class TeamsApi:
         self,
         team_id,
         teams_branding_update_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -538,6 +551,8 @@ class TeamsApi:
             _path_params['teamId'] = team_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if teams_branding_update_request is not None:
@@ -594,6 +609,7 @@ class TeamsApi:
     def teams_create(
         self,
         teams_create_request: TeamsCreateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -612,6 +628,8 @@ class TeamsApi:
 
         :param teams_create_request: (required)
         :type teams_create_request: TeamsCreateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -636,6 +654,7 @@ class TeamsApi:
 
         _param = self._teams_create_serialize(
             teams_create_request=teams_create_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -660,6 +679,7 @@ class TeamsApi:
     def teams_create_with_http_info(
         self,
         teams_create_request: TeamsCreateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -678,6 +698,8 @@ class TeamsApi:
 
         :param teams_create_request: (required)
         :type teams_create_request: TeamsCreateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -702,6 +724,7 @@ class TeamsApi:
 
         _param = self._teams_create_serialize(
             teams_create_request=teams_create_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -726,6 +749,7 @@ class TeamsApi:
     def teams_create_without_preload_content(
         self,
         teams_create_request: TeamsCreateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -744,6 +768,8 @@ class TeamsApi:
 
         :param teams_create_request: (required)
         :type teams_create_request: TeamsCreateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -768,6 +794,7 @@ class TeamsApi:
 
         _param = self._teams_create_serialize(
             teams_create_request=teams_create_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -787,6 +814,7 @@ class TeamsApi:
     def _teams_create_serialize(
         self,
         teams_create_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -810,6 +838,8 @@ class TeamsApi:
         # process the path parameters
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if teams_create_request is not None:
@@ -866,6 +896,7 @@ class TeamsApi:
     def teams_delete(
         self,
         team_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -884,6 +915,8 @@ class TeamsApi:
 
         :param team_id: (required)
         :type team_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -908,6 +941,7 @@ class TeamsApi:
 
         _param = self._teams_delete_serialize(
             team_id=team_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -932,6 +966,7 @@ class TeamsApi:
     def teams_delete_with_http_info(
         self,
         team_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -950,6 +985,8 @@ class TeamsApi:
 
         :param team_id: (required)
         :type team_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -974,6 +1011,7 @@ class TeamsApi:
 
         _param = self._teams_delete_serialize(
             team_id=team_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -998,6 +1036,7 @@ class TeamsApi:
     def teams_delete_without_preload_content(
         self,
         team_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1016,6 +1055,8 @@ class TeamsApi:
 
         :param team_id: (required)
         :type team_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1040,6 +1081,7 @@ class TeamsApi:
 
         _param = self._teams_delete_serialize(
             team_id=team_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1059,6 +1101,7 @@ class TeamsApi:
     def _teams_delete_serialize(
         self,
         team_id,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -1084,6 +1127,8 @@ class TeamsApi:
             _path_params['teamId'] = team_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
 
@@ -1385,6 +1430,7 @@ class TeamsApi:
         self,
         team_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         teams_invites_create_request: TeamsInvitesCreateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1405,6 +1451,8 @@ class TeamsApi:
         :type team_id: str
         :param teams_invites_create_request: (required)
         :type teams_invites_create_request: TeamsInvitesCreateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1430,6 +1478,7 @@ class TeamsApi:
         _param = self._teams_invites_create_serialize(
             team_id=team_id,
             teams_invites_create_request=teams_invites_create_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1455,6 +1504,7 @@ class TeamsApi:
         self,
         team_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         teams_invites_create_request: TeamsInvitesCreateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1475,6 +1525,8 @@ class TeamsApi:
         :type team_id: str
         :param teams_invites_create_request: (required)
         :type teams_invites_create_request: TeamsInvitesCreateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1500,6 +1552,7 @@ class TeamsApi:
         _param = self._teams_invites_create_serialize(
             team_id=team_id,
             teams_invites_create_request=teams_invites_create_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1525,6 +1578,7 @@ class TeamsApi:
         self,
         team_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         teams_invites_create_request: TeamsInvitesCreateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1545,6 +1599,8 @@ class TeamsApi:
         :type team_id: str
         :param teams_invites_create_request: (required)
         :type teams_invites_create_request: TeamsInvitesCreateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1570,6 +1626,7 @@ class TeamsApi:
         _param = self._teams_invites_create_serialize(
             team_id=team_id,
             teams_invites_create_request=teams_invites_create_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1590,6 +1647,7 @@ class TeamsApi:
         self,
         team_id,
         teams_invites_create_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -1615,6 +1673,8 @@ class TeamsApi:
             _path_params['teamId'] = team_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if teams_invites_create_request is not None:
@@ -1672,6 +1732,7 @@ class TeamsApi:
         self,
         team_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         invite_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1692,6 +1753,8 @@ class TeamsApi:
         :type team_id: str
         :param invite_id: (required)
         :type invite_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1717,6 +1780,7 @@ class TeamsApi:
         _param = self._teams_invites_delete_serialize(
             team_id=team_id,
             invite_id=invite_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1742,6 +1806,7 @@ class TeamsApi:
         self,
         team_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         invite_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1762,6 +1827,8 @@ class TeamsApi:
         :type team_id: str
         :param invite_id: (required)
         :type invite_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1787,6 +1854,7 @@ class TeamsApi:
         _param = self._teams_invites_delete_serialize(
             team_id=team_id,
             invite_id=invite_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1812,6 +1880,7 @@ class TeamsApi:
         self,
         team_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         invite_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1832,6 +1901,8 @@ class TeamsApi:
         :type team_id: str
         :param invite_id: (required)
         :type invite_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1857,6 +1928,7 @@ class TeamsApi:
         _param = self._teams_invites_delete_serialize(
             team_id=team_id,
             invite_id=invite_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1877,6 +1949,7 @@ class TeamsApi:
         self,
         team_id,
         invite_id,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -1904,6 +1977,8 @@ class TeamsApi:
             _path_params['inviteId'] = invite_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
 
@@ -2190,6 +2265,7 @@ class TeamsApi:
         self,
         team_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         member_user_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2210,6 +2286,8 @@ class TeamsApi:
         :type team_id: str
         :param member_user_id: (required)
         :type member_user_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2235,6 +2313,7 @@ class TeamsApi:
         _param = self._teams_members_delete_serialize(
             team_id=team_id,
             member_user_id=member_user_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2260,6 +2339,7 @@ class TeamsApi:
         self,
         team_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         member_user_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2280,6 +2360,8 @@ class TeamsApi:
         :type team_id: str
         :param member_user_id: (required)
         :type member_user_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2305,6 +2387,7 @@ class TeamsApi:
         _param = self._teams_members_delete_serialize(
             team_id=team_id,
             member_user_id=member_user_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2330,6 +2413,7 @@ class TeamsApi:
         self,
         team_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         member_user_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2350,6 +2434,8 @@ class TeamsApi:
         :type team_id: str
         :param member_user_id: (required)
         :type member_user_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2375,6 +2461,7 @@ class TeamsApi:
         _param = self._teams_members_delete_serialize(
             team_id=team_id,
             member_user_id=member_user_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2395,6 +2482,7 @@ class TeamsApi:
         self,
         team_id,
         member_user_id,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -2422,6 +2510,8 @@ class TeamsApi:
             _path_params['memberUserId'] = member_user_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
 
@@ -2465,6 +2555,7 @@ class TeamsApi:
         team_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         member_user_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         teams_members_update_request: TeamsMembersUpdateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2487,6 +2578,8 @@ class TeamsApi:
         :type member_user_id: str
         :param teams_members_update_request: (required)
         :type teams_members_update_request: TeamsMembersUpdateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2513,6 +2606,7 @@ class TeamsApi:
             team_id=team_id,
             member_user_id=member_user_id,
             teams_members_update_request=teams_members_update_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2539,6 +2633,7 @@ class TeamsApi:
         team_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         member_user_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         teams_members_update_request: TeamsMembersUpdateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2561,6 +2656,8 @@ class TeamsApi:
         :type member_user_id: str
         :param teams_members_update_request: (required)
         :type teams_members_update_request: TeamsMembersUpdateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2587,6 +2684,7 @@ class TeamsApi:
             team_id=team_id,
             member_user_id=member_user_id,
             teams_members_update_request=teams_members_update_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2613,6 +2711,7 @@ class TeamsApi:
         team_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         member_user_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         teams_members_update_request: TeamsMembersUpdateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2635,6 +2734,8 @@ class TeamsApi:
         :type member_user_id: str
         :param teams_members_update_request: (required)
         :type teams_members_update_request: TeamsMembersUpdateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2661,6 +2762,7 @@ class TeamsApi:
             team_id=team_id,
             member_user_id=member_user_id,
             teams_members_update_request=teams_members_update_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2682,6 +2784,7 @@ class TeamsApi:
         team_id,
         member_user_id,
         teams_members_update_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -2709,6 +2812,8 @@ class TeamsApi:
             _path_params['memberUserId'] = member_user_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if teams_members_update_request is not None:
@@ -2766,6 +2871,7 @@ class TeamsApi:
         self,
         team_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         teams_profiles_create_request: TeamsProfilesCreateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2786,6 +2892,8 @@ class TeamsApi:
         :type team_id: str
         :param teams_profiles_create_request: (required)
         :type teams_profiles_create_request: TeamsProfilesCreateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2811,6 +2919,7 @@ class TeamsApi:
         _param = self._teams_profiles_create_serialize(
             team_id=team_id,
             teams_profiles_create_request=teams_profiles_create_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2836,6 +2945,7 @@ class TeamsApi:
         self,
         team_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         teams_profiles_create_request: TeamsProfilesCreateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2856,6 +2966,8 @@ class TeamsApi:
         :type team_id: str
         :param teams_profiles_create_request: (required)
         :type teams_profiles_create_request: TeamsProfilesCreateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2881,6 +2993,7 @@ class TeamsApi:
         _param = self._teams_profiles_create_serialize(
             team_id=team_id,
             teams_profiles_create_request=teams_profiles_create_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2906,6 +3019,7 @@ class TeamsApi:
         self,
         team_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         teams_profiles_create_request: TeamsProfilesCreateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2926,6 +3040,8 @@ class TeamsApi:
         :type team_id: str
         :param teams_profiles_create_request: (required)
         :type teams_profiles_create_request: TeamsProfilesCreateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2951,6 +3067,7 @@ class TeamsApi:
         _param = self._teams_profiles_create_serialize(
             team_id=team_id,
             teams_profiles_create_request=teams_profiles_create_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2971,6 +3088,7 @@ class TeamsApi:
         self,
         team_id,
         teams_profiles_create_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -2996,6 +3114,8 @@ class TeamsApi:
             _path_params['teamId'] = team_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if teams_profiles_create_request is not None:
@@ -3312,6 +3432,7 @@ class TeamsApi:
         self,
         team_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         teams_create_request: TeamsCreateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3332,6 +3453,8 @@ class TeamsApi:
         :type team_id: str
         :param teams_create_request: (required)
         :type teams_create_request: TeamsCreateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3357,6 +3480,7 @@ class TeamsApi:
         _param = self._teams_update_serialize(
             team_id=team_id,
             teams_create_request=teams_create_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3382,6 +3506,7 @@ class TeamsApi:
         self,
         team_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         teams_create_request: TeamsCreateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3402,6 +3527,8 @@ class TeamsApi:
         :type team_id: str
         :param teams_create_request: (required)
         :type teams_create_request: TeamsCreateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3427,6 +3554,7 @@ class TeamsApi:
         _param = self._teams_update_serialize(
             team_id=team_id,
             teams_create_request=teams_create_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3452,6 +3580,7 @@ class TeamsApi:
         self,
         team_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         teams_create_request: TeamsCreateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3472,6 +3601,8 @@ class TeamsApi:
         :type team_id: str
         :param teams_create_request: (required)
         :type teams_create_request: TeamsCreateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3497,6 +3628,7 @@ class TeamsApi:
         _param = self._teams_update_serialize(
             team_id=team_id,
             teams_create_request=teams_create_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3517,6 +3649,7 @@ class TeamsApi:
         self,
         team_id,
         teams_create_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -3542,6 +3675,8 @@ class TeamsApi:
             _path_params['teamId'] = team_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if teams_create_request is not None:

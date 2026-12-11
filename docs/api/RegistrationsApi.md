@@ -8,7 +8,7 @@ Method | HTTP request | Description
 
 
 # **registrations_attendance**
-> object registrations_attendance(registration_id, registrations_attendance_request)
+> object registrations_attendance(registration_id, registrations_attendance_request, idempotency_key=idempotency_key)
 
 Check someone in at the door, or undo it.
 
@@ -47,10 +47,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.RegistrationsApi(api_client)
     registration_id = 'registration_id_example' # str | 
     registrations_attendance_request = linkyhub_api.RegistrationsAttendanceRequest() # RegistrationsAttendanceRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Check someone in at the door, or undo it.
-        api_response = api_instance.registrations_attendance(registration_id, registrations_attendance_request)
+        api_response = api_instance.registrations_attendance(registration_id, registrations_attendance_request, idempotency_key=idempotency_key)
         print("The response of RegistrationsApi->registrations_attendance:\n")
         pprint(api_response)
     except Exception as e:
@@ -66,6 +67,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **registration_id** | **str**|  | 
  **registrations_attendance_request** | [**RegistrationsAttendanceRequest**](RegistrationsAttendanceRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

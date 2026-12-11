@@ -16,7 +16,9 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from typing import Any, Dict
+from pydantic import Field
+from typing import Any, Dict, Optional
+from typing_extensions import Annotated
 from linkyhub_api.models.media_kit_update_request import MediaKitUpdateRequest
 
 from linkyhub_api.api_client import ApiClient, RequestSerialized
@@ -284,6 +286,7 @@ class MediaKitApi:
     @validate_call
     def media_kit_rotate_link(
         self,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -300,6 +303,8 @@ class MediaKitApi:
         """Give the media kit a new private link. Links already sent stop working.
 
 
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -323,6 +328,7 @@ class MediaKitApi:
         """ # noqa: E501
 
         _param = self._media_kit_rotate_link_serialize(
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -346,6 +352,7 @@ class MediaKitApi:
     @validate_call
     def media_kit_rotate_link_with_http_info(
         self,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -362,6 +369,8 @@ class MediaKitApi:
         """Give the media kit a new private link. Links already sent stop working.
 
 
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -385,6 +394,7 @@ class MediaKitApi:
         """ # noqa: E501
 
         _param = self._media_kit_rotate_link_serialize(
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -408,6 +418,7 @@ class MediaKitApi:
     @validate_call
     def media_kit_rotate_link_without_preload_content(
         self,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -424,6 +435,8 @@ class MediaKitApi:
         """Give the media kit a new private link. Links already sent stop working.
 
 
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -447,6 +460,7 @@ class MediaKitApi:
         """ # noqa: E501
 
         _param = self._media_kit_rotate_link_serialize(
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -465,6 +479,7 @@ class MediaKitApi:
 
     def _media_kit_rotate_link_serialize(
         self,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -488,6 +503,8 @@ class MediaKitApi:
         # process the path parameters
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
 
@@ -529,6 +546,7 @@ class MediaKitApi:
     def media_kit_update(
         self,
         media_kit_update_request: MediaKitUpdateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -547,6 +565,8 @@ class MediaKitApi:
 
         :param media_kit_update_request: (required)
         :type media_kit_update_request: MediaKitUpdateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -571,6 +591,7 @@ class MediaKitApi:
 
         _param = self._media_kit_update_serialize(
             media_kit_update_request=media_kit_update_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -595,6 +616,7 @@ class MediaKitApi:
     def media_kit_update_with_http_info(
         self,
         media_kit_update_request: MediaKitUpdateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -613,6 +635,8 @@ class MediaKitApi:
 
         :param media_kit_update_request: (required)
         :type media_kit_update_request: MediaKitUpdateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -637,6 +661,7 @@ class MediaKitApi:
 
         _param = self._media_kit_update_serialize(
             media_kit_update_request=media_kit_update_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -661,6 +686,7 @@ class MediaKitApi:
     def media_kit_update_without_preload_content(
         self,
         media_kit_update_request: MediaKitUpdateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -679,6 +705,8 @@ class MediaKitApi:
 
         :param media_kit_update_request: (required)
         :type media_kit_update_request: MediaKitUpdateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -703,6 +731,7 @@ class MediaKitApi:
 
         _param = self._media_kit_update_serialize(
             media_kit_update_request=media_kit_update_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -722,6 +751,7 @@ class MediaKitApi:
     def _media_kit_update_serialize(
         self,
         media_kit_update_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -745,6 +775,8 @@ class MediaKitApi:
         # process the path parameters
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if media_kit_update_request is not None:

@@ -4,16 +4,16 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**domains_create**](DomainsApi.md#domains_create) | **POST** /domains | Connect a custom domain (Pro). Returns the TXT token to publish; then call domains.verify.
+[**domains_create**](DomainsApi.md#domains_create) | **POST** /domains | Connect a custom domain (Pro). Returns the TXT token to publish, and &#x60;connectUrl&#x60; when the domain’s DNS host supports Domain Connect (one click adds both records; else null); then call domains.verify.
 [**domains_delete**](DomainsApi.md#domains_delete) | **DELETE** /domains/{domainId} | Disconnect a custom domain. The page stays at its Linky Hub address.
 [**domains_list**](DomainsApi.md#domains_list) | **GET** /domains | Custom domains, their status, and the DNS records each one needs.
 [**domains_verify**](DomainsApi.md#domains_verify) | **POST** /domains/{domainId}/verify | Check the domain’s TXT and CNAME records and advance its status.
 
 
 # **domains_create**
-> object domains_create(domains_create_request)
+> object domains_create(domains_create_request, idempotency_key=idempotency_key)
 
-Connect a custom domain (Pro). Returns the TXT token to publish; then call domains.verify.
+Connect a custom domain (Pro). Returns the TXT token to publish, and `connectUrl` when the domain’s DNS host supports Domain Connect (one click adds both records; else null); then call domains.verify.
 
 ### Example
 
@@ -49,10 +49,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.DomainsApi(api_client)
     domains_create_request = linkyhub_api.DomainsCreateRequest() # DomainsCreateRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
-        # Connect a custom domain (Pro). Returns the TXT token to publish; then call domains.verify.
-        api_response = api_instance.domains_create(domains_create_request)
+        # Connect a custom domain (Pro). Returns the TXT token to publish, and `connectUrl` when the domain’s DNS host supports Domain Connect (one click adds both records; else null); then call domains.verify.
+        api_response = api_instance.domains_create(domains_create_request, idempotency_key=idempotency_key)
         print("The response of DomainsApi->domains_create:\n")
         pprint(api_response)
     except Exception as e:
@@ -67,6 +68,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **domains_create_request** | [**DomainsCreateRequest**](DomainsCreateRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -91,7 +93,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **domains_delete**
-> object domains_delete(domain_id)
+> object domains_delete(domain_id, idempotency_key=idempotency_key)
 
 Disconnect a custom domain. The page stays at its Linky Hub address.
 
@@ -128,10 +130,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.DomainsApi(api_client)
     domain_id = 'domain_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Disconnect a custom domain. The page stays at its Linky Hub address.
-        api_response = api_instance.domains_delete(domain_id)
+        api_response = api_instance.domains_delete(domain_id, idempotency_key=idempotency_key)
         print("The response of DomainsApi->domains_delete:\n")
         pprint(api_response)
     except Exception as e:
@@ -146,6 +149,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **domain_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -246,7 +250,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **domains_verify**
-> object domains_verify(domain_id)
+> object domains_verify(domain_id, idempotency_key=idempotency_key)
 
 Check the domain’s TXT and CNAME records and advance its status.
 
@@ -283,10 +287,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.DomainsApi(api_client)
     domain_id = 'domain_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Check the domain’s TXT and CNAME records and advance its status.
-        api_response = api_instance.domains_verify(domain_id)
+        api_response = api_instance.domains_verify(domain_id, idempotency_key=idempotency_key)
         print("The response of DomainsApi->domains_verify:\n")
         pprint(api_response)
     except Exception as e:
@@ -301,6 +306,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **domain_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 
 # **broadcasts_cancel**
-> object broadcasts_cancel(broadcast_id)
+> object broadcasts_cancel(broadcast_id, idempotency_key=idempotency_key)
 
 Stop a broadcast that has not started going out.
 
@@ -51,10 +51,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.BroadcastsApi(api_client)
     broadcast_id = 'broadcast_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Stop a broadcast that has not started going out.
-        api_response = api_instance.broadcasts_cancel(broadcast_id)
+        api_response = api_instance.broadcasts_cancel(broadcast_id, idempotency_key=idempotency_key)
         print("The response of BroadcastsApi->broadcasts_cancel:\n")
         pprint(api_response)
     except Exception as e:
@@ -69,6 +70,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **broadcast_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -93,7 +95,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **broadcasts_create**
-> object broadcasts_create(broadcasts_create_request)
+> object broadcasts_create(broadcasts_create_request, idempotency_key=idempotency_key)
 
 Draft an email to the creator’s subscribers. Nothing is sent until it is scheduled.
 
@@ -131,10 +133,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.BroadcastsApi(api_client)
     broadcasts_create_request = linkyhub_api.BroadcastsCreateRequest() # BroadcastsCreateRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Draft an email to the creator’s subscribers. Nothing is sent until it is scheduled.
-        api_response = api_instance.broadcasts_create(broadcasts_create_request)
+        api_response = api_instance.broadcasts_create(broadcasts_create_request, idempotency_key=idempotency_key)
         print("The response of BroadcastsApi->broadcasts_create:\n")
         pprint(api_response)
     except Exception as e:
@@ -149,6 +152,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **broadcasts_create_request** | [**BroadcastsCreateRequest**](BroadcastsCreateRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -328,7 +332,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **broadcasts_schedule**
-> object broadcasts_schedule(broadcast_id, broadcasts_schedule_request)
+> object broadcasts_schedule(broadcast_id, broadcasts_schedule_request, idempotency_key=idempotency_key)
 
 Send a broadcast now, or at a time. It goes to every subscribed address.
 
@@ -367,10 +371,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.BroadcastsApi(api_client)
     broadcast_id = 'broadcast_id_example' # str | 
     broadcasts_schedule_request = linkyhub_api.BroadcastsScheduleRequest() # BroadcastsScheduleRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Send a broadcast now, or at a time. It goes to every subscribed address.
-        api_response = api_instance.broadcasts_schedule(broadcast_id, broadcasts_schedule_request)
+        api_response = api_instance.broadcasts_schedule(broadcast_id, broadcasts_schedule_request, idempotency_key=idempotency_key)
         print("The response of BroadcastsApi->broadcasts_schedule:\n")
         pprint(api_response)
     except Exception as e:
@@ -386,6 +391,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **broadcast_id** | **str**|  | 
  **broadcasts_schedule_request** | [**BroadcastsScheduleRequest**](BroadcastsScheduleRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -410,7 +416,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **broadcasts_test**
-> object broadcasts_test(broadcast_id)
+> object broadcasts_test(broadcast_id, idempotency_key=idempotency_key)
 
 Email a broadcast to the creator’s own address only, marked as a test.
 
@@ -447,10 +453,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.BroadcastsApi(api_client)
     broadcast_id = 'broadcast_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Email a broadcast to the creator’s own address only, marked as a test.
-        api_response = api_instance.broadcasts_test(broadcast_id)
+        api_response = api_instance.broadcasts_test(broadcast_id, idempotency_key=idempotency_key)
         print("The response of BroadcastsApi->broadcasts_test:\n")
         pprint(api_response)
     except Exception as e:
@@ -465,6 +472,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **broadcast_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -489,7 +497,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **broadcasts_update**
-> object broadcasts_update(broadcast_id, broadcasts_update_request)
+> object broadcasts_update(broadcast_id, broadcasts_update_request, idempotency_key=idempotency_key)
 
 Rewrite a draft broadcast. Cancel a scheduled one first, as the dashboard does.
 
@@ -528,10 +536,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.BroadcastsApi(api_client)
     broadcast_id = 'broadcast_id_example' # str | 
     broadcasts_update_request = linkyhub_api.BroadcastsUpdateRequest() # BroadcastsUpdateRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Rewrite a draft broadcast. Cancel a scheduled one first, as the dashboard does.
-        api_response = api_instance.broadcasts_update(broadcast_id, broadcasts_update_request)
+        api_response = api_instance.broadcasts_update(broadcast_id, broadcasts_update_request, idempotency_key=idempotency_key)
         print("The response of BroadcastsApi->broadcasts_update:\n")
         pprint(api_response)
     except Exception as e:
@@ -547,6 +556,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **broadcast_id** | **str**|  | 
  **broadcasts_update_request** | [**BroadcastsUpdateRequest**](BroadcastsUpdateRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

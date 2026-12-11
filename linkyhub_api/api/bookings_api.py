@@ -17,7 +17,9 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from datetime import datetime
+from pydantic import Field
 from typing import Any, Dict, Optional
+from typing_extensions import Annotated
 from linkyhub_api.models.bookings_availability_set_request import BookingsAvailabilitySetRequest
 from linkyhub_api.models.pages_list200_response import PagesList200Response
 
@@ -287,6 +289,7 @@ class BookingsApi:
     def bookings_availability_set(
         self,
         bookings_availability_set_request: BookingsAvailabilitySetRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -305,6 +308,8 @@ class BookingsApi:
 
         :param bookings_availability_set_request: (required)
         :type bookings_availability_set_request: BookingsAvailabilitySetRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -329,6 +334,7 @@ class BookingsApi:
 
         _param = self._bookings_availability_set_serialize(
             bookings_availability_set_request=bookings_availability_set_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -353,6 +359,7 @@ class BookingsApi:
     def bookings_availability_set_with_http_info(
         self,
         bookings_availability_set_request: BookingsAvailabilitySetRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -371,6 +378,8 @@ class BookingsApi:
 
         :param bookings_availability_set_request: (required)
         :type bookings_availability_set_request: BookingsAvailabilitySetRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -395,6 +404,7 @@ class BookingsApi:
 
         _param = self._bookings_availability_set_serialize(
             bookings_availability_set_request=bookings_availability_set_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -419,6 +429,7 @@ class BookingsApi:
     def bookings_availability_set_without_preload_content(
         self,
         bookings_availability_set_request: BookingsAvailabilitySetRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -437,6 +448,8 @@ class BookingsApi:
 
         :param bookings_availability_set_request: (required)
         :type bookings_availability_set_request: BookingsAvailabilitySetRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -461,6 +474,7 @@ class BookingsApi:
 
         _param = self._bookings_availability_set_serialize(
             bookings_availability_set_request=bookings_availability_set_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -480,6 +494,7 @@ class BookingsApi:
     def _bookings_availability_set_serialize(
         self,
         bookings_availability_set_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -503,6 +518,8 @@ class BookingsApi:
         # process the path parameters
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if bookings_availability_set_request is not None:

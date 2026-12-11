@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from pydantic import Field
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 from typing_extensions import Annotated
 from linkyhub_api.models.lessons_create_request import LessonsCreateRequest
 from linkyhub_api.models.lessons_move_request import LessonsMoveRequest
@@ -47,6 +47,7 @@ class LessonsApi:
         self,
         product_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         lessons_create_request: LessonsCreateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -67,6 +68,8 @@ class LessonsApi:
         :type product_id: str
         :param lessons_create_request: (required)
         :type lessons_create_request: LessonsCreateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -92,6 +95,7 @@ class LessonsApi:
         _param = self._lessons_create_serialize(
             product_id=product_id,
             lessons_create_request=lessons_create_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -117,6 +121,7 @@ class LessonsApi:
         self,
         product_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         lessons_create_request: LessonsCreateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -137,6 +142,8 @@ class LessonsApi:
         :type product_id: str
         :param lessons_create_request: (required)
         :type lessons_create_request: LessonsCreateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -162,6 +169,7 @@ class LessonsApi:
         _param = self._lessons_create_serialize(
             product_id=product_id,
             lessons_create_request=lessons_create_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -187,6 +195,7 @@ class LessonsApi:
         self,
         product_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         lessons_create_request: LessonsCreateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -207,6 +216,8 @@ class LessonsApi:
         :type product_id: str
         :param lessons_create_request: (required)
         :type lessons_create_request: LessonsCreateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -232,6 +243,7 @@ class LessonsApi:
         _param = self._lessons_create_serialize(
             product_id=product_id,
             lessons_create_request=lessons_create_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -252,6 +264,7 @@ class LessonsApi:
         self,
         product_id,
         lessons_create_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -277,6 +290,8 @@ class LessonsApi:
             _path_params['productId'] = product_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if lessons_create_request is not None:
@@ -333,6 +348,7 @@ class LessonsApi:
     def lessons_delete(
         self,
         lesson_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -351,6 +367,8 @@ class LessonsApi:
 
         :param lesson_id: (required)
         :type lesson_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -375,6 +393,7 @@ class LessonsApi:
 
         _param = self._lessons_delete_serialize(
             lesson_id=lesson_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -399,6 +418,7 @@ class LessonsApi:
     def lessons_delete_with_http_info(
         self,
         lesson_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -417,6 +437,8 @@ class LessonsApi:
 
         :param lesson_id: (required)
         :type lesson_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -441,6 +463,7 @@ class LessonsApi:
 
         _param = self._lessons_delete_serialize(
             lesson_id=lesson_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -465,6 +488,7 @@ class LessonsApi:
     def lessons_delete_without_preload_content(
         self,
         lesson_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -483,6 +507,8 @@ class LessonsApi:
 
         :param lesson_id: (required)
         :type lesson_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -507,6 +533,7 @@ class LessonsApi:
 
         _param = self._lessons_delete_serialize(
             lesson_id=lesson_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -526,6 +553,7 @@ class LessonsApi:
     def _lessons_delete_serialize(
         self,
         lesson_id,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -551,6 +579,8 @@ class LessonsApi:
             _path_params['lessonId'] = lesson_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
 
@@ -852,6 +882,7 @@ class LessonsApi:
         self,
         lesson_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         lessons_move_request: LessonsMoveRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -872,6 +903,8 @@ class LessonsApi:
         :type lesson_id: str
         :param lessons_move_request: (required)
         :type lessons_move_request: LessonsMoveRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -897,6 +930,7 @@ class LessonsApi:
         _param = self._lessons_move_serialize(
             lesson_id=lesson_id,
             lessons_move_request=lessons_move_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -922,6 +956,7 @@ class LessonsApi:
         self,
         lesson_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         lessons_move_request: LessonsMoveRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -942,6 +977,8 @@ class LessonsApi:
         :type lesson_id: str
         :param lessons_move_request: (required)
         :type lessons_move_request: LessonsMoveRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -967,6 +1004,7 @@ class LessonsApi:
         _param = self._lessons_move_serialize(
             lesson_id=lesson_id,
             lessons_move_request=lessons_move_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -992,6 +1030,7 @@ class LessonsApi:
         self,
         lesson_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         lessons_move_request: LessonsMoveRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1012,6 +1051,8 @@ class LessonsApi:
         :type lesson_id: str
         :param lessons_move_request: (required)
         :type lessons_move_request: LessonsMoveRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1037,6 +1078,7 @@ class LessonsApi:
         _param = self._lessons_move_serialize(
             lesson_id=lesson_id,
             lessons_move_request=lessons_move_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1057,6 +1099,7 @@ class LessonsApi:
         self,
         lesson_id,
         lessons_move_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -1082,6 +1125,8 @@ class LessonsApi:
             _path_params['lessonId'] = lesson_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if lessons_move_request is not None:
@@ -1139,6 +1184,7 @@ class LessonsApi:
         self,
         lesson_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         lessons_update_request: LessonsUpdateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1159,6 +1205,8 @@ class LessonsApi:
         :type lesson_id: str
         :param lessons_update_request: (required)
         :type lessons_update_request: LessonsUpdateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1184,6 +1232,7 @@ class LessonsApi:
         _param = self._lessons_update_serialize(
             lesson_id=lesson_id,
             lessons_update_request=lessons_update_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1209,6 +1258,7 @@ class LessonsApi:
         self,
         lesson_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         lessons_update_request: LessonsUpdateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1229,6 +1279,8 @@ class LessonsApi:
         :type lesson_id: str
         :param lessons_update_request: (required)
         :type lessons_update_request: LessonsUpdateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1254,6 +1306,7 @@ class LessonsApi:
         _param = self._lessons_update_serialize(
             lesson_id=lesson_id,
             lessons_update_request=lessons_update_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1279,6 +1332,7 @@ class LessonsApi:
         self,
         lesson_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         lessons_update_request: LessonsUpdateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1299,6 +1353,8 @@ class LessonsApi:
         :type lesson_id: str
         :param lessons_update_request: (required)
         :type lessons_update_request: LessonsUpdateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1324,6 +1380,7 @@ class LessonsApi:
         _param = self._lessons_update_serialize(
             lesson_id=lesson_id,
             lessons_update_request=lessons_update_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1344,6 +1401,7 @@ class LessonsApi:
         self,
         lesson_id,
         lessons_update_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -1369,6 +1427,8 @@ class LessonsApi:
             _path_params['lessonId'] = lesson_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if lessons_update_request is not None:

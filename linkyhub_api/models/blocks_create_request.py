@@ -17,9 +17,10 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from linkyhub_api.models.blocks_create_request_style import BlocksCreateRequestStyle
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -30,8 +31,11 @@ class BlocksCreateRequest(BaseModel):
     type: Annotated[str, Field(min_length=1, strict=True, max_length=40)] = Field(description="A block type, e.g. LINK, TEXT, PRODUCT.")
     after_block_id: Optional[Annotated[str, Field(strict=True, max_length=64)]] = Field(default=None, alias="afterBlockId")
     settings: Optional[Dict[str, Any]] = Field(default=None, description="Checked against the block type’s schema.")
+    style: Optional[BlocksCreateRequestStyle] = None
+    dry_run: Optional[StrictBool] = Field(default=None, description="Validate only: returns the settings as they would be saved, and creates nothing.", alias="dryRun")
+    allow_empty: Optional[StrictBool] = Field(default=None, description="Allow a block whose required content (e.g. SOCIAL items, GALLERY images) is empty. Off by default: such blocks render nothing.", alias="allowEmpty")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["type", "afterBlockId", "settings"]
+    __properties: ClassVar[List[str]] = ["type", "afterBlockId", "settings", "style", "dryRun", "allowEmpty"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -74,6 +78,9 @@ class BlocksCreateRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of style
+        if self.style:
+            _dict['style'] = self.style.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -93,7 +100,10 @@ class BlocksCreateRequest(BaseModel):
         _obj = cls.model_validate({
             "type": obj.get("type"),
             "afterBlockId": obj.get("afterBlockId"),
-            "settings": obj.get("settings")
+            "settings": obj.get("settings"),
+            "style": BlocksCreateRequestStyle.from_dict(obj["style"]) if obj.get("style") is not None else None,
+            "dryRun": obj.get("dryRun"),
+            "allowEmpty": obj.get("allowEmpty")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

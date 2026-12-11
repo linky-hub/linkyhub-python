@@ -19,7 +19,7 @@ Method | HTTP request | Description
 
 
 # **apps_create**
-> object apps_create(apps_create_request)
+> object apps_create(apps_create_request, idempotency_key=idempotency_key)
 
 Register an OAuth app owned by this account. It starts in development. The response carries the client secret, once.
 
@@ -54,10 +54,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.AppsApi(api_client)
     apps_create_request = linkyhub_api.AppsCreateRequest() # AppsCreateRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Register an OAuth app owned by this account. It starts in development. The response carries the client secret, once.
-        api_response = api_instance.apps_create(apps_create_request)
+        api_response = api_instance.apps_create(apps_create_request, idempotency_key=idempotency_key)
         print("The response of AppsApi->apps_create:\n")
         pprint(api_response)
     except Exception as e:
@@ -72,6 +73,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **apps_create_request** | [**AppsCreateRequest**](AppsCreateRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -96,7 +98,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **apps_delete**
-> object apps_delete(app_id)
+> object apps_delete(app_id, idempotency_key=idempotency_key)
 
 Delete the app. Every token it holds stops working and every creator who connected it is disconnected.
 
@@ -130,10 +132,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.AppsApi(api_client)
     app_id = 'app_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Delete the app. Every token it holds stops working and every creator who connected it is disconnected.
-        api_response = api_instance.apps_delete(app_id)
+        api_response = api_instance.apps_delete(app_id, idempotency_key=idempotency_key)
         print("The response of AppsApi->apps_delete:\n")
         pprint(api_response)
     except Exception as e:
@@ -148,6 +151,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **app_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -321,7 +325,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **apps_rotate_secret**
-> object apps_rotate_secret(app_id)
+> object apps_rotate_secret(app_id, idempotency_key=idempotency_key)
 
 A new client secret, returned once. The old one keeps working for 24 hours.
 
@@ -355,10 +359,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.AppsApi(api_client)
     app_id = 'app_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # A new client secret, returned once. The old one keeps working for 24 hours.
-        api_response = api_instance.apps_rotate_secret(app_id)
+        api_response = api_instance.apps_rotate_secret(app_id, idempotency_key=idempotency_key)
         print("The response of AppsApi->apps_rotate_secret:\n")
         pprint(api_response)
     except Exception as e:
@@ -373,6 +378,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **app_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -397,7 +403,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **apps_submit**
-> object apps_submit(app_id)
+> object apps_submit(app_id, idempotency_key=idempotency_key)
 
 Ask Linky Hub to review the app. Once approved, any creator can connect it.
 
@@ -431,10 +437,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.AppsApi(api_client)
     app_id = 'app_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Ask Linky Hub to review the app. Once approved, any creator can connect it.
-        api_response = api_instance.apps_submit(app_id)
+        api_response = api_instance.apps_submit(app_id, idempotency_key=idempotency_key)
         print("The response of AppsApi->apps_submit:\n")
         pprint(api_response)
     except Exception as e:
@@ -449,6 +456,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **app_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -473,7 +481,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **apps_update**
-> object apps_update(app_id, apps_update_request)
+> object apps_update(app_id, apps_update_request, idempotency_key=idempotency_key)
 
 Change an app’s listing and registration. Only the fields sent change; redirectUris and scopes replace the lists.
 
@@ -509,10 +517,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.AppsApi(api_client)
     app_id = 'app_id_example' # str | 
     apps_update_request = linkyhub_api.AppsUpdateRequest() # AppsUpdateRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Change an app’s listing and registration. Only the fields sent change; redirectUris and scopes replace the lists.
-        api_response = api_instance.apps_update(app_id, apps_update_request)
+        api_response = api_instance.apps_update(app_id, apps_update_request, idempotency_key=idempotency_key)
         print("The response of AppsApi->apps_update:\n")
         pprint(api_response)
     except Exception as e:
@@ -528,6 +537,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **app_id** | **str**|  | 
  **apps_update_request** | [**AppsUpdateRequest**](AppsUpdateRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -552,7 +562,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **apps_webhook_delete**
-> object apps_webhook_delete(app_id)
+> object apps_webhook_delete(app_id, idempotency_key=idempotency_key)
 
 Remove the app’s webhook. Deliveries stop.
 
@@ -586,10 +596,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.AppsApi(api_client)
     app_id = 'app_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Remove the app’s webhook. Deliveries stop.
-        api_response = api_instance.apps_webhook_delete(app_id)
+        api_response = api_instance.apps_webhook_delete(app_id, idempotency_key=idempotency_key)
         print("The response of AppsApi->apps_webhook_delete:\n")
         pprint(api_response)
     except Exception as e:
@@ -604,6 +615,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **app_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -704,7 +716,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **apps_webhook_rotate_secret**
-> object apps_webhook_rotate_secret(app_id)
+> object apps_webhook_rotate_secret(app_id, idempotency_key=idempotency_key)
 
 A new signing secret, returned once. Deliveries are signed with both secrets until previousSecretExpiresAt (24 hours).
 
@@ -738,10 +750,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.AppsApi(api_client)
     app_id = 'app_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # A new signing secret, returned once. Deliveries are signed with both secrets until previousSecretExpiresAt (24 hours).
-        api_response = api_instance.apps_webhook_rotate_secret(app_id)
+        api_response = api_instance.apps_webhook_rotate_secret(app_id, idempotency_key=idempotency_key)
         print("The response of AppsApi->apps_webhook_rotate_secret:\n")
         pprint(api_response)
     except Exception as e:
@@ -756,6 +769,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **app_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -780,7 +794,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **apps_webhook_set**
-> object apps_webhook_set(app_id, apps_webhook_set_request)
+> object apps_webhook_set(app_id, apps_webhook_set_request, idempotency_key=idempotency_key)
 
 Set the app’s one webhook URL and events (https on a public host). The signing secret (whsec_…) is returned only when the webhook is first created; it is null on later calls.
 
@@ -816,10 +830,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.AppsApi(api_client)
     app_id = 'app_id_example' # str | 
     apps_webhook_set_request = linkyhub_api.AppsWebhookSetRequest() # AppsWebhookSetRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Set the app’s one webhook URL and events (https on a public host). The signing secret (whsec_…) is returned only when the webhook is first created; it is null on later calls.
-        api_response = api_instance.apps_webhook_set(app_id, apps_webhook_set_request)
+        api_response = api_instance.apps_webhook_set(app_id, apps_webhook_set_request, idempotency_key=idempotency_key)
         print("The response of AppsApi->apps_webhook_set:\n")
         pprint(api_response)
     except Exception as e:
@@ -835,6 +850,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **app_id** | **str**|  | 
  **apps_webhook_set_request** | [**AppsWebhookSetRequest**](AppsWebhookSetRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -859,7 +875,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **apps_webhook_test**
-> object apps_webhook_test(app_id)
+> object apps_webhook_test(app_id, idempotency_key=idempotency_key)
 
 Send one signed `ping` event to the webhook URL, about your own account. The answer describes the delivery attempt.
 
@@ -893,10 +909,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.AppsApi(api_client)
     app_id = 'app_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Send one signed `ping` event to the webhook URL, about your own account. The answer describes the delivery attempt.
-        api_response = api_instance.apps_webhook_test(app_id)
+        api_response = api_instance.apps_webhook_test(app_id, idempotency_key=idempotency_key)
         print("The response of AppsApi->apps_webhook_test:\n")
         pprint(api_response)
     except Exception as e:
@@ -911,6 +928,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **app_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

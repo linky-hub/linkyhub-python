@@ -20,6 +20,7 @@ import json
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from typing import Any, ClassVar, Dict, List, Optional
+from linkyhub_api.models.blocks_update_request_style import BlocksUpdateRequestStyle
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -29,10 +30,13 @@ class BlocksUpdateRequest(BaseModel):
     """ # noqa: E501
     settings: Optional[Dict[str, Any]] = Field(default=None, description="The full settings; checked against the block type’s schema.")
     hidden: Optional[StrictBool] = None
+    style: Optional[BlocksUpdateRequestStyle] = None
     visible_from: Optional[datetime] = Field(default=None, alias="visibleFrom")
     visible_until: Optional[datetime] = Field(default=None, alias="visibleUntil")
+    dry_run: Optional[StrictBool] = Field(default=None, description="Validate the settings only; changes nothing.", alias="dryRun")
+    allow_empty: Optional[StrictBool] = Field(default=None, description="Allow emptying the type’s required content (see blocks.create).", alias="allowEmpty")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["settings", "hidden", "visibleFrom", "visibleUntil"]
+    __properties: ClassVar[List[str]] = ["settings", "hidden", "style", "visibleFrom", "visibleUntil", "dryRun", "allowEmpty"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -75,6 +79,9 @@ class BlocksUpdateRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of style
+        if self.style:
+            _dict['style'] = self.style.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -104,8 +111,11 @@ class BlocksUpdateRequest(BaseModel):
         _obj = cls.model_validate({
             "settings": obj.get("settings"),
             "hidden": obj.get("hidden"),
+            "style": BlocksUpdateRequestStyle.from_dict(obj["style"]) if obj.get("style") is not None else None,
             "visibleFrom": obj.get("visibleFrom"),
-            "visibleUntil": obj.get("visibleUntil")
+            "visibleUntil": obj.get("visibleUntil"),
+            "dryRun": obj.get("dryRun"),
+            "allowEmpty": obj.get("allowEmpty")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

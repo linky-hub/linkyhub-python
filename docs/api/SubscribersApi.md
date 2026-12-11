@@ -10,7 +10,7 @@ Method | HTTP request | Description
 
 
 # **subscribers_delete**
-> object subscribers_delete(subscriber_id)
+> object subscribers_delete(subscriber_id, idempotency_key=idempotency_key)
 
 Remove someone from the email list.
 
@@ -47,10 +47,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.SubscribersApi(api_client)
     subscriber_id = 'subscriber_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Remove someone from the email list.
-        api_response = api_instance.subscribers_delete(subscriber_id)
+        api_response = api_instance.subscribers_delete(subscriber_id, idempotency_key=idempotency_key)
         print("The response of SubscribersApi->subscribers_delete:\n")
         pprint(api_response)
     except Exception as e:
@@ -65,6 +66,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **subscriber_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

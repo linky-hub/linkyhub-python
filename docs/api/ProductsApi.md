@@ -98,7 +98,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **products_delete**
-> object products_delete(product_id)
+> object products_delete(product_id, idempotency_key=idempotency_key)
 
 Delete a product that has never sold, and its block. Sold products can only be deactivated.
 
@@ -135,10 +135,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.ProductsApi(api_client)
     product_id = 'product_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Delete a product that has never sold, and its block. Sold products can only be deactivated.
-        api_response = api_instance.products_delete(product_id)
+        api_response = api_instance.products_delete(product_id, idempotency_key=idempotency_key)
         print("The response of ProductsApi->products_delete:\n")
         pprint(api_response)
     except Exception as e:
@@ -153,6 +154,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **product_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -177,7 +179,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **products_files_add**
-> object products_files_add(product_id, file)
+> object products_files_add(product_id, file, idempotency_key=idempotency_key)
 
 Attach a file buyers receive after paying (multipart, part \"file\").
 
@@ -215,10 +217,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.ProductsApi(api_client)
     product_id = 'product_id_example' # str | 
     file = 'file_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Attach a file buyers receive after paying (multipart, part \"file\").
-        api_response = api_instance.products_files_add(product_id, file)
+        api_response = api_instance.products_files_add(product_id, file, idempotency_key=idempotency_key)
         print("The response of ProductsApi->products_files_add:\n")
         pprint(api_response)
     except Exception as e:
@@ -234,6 +237,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **product_id** | **str**|  | 
  **file** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -258,7 +262,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **products_files_delete**
-> object products_files_delete(product_id, asset_id)
+> object products_files_delete(product_id, asset_id, idempotency_key=idempotency_key)
 
 Remove a delivered file. Buyers who already downloaded it keep their copy.
 
@@ -296,10 +300,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.ProductsApi(api_client)
     product_id = 'product_id_example' # str | 
     asset_id = 'asset_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Remove a delivered file. Buyers who already downloaded it keep their copy.
-        api_response = api_instance.products_files_delete(product_id, asset_id)
+        api_response = api_instance.products_files_delete(product_id, asset_id, idempotency_key=idempotency_key)
         print("The response of ProductsApi->products_files_delete:\n")
         pprint(api_response)
     except Exception as e:
@@ -315,6 +320,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **product_id** | **str**|  | 
  **asset_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -505,7 +511,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **products_make_course**
-> object products_make_course(product_id)
+> object products_make_course(product_id, idempotency_key=idempotency_key)
 
 Turn a product into a course, so buyers get its lessons.
 
@@ -542,10 +548,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.ProductsApi(api_client)
     product_id = 'product_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Turn a product into a course, so buyers get its lessons.
-        api_response = api_instance.products_make_course(product_id)
+        api_response = api_instance.products_make_course(product_id, idempotency_key=idempotency_key)
         print("The response of ProductsApi->products_make_course:\n")
         pprint(api_response)
     except Exception as e:
@@ -560,6 +567,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **product_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -584,7 +592,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **products_update**
-> ProductsList200ResponseDataInner products_update(product_id, products_update_request)
+> ProductsList200ResponseDataInner products_update(product_id, products_update_request, idempotency_key=idempotency_key)
 
 Change a product. Only the fields sent change; images replace the whole gallery.
 
@@ -624,10 +632,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.ProductsApi(api_client)
     product_id = 'product_id_example' # str | 
     products_update_request = linkyhub_api.ProductsUpdateRequest() # ProductsUpdateRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Change a product. Only the fields sent change; images replace the whole gallery.
-        api_response = api_instance.products_update(product_id, products_update_request)
+        api_response = api_instance.products_update(product_id, products_update_request, idempotency_key=idempotency_key)
         print("The response of ProductsApi->products_update:\n")
         pprint(api_response)
     except Exception as e:
@@ -643,6 +652,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **product_id** | **str**|  | 
  **products_update_request** | [**ProductsUpdateRequest**](ProductsUpdateRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

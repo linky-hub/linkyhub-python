@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from pydantic import Field
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 from typing_extensions import Annotated
 from linkyhub_api.models.experiments_create_request import ExperimentsCreateRequest
 from linkyhub_api.models.experiments_promote_request import ExperimentsPromoteRequest
@@ -46,6 +46,7 @@ class ExperimentsApi:
     def experiments_create(
         self,
         experiments_create_request: ExperimentsCreateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -64,6 +65,8 @@ class ExperimentsApi:
 
         :param experiments_create_request: (required)
         :type experiments_create_request: ExperimentsCreateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -88,6 +91,7 @@ class ExperimentsApi:
 
         _param = self._experiments_create_serialize(
             experiments_create_request=experiments_create_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -112,6 +116,7 @@ class ExperimentsApi:
     def experiments_create_with_http_info(
         self,
         experiments_create_request: ExperimentsCreateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -130,6 +135,8 @@ class ExperimentsApi:
 
         :param experiments_create_request: (required)
         :type experiments_create_request: ExperimentsCreateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -154,6 +161,7 @@ class ExperimentsApi:
 
         _param = self._experiments_create_serialize(
             experiments_create_request=experiments_create_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -178,6 +186,7 @@ class ExperimentsApi:
     def experiments_create_without_preload_content(
         self,
         experiments_create_request: ExperimentsCreateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -196,6 +205,8 @@ class ExperimentsApi:
 
         :param experiments_create_request: (required)
         :type experiments_create_request: ExperimentsCreateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -220,6 +231,7 @@ class ExperimentsApi:
 
         _param = self._experiments_create_serialize(
             experiments_create_request=experiments_create_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -239,6 +251,7 @@ class ExperimentsApi:
     def _experiments_create_serialize(
         self,
         experiments_create_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -262,6 +275,8 @@ class ExperimentsApi:
         # process the path parameters
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if experiments_create_request is not None:
@@ -318,6 +333,7 @@ class ExperimentsApi:
     def experiments_delete(
         self,
         experiment_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -336,6 +352,8 @@ class ExperimentsApi:
 
         :param experiment_id: (required)
         :type experiment_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -360,6 +378,7 @@ class ExperimentsApi:
 
         _param = self._experiments_delete_serialize(
             experiment_id=experiment_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -384,6 +403,7 @@ class ExperimentsApi:
     def experiments_delete_with_http_info(
         self,
         experiment_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -402,6 +422,8 @@ class ExperimentsApi:
 
         :param experiment_id: (required)
         :type experiment_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -426,6 +448,7 @@ class ExperimentsApi:
 
         _param = self._experiments_delete_serialize(
             experiment_id=experiment_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -450,6 +473,7 @@ class ExperimentsApi:
     def experiments_delete_without_preload_content(
         self,
         experiment_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -468,6 +492,8 @@ class ExperimentsApi:
 
         :param experiment_id: (required)
         :type experiment_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -492,6 +518,7 @@ class ExperimentsApi:
 
         _param = self._experiments_delete_serialize(
             experiment_id=experiment_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -511,6 +538,7 @@ class ExperimentsApi:
     def _experiments_delete_serialize(
         self,
         experiment_id,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -536,6 +564,8 @@ class ExperimentsApi:
             _path_params['experimentId'] = experiment_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
 
@@ -822,6 +852,7 @@ class ExperimentsApi:
         self,
         experiment_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         experiments_promote_request: ExperimentsPromoteRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -842,6 +873,8 @@ class ExperimentsApi:
         :type experiment_id: str
         :param experiments_promote_request: (required)
         :type experiments_promote_request: ExperimentsPromoteRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -867,6 +900,7 @@ class ExperimentsApi:
         _param = self._experiments_promote_serialize(
             experiment_id=experiment_id,
             experiments_promote_request=experiments_promote_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -892,6 +926,7 @@ class ExperimentsApi:
         self,
         experiment_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         experiments_promote_request: ExperimentsPromoteRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -912,6 +947,8 @@ class ExperimentsApi:
         :type experiment_id: str
         :param experiments_promote_request: (required)
         :type experiments_promote_request: ExperimentsPromoteRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -937,6 +974,7 @@ class ExperimentsApi:
         _param = self._experiments_promote_serialize(
             experiment_id=experiment_id,
             experiments_promote_request=experiments_promote_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -962,6 +1000,7 @@ class ExperimentsApi:
         self,
         experiment_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         experiments_promote_request: ExperimentsPromoteRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -982,6 +1021,8 @@ class ExperimentsApi:
         :type experiment_id: str
         :param experiments_promote_request: (required)
         :type experiments_promote_request: ExperimentsPromoteRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1007,6 +1048,7 @@ class ExperimentsApi:
         _param = self._experiments_promote_serialize(
             experiment_id=experiment_id,
             experiments_promote_request=experiments_promote_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1027,6 +1069,7 @@ class ExperimentsApi:
         self,
         experiment_id,
         experiments_promote_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -1052,6 +1095,8 @@ class ExperimentsApi:
             _path_params['experimentId'] = experiment_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if experiments_promote_request is not None:
@@ -1108,6 +1153,7 @@ class ExperimentsApi:
     def experiments_start(
         self,
         experiment_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1126,6 +1172,8 @@ class ExperimentsApi:
 
         :param experiment_id: (required)
         :type experiment_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1150,6 +1198,7 @@ class ExperimentsApi:
 
         _param = self._experiments_start_serialize(
             experiment_id=experiment_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1174,6 +1223,7 @@ class ExperimentsApi:
     def experiments_start_with_http_info(
         self,
         experiment_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1192,6 +1242,8 @@ class ExperimentsApi:
 
         :param experiment_id: (required)
         :type experiment_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1216,6 +1268,7 @@ class ExperimentsApi:
 
         _param = self._experiments_start_serialize(
             experiment_id=experiment_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1240,6 +1293,7 @@ class ExperimentsApi:
     def experiments_start_without_preload_content(
         self,
         experiment_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1258,6 +1312,8 @@ class ExperimentsApi:
 
         :param experiment_id: (required)
         :type experiment_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1282,6 +1338,7 @@ class ExperimentsApi:
 
         _param = self._experiments_start_serialize(
             experiment_id=experiment_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1301,6 +1358,7 @@ class ExperimentsApi:
     def _experiments_start_serialize(
         self,
         experiment_id,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -1326,6 +1384,8 @@ class ExperimentsApi:
             _path_params['experimentId'] = experiment_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
 
@@ -1367,6 +1427,7 @@ class ExperimentsApi:
     def experiments_stop(
         self,
         experiment_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1385,6 +1446,8 @@ class ExperimentsApi:
 
         :param experiment_id: (required)
         :type experiment_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1409,6 +1472,7 @@ class ExperimentsApi:
 
         _param = self._experiments_stop_serialize(
             experiment_id=experiment_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1433,6 +1497,7 @@ class ExperimentsApi:
     def experiments_stop_with_http_info(
         self,
         experiment_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1451,6 +1516,8 @@ class ExperimentsApi:
 
         :param experiment_id: (required)
         :type experiment_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1475,6 +1542,7 @@ class ExperimentsApi:
 
         _param = self._experiments_stop_serialize(
             experiment_id=experiment_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1499,6 +1567,7 @@ class ExperimentsApi:
     def experiments_stop_without_preload_content(
         self,
         experiment_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1517,6 +1586,8 @@ class ExperimentsApi:
 
         :param experiment_id: (required)
         :type experiment_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1541,6 +1612,7 @@ class ExperimentsApi:
 
         _param = self._experiments_stop_serialize(
             experiment_id=experiment_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1560,6 +1632,7 @@ class ExperimentsApi:
     def _experiments_stop_serialize(
         self,
         experiment_id,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -1585,6 +1658,8 @@ class ExperimentsApi:
             _path_params['experimentId'] = experiment_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
 
@@ -1627,6 +1702,7 @@ class ExperimentsApi:
         self,
         variant_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         experiments_update_variant_request: ExperimentsUpdateVariantRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1647,6 +1723,8 @@ class ExperimentsApi:
         :type variant_id: str
         :param experiments_update_variant_request: (required)
         :type experiments_update_variant_request: ExperimentsUpdateVariantRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1672,6 +1750,7 @@ class ExperimentsApi:
         _param = self._experiments_update_variant_serialize(
             variant_id=variant_id,
             experiments_update_variant_request=experiments_update_variant_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1697,6 +1776,7 @@ class ExperimentsApi:
         self,
         variant_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         experiments_update_variant_request: ExperimentsUpdateVariantRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1717,6 +1797,8 @@ class ExperimentsApi:
         :type variant_id: str
         :param experiments_update_variant_request: (required)
         :type experiments_update_variant_request: ExperimentsUpdateVariantRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1742,6 +1824,7 @@ class ExperimentsApi:
         _param = self._experiments_update_variant_serialize(
             variant_id=variant_id,
             experiments_update_variant_request=experiments_update_variant_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1767,6 +1850,7 @@ class ExperimentsApi:
         self,
         variant_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         experiments_update_variant_request: ExperimentsUpdateVariantRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1787,6 +1871,8 @@ class ExperimentsApi:
         :type variant_id: str
         :param experiments_update_variant_request: (required)
         :type experiments_update_variant_request: ExperimentsUpdateVariantRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1812,6 +1898,7 @@ class ExperimentsApi:
         _param = self._experiments_update_variant_serialize(
             variant_id=variant_id,
             experiments_update_variant_request=experiments_update_variant_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1832,6 +1919,7 @@ class ExperimentsApi:
         self,
         variant_id,
         experiments_update_variant_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -1857,6 +1945,8 @@ class ExperimentsApi:
             _path_params['variantId'] = variant_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if experiments_update_variant_request is not None:

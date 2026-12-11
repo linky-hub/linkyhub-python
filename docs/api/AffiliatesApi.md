@@ -88,7 +88,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **affiliates_mark_paid**
-> object affiliates_mark_paid(affiliate_id)
+> object affiliates_mark_paid(affiliate_id, idempotency_key=idempotency_key)
 
 Record that what an affiliate is owed has been paid. A bookkeeping mark; no money moves.
 
@@ -125,10 +125,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.AffiliatesApi(api_client)
     affiliate_id = 'affiliate_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Record that what an affiliate is owed has been paid. A bookkeeping mark; no money moves.
-        api_response = api_instance.affiliates_mark_paid(affiliate_id)
+        api_response = api_instance.affiliates_mark_paid(affiliate_id, idempotency_key=idempotency_key)
         print("The response of AffiliatesApi->affiliates_mark_paid:\n")
         pprint(api_response)
     except Exception as e:
@@ -143,6 +144,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **affiliate_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -242,7 +244,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **affiliates_program_set**
-> object affiliates_program_set(affiliates_program_set_request)
+> object affiliates_program_set(affiliates_program_set_request, idempotency_key=idempotency_key)
 
 Start, change or pause the affiliate programme. Past sales keep the rate they earned at.
 
@@ -280,10 +282,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.AffiliatesApi(api_client)
     affiliates_program_set_request = linkyhub_api.AffiliatesProgramSetRequest() # AffiliatesProgramSetRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Start, change or pause the affiliate programme. Past sales keep the rate they earned at.
-        api_response = api_instance.affiliates_program_set(affiliates_program_set_request)
+        api_response = api_instance.affiliates_program_set(affiliates_program_set_request, idempotency_key=idempotency_key)
         print("The response of AffiliatesApi->affiliates_program_set:\n")
         pprint(api_response)
     except Exception as e:
@@ -298,6 +301,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **affiliates_program_set_request** | [**AffiliatesProgramSetRequest**](AffiliatesProgramSetRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -322,7 +326,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **affiliates_update**
-> object affiliates_update(affiliate_id, affiliates_update_request)
+> object affiliates_update(affiliate_id, affiliates_update_request, idempotency_key=idempotency_key)
 
 Approve, reject or suspend an affiliate.
 
@@ -361,10 +365,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.AffiliatesApi(api_client)
     affiliate_id = 'affiliate_id_example' # str | 
     affiliates_update_request = linkyhub_api.AffiliatesUpdateRequest() # AffiliatesUpdateRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Approve, reject or suspend an affiliate.
-        api_response = api_instance.affiliates_update(affiliate_id, affiliates_update_request)
+        api_response = api_instance.affiliates_update(affiliate_id, affiliates_update_request, idempotency_key=idempotency_key)
         print("The response of AffiliatesApi->affiliates_update:\n")
         pprint(api_response)
     except Exception as e:
@@ -380,6 +385,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **affiliate_id** | **str**|  | 
  **affiliates_update_request** | [**AffiliatesUpdateRequest**](AffiliatesUpdateRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

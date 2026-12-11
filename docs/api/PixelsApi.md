@@ -10,7 +10,7 @@ Method | HTTP request | Description
 
 
 # **pixels_delete**
-> object pixels_delete(provider)
+> object pixels_delete(provider, idempotency_key=idempotency_key)
 
 Remove a provider’s pixel from the page.
 
@@ -47,10 +47,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.PixelsApi(api_client)
     provider = 'provider_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Remove a provider’s pixel from the page.
-        api_response = api_instance.pixels_delete(provider)
+        api_response = api_instance.pixels_delete(provider, idempotency_key=idempotency_key)
         print("The response of PixelsApi->pixels_delete:\n")
         pprint(api_response)
     except Exception as e:
@@ -65,6 +66,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **provider** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -165,7 +167,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **pixels_set**
-> object pixels_set(provider, pixels_set_request)
+> object pixels_set(provider, pixels_set_request, idempotency_key=idempotency_key)
 
 Add or change a provider’s pixel id (paid plans). An empty id removes it.
 
@@ -204,10 +206,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.PixelsApi(api_client)
     provider = 'provider_example' # str | 
     pixels_set_request = linkyhub_api.PixelsSetRequest() # PixelsSetRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Add or change a provider’s pixel id (paid plans). An empty id removes it.
-        api_response = api_instance.pixels_set(provider, pixels_set_request)
+        api_response = api_instance.pixels_set(provider, pixels_set_request, idempotency_key=idempotency_key)
         print("The response of PixelsApi->pixels_set:\n")
         pprint(api_response)
     except Exception as e:
@@ -223,6 +226,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **provider** | **str**|  | 
  **pixels_set_request** | [**PixelsSetRequest**](PixelsSetRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

@@ -16,7 +16,9 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from typing import Any, Dict
+from pydantic import Field
+from typing import Any, Dict, Optional
+from typing_extensions import Annotated
 from linkyhub_api.models.import_apply_request import ImportApplyRequest
 from linkyhub_api.models.import_preview_request import ImportPreviewRequest
 
@@ -42,6 +44,7 @@ class ImportApi:
     def import_apply(
         self,
         import_apply_request: ImportApplyRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -60,6 +63,8 @@ class ImportApi:
 
         :param import_apply_request: (required)
         :type import_apply_request: ImportApplyRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -84,6 +89,7 @@ class ImportApi:
 
         _param = self._import_apply_serialize(
             import_apply_request=import_apply_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -108,6 +114,7 @@ class ImportApi:
     def import_apply_with_http_info(
         self,
         import_apply_request: ImportApplyRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -126,6 +133,8 @@ class ImportApi:
 
         :param import_apply_request: (required)
         :type import_apply_request: ImportApplyRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -150,6 +159,7 @@ class ImportApi:
 
         _param = self._import_apply_serialize(
             import_apply_request=import_apply_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -174,6 +184,7 @@ class ImportApi:
     def import_apply_without_preload_content(
         self,
         import_apply_request: ImportApplyRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -192,6 +203,8 @@ class ImportApi:
 
         :param import_apply_request: (required)
         :type import_apply_request: ImportApplyRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -216,6 +229,7 @@ class ImportApi:
 
         _param = self._import_apply_serialize(
             import_apply_request=import_apply_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -235,6 +249,7 @@ class ImportApi:
     def _import_apply_serialize(
         self,
         import_apply_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -258,6 +273,8 @@ class ImportApi:
         # process the path parameters
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if import_apply_request is not None:
@@ -314,6 +331,7 @@ class ImportApi:
     def import_preview(
         self,
         import_preview_request: ImportPreviewRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -332,6 +350,8 @@ class ImportApi:
 
         :param import_preview_request: (required)
         :type import_preview_request: ImportPreviewRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -356,6 +376,7 @@ class ImportApi:
 
         _param = self._import_preview_serialize(
             import_preview_request=import_preview_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -380,6 +401,7 @@ class ImportApi:
     def import_preview_with_http_info(
         self,
         import_preview_request: ImportPreviewRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -398,6 +420,8 @@ class ImportApi:
 
         :param import_preview_request: (required)
         :type import_preview_request: ImportPreviewRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -422,6 +446,7 @@ class ImportApi:
 
         _param = self._import_preview_serialize(
             import_preview_request=import_preview_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -446,6 +471,7 @@ class ImportApi:
     def import_preview_without_preload_content(
         self,
         import_preview_request: ImportPreviewRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -464,6 +490,8 @@ class ImportApi:
 
         :param import_preview_request: (required)
         :type import_preview_request: ImportPreviewRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -488,6 +516,7 @@ class ImportApi:
 
         _param = self._import_preview_serialize(
             import_preview_request=import_preview_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -507,6 +536,7 @@ class ImportApi:
     def _import_preview_serialize(
         self,
         import_preview_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -530,6 +560,8 @@ class ImportApi:
         # process the path parameters
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if import_preview_request is not None:

@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 
 # **texts_create**
-> object texts_create(texts_create_request)
+> object texts_create(texts_create_request, idempotency_key=idempotency_key)
 
 Draft a text broadcast to the text list.
 
@@ -53,10 +53,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.TextsApi(api_client)
     texts_create_request = linkyhub_api.TextsCreateRequest() # TextsCreateRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Draft a text broadcast to the text list.
-        api_response = api_instance.texts_create(texts_create_request)
+        api_response = api_instance.texts_create(texts_create_request, idempotency_key=idempotency_key)
         print("The response of TextsApi->texts_create:\n")
         pprint(api_response)
     except Exception as e:
@@ -71,6 +72,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **texts_create_request** | [**TextsCreateRequest**](TextsCreateRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -95,7 +97,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **texts_delete**
-> object texts_delete(text_id)
+> object texts_delete(text_id, idempotency_key=idempotency_key)
 
 Delete a text broadcast that has not been sent. Sent ones stay as a record.
 
@@ -132,10 +134,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.TextsApi(api_client)
     text_id = 'text_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Delete a text broadcast that has not been sent. Sent ones stay as a record.
-        api_response = api_instance.texts_delete(text_id)
+        api_response = api_instance.texts_delete(text_id, idempotency_key=idempotency_key)
         print("The response of TextsApi->texts_delete:\n")
         pprint(api_response)
     except Exception as e:
@@ -150,6 +153,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **text_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -250,7 +254,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **texts_measure**
-> object texts_measure(texts_measure_request)
+> object texts_measure(texts_measure_request, idempotency_key=idempotency_key)
 
 How many SMS segments a message takes, before anything is saved.
 
@@ -288,10 +292,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.TextsApi(api_client)
     texts_measure_request = linkyhub_api.TextsMeasureRequest() # TextsMeasureRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # How many SMS segments a message takes, before anything is saved.
-        api_response = api_instance.texts_measure(texts_measure_request)
+        api_response = api_instance.texts_measure(texts_measure_request, idempotency_key=idempotency_key)
         print("The response of TextsApi->texts_measure:\n")
         pprint(api_response)
     except Exception as e:
@@ -306,6 +311,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **texts_measure_request** | [**TextsMeasureRequest**](TextsMeasureRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -330,7 +336,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **texts_send**
-> object texts_send(text_id)
+> object texts_send(text_id, idempotency_key=idempotency_key)
 
 Send a drafted text broadcast through Hermetica.
 
@@ -367,10 +373,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.TextsApi(api_client)
     text_id = 'text_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Send a drafted text broadcast through Hermetica.
-        api_response = api_instance.texts_send(text_id)
+        api_response = api_instance.texts_send(text_id, idempotency_key=idempotency_key)
         print("The response of TextsApi->texts_send:\n")
         pprint(api_response)
     except Exception as e:
@@ -385,6 +392,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **text_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -409,7 +417,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **texts_subscribers_create**
-> object texts_subscribers_create(texts_subscribers_create_request)
+> object texts_subscribers_create(texts_subscribers_create_request, idempotency_key=idempotency_key)
 
 Add a phone number to the text list, recording the consent wording the person agreed to.
 
@@ -447,10 +455,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.TextsApi(api_client)
     texts_subscribers_create_request = linkyhub_api.TextsSubscribersCreateRequest() # TextsSubscribersCreateRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Add a phone number to the text list, recording the consent wording the person agreed to.
-        api_response = api_instance.texts_subscribers_create(texts_subscribers_create_request)
+        api_response = api_instance.texts_subscribers_create(texts_subscribers_create_request, idempotency_key=idempotency_key)
         print("The response of TextsApi->texts_subscribers_create:\n")
         pprint(api_response)
     except Exception as e:
@@ -465,6 +474,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **texts_subscribers_create_request** | [**TextsSubscribersCreateRequest**](TextsSubscribersCreateRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -565,7 +575,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **texts_subscribers_opt_out**
-> object texts_subscribers_opt_out(texts_subscribers_opt_out_request)
+> object texts_subscribers_opt_out(texts_subscribers_opt_out_request, idempotency_key=idempotency_key)
 
 Stop texting a number. Idempotent; the consent record is kept.
 
@@ -603,10 +613,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.TextsApi(api_client)
     texts_subscribers_opt_out_request = linkyhub_api.TextsSubscribersOptOutRequest() # TextsSubscribersOptOutRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Stop texting a number. Idempotent; the consent record is kept.
-        api_response = api_instance.texts_subscribers_opt_out(texts_subscribers_opt_out_request)
+        api_response = api_instance.texts_subscribers_opt_out(texts_subscribers_opt_out_request, idempotency_key=idempotency_key)
         print("The response of TextsApi->texts_subscribers_opt_out:\n")
         pprint(api_response)
     except Exception as e:
@@ -621,6 +632,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **texts_subscribers_opt_out_request** | [**TextsSubscribersOptOutRequest**](TextsSubscribersOptOutRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

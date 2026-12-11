@@ -48,6 +48,7 @@ class OrdersApi:
         self,
         order_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         orders_fulfil_request: OrdersFulfilRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -68,6 +69,8 @@ class OrdersApi:
         :type order_id: str
         :param orders_fulfil_request: (required)
         :type orders_fulfil_request: OrdersFulfilRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -93,6 +96,7 @@ class OrdersApi:
         _param = self._orders_fulfil_serialize(
             order_id=order_id,
             orders_fulfil_request=orders_fulfil_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -118,6 +122,7 @@ class OrdersApi:
         self,
         order_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         orders_fulfil_request: OrdersFulfilRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -138,6 +143,8 @@ class OrdersApi:
         :type order_id: str
         :param orders_fulfil_request: (required)
         :type orders_fulfil_request: OrdersFulfilRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -163,6 +170,7 @@ class OrdersApi:
         _param = self._orders_fulfil_serialize(
             order_id=order_id,
             orders_fulfil_request=orders_fulfil_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -188,6 +196,7 @@ class OrdersApi:
         self,
         order_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         orders_fulfil_request: OrdersFulfilRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -208,6 +217,8 @@ class OrdersApi:
         :type order_id: str
         :param orders_fulfil_request: (required)
         :type orders_fulfil_request: OrdersFulfilRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -233,6 +244,7 @@ class OrdersApi:
         _param = self._orders_fulfil_serialize(
             order_id=order_id,
             orders_fulfil_request=orders_fulfil_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -253,6 +265,7 @@ class OrdersApi:
         self,
         order_id,
         orders_fulfil_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -278,6 +291,8 @@ class OrdersApi:
             _path_params['orderId'] = order_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if orders_fulfil_request is not None:
@@ -594,6 +609,7 @@ class OrdersApi:
         self,
         order_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         orders_grant_downloads_request: OrdersGrantDownloadsRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -614,6 +630,8 @@ class OrdersApi:
         :type order_id: str
         :param orders_grant_downloads_request: (required)
         :type orders_grant_downloads_request: OrdersGrantDownloadsRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -639,6 +657,7 @@ class OrdersApi:
         _param = self._orders_grant_downloads_serialize(
             order_id=order_id,
             orders_grant_downloads_request=orders_grant_downloads_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -664,6 +683,7 @@ class OrdersApi:
         self,
         order_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         orders_grant_downloads_request: OrdersGrantDownloadsRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -684,6 +704,8 @@ class OrdersApi:
         :type order_id: str
         :param orders_grant_downloads_request: (required)
         :type orders_grant_downloads_request: OrdersGrantDownloadsRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -709,6 +731,7 @@ class OrdersApi:
         _param = self._orders_grant_downloads_serialize(
             order_id=order_id,
             orders_grant_downloads_request=orders_grant_downloads_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -734,6 +757,7 @@ class OrdersApi:
         self,
         order_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         orders_grant_downloads_request: OrdersGrantDownloadsRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -754,6 +778,8 @@ class OrdersApi:
         :type order_id: str
         :param orders_grant_downloads_request: (required)
         :type orders_grant_downloads_request: OrdersGrantDownloadsRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -779,6 +805,7 @@ class OrdersApi:
         _param = self._orders_grant_downloads_serialize(
             order_id=order_id,
             orders_grant_downloads_request=orders_grant_downloads_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -799,6 +826,7 @@ class OrdersApi:
         self,
         order_id,
         orders_grant_downloads_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -824,6 +852,8 @@ class OrdersApi:
             _path_params['orderId'] = order_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if orders_grant_downloads_request is not None:
@@ -1805,6 +1835,7 @@ class OrdersApi:
     def orders_resend_receipt(
         self,
         order_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1823,6 +1854,8 @@ class OrdersApi:
 
         :param order_id: (required)
         :type order_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1847,6 +1880,7 @@ class OrdersApi:
 
         _param = self._orders_resend_receipt_serialize(
             order_id=order_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1871,6 +1905,7 @@ class OrdersApi:
     def orders_resend_receipt_with_http_info(
         self,
         order_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1889,6 +1924,8 @@ class OrdersApi:
 
         :param order_id: (required)
         :type order_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1913,6 +1950,7 @@ class OrdersApi:
 
         _param = self._orders_resend_receipt_serialize(
             order_id=order_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1937,6 +1975,7 @@ class OrdersApi:
     def orders_resend_receipt_without_preload_content(
         self,
         order_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1955,6 +1994,8 @@ class OrdersApi:
 
         :param order_id: (required)
         :type order_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1979,6 +2020,7 @@ class OrdersApi:
 
         _param = self._orders_resend_receipt_serialize(
             order_id=order_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1998,6 +2040,7 @@ class OrdersApi:
     def _orders_resend_receipt_serialize(
         self,
         order_id,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -2023,6 +2066,8 @@ class OrdersApi:
             _path_params['orderId'] = order_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
 

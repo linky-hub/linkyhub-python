@@ -8,7 +8,7 @@ Method | HTTP request | Description
 
 
 # **inventory_set**
-> object inventory_set(product_id, inventory_set_request)
+> object inventory_set(product_id, inventory_set_request, idempotency_key=idempotency_key)
 
 Set a product’s stock. 0 marks it sold out; null means unlimited.
 
@@ -47,10 +47,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.InventoryApi(api_client)
     product_id = 'product_id_example' # str | 
     inventory_set_request = linkyhub_api.InventorySetRequest() # InventorySetRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Set a product’s stock. 0 marks it sold out; null means unlimited.
-        api_response = api_instance.inventory_set(product_id, inventory_set_request)
+        api_response = api_instance.inventory_set(product_id, inventory_set_request, idempotency_key=idempotency_key)
         print("The response of InventoryApi->inventory_set:\n")
         pprint(api_response)
     except Exception as e:
@@ -66,6 +67,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **product_id** | **str**|  | 
  **inventory_set_request** | [**InventorySetRequest**](InventorySetRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

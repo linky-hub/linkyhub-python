@@ -99,7 +99,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **teams_branding_update**
-> object teams_branding_update(team_id, teams_branding_update_request)
+> object teams_branding_update(team_id, teams_branding_update_request, idempotency_key=idempotency_key)
 
 Set the logo and colours. Colours replace the whole set; anything but #rgb or #rrggbb is dropped.
 
@@ -138,10 +138,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.TeamsApi(api_client)
     team_id = 'team_id_example' # str | 
     teams_branding_update_request = linkyhub_api.TeamsBrandingUpdateRequest() # TeamsBrandingUpdateRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Set the logo and colours. Colours replace the whole set; anything but #rgb or #rrggbb is dropped.
-        api_response = api_instance.teams_branding_update(team_id, teams_branding_update_request)
+        api_response = api_instance.teams_branding_update(team_id, teams_branding_update_request, idempotency_key=idempotency_key)
         print("The response of TeamsApi->teams_branding_update:\n")
         pprint(api_response)
     except Exception as e:
@@ -157,6 +158,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **team_id** | **str**|  | 
  **teams_branding_update_request** | [**TeamsBrandingUpdateRequest**](TeamsBrandingUpdateRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -181,7 +183,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **teams_create**
-> object teams_create(teams_create_request)
+> object teams_create(teams_create_request, idempotency_key=idempotency_key)
 
 Create a team, owned by the creator (Business).
 
@@ -219,10 +221,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.TeamsApi(api_client)
     teams_create_request = linkyhub_api.TeamsCreateRequest() # TeamsCreateRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Create a team, owned by the creator (Business).
-        api_response = api_instance.teams_create(teams_create_request)
+        api_response = api_instance.teams_create(teams_create_request, idempotency_key=idempotency_key)
         print("The response of TeamsApi->teams_create:\n")
         pprint(api_response)
     except Exception as e:
@@ -237,6 +240,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **teams_create_request** | [**TeamsCreateRequest**](TeamsCreateRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -261,7 +265,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **teams_delete**
-> object teams_delete(team_id)
+> object teams_delete(team_id, idempotency_key=idempotency_key)
 
 Delete a team. Its profiles survive, detached from it.
 
@@ -298,10 +302,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.TeamsApi(api_client)
     team_id = 'team_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Delete a team. Its profiles survive, detached from it.
-        api_response = api_instance.teams_delete(team_id)
+        api_response = api_instance.teams_delete(team_id, idempotency_key=idempotency_key)
         print("The response of TeamsApi->teams_delete:\n")
         pprint(api_response)
     except Exception as e:
@@ -316,6 +321,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **team_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -419,7 +425,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **teams_invites_create**
-> object teams_invites_create(team_id, teams_invites_create_request)
+> object teams_invites_create(team_id, teams_invites_create_request, idempotency_key=idempotency_key)
 
 Invite someone to a team.
 
@@ -458,10 +464,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.TeamsApi(api_client)
     team_id = 'team_id_example' # str | 
     teams_invites_create_request = linkyhub_api.TeamsInvitesCreateRequest() # TeamsInvitesCreateRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Invite someone to a team.
-        api_response = api_instance.teams_invites_create(team_id, teams_invites_create_request)
+        api_response = api_instance.teams_invites_create(team_id, teams_invites_create_request, idempotency_key=idempotency_key)
         print("The response of TeamsApi->teams_invites_create:\n")
         pprint(api_response)
     except Exception as e:
@@ -477,6 +484,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **team_id** | **str**|  | 
  **teams_invites_create_request** | [**TeamsInvitesCreateRequest**](TeamsInvitesCreateRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -501,7 +509,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **teams_invites_delete**
-> object teams_invites_delete(team_id, invite_id)
+> object teams_invites_delete(team_id, invite_id, idempotency_key=idempotency_key)
 
 Withdraw a pending invite.
 
@@ -539,10 +547,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.TeamsApi(api_client)
     team_id = 'team_id_example' # str | 
     invite_id = 'invite_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Withdraw a pending invite.
-        api_response = api_instance.teams_invites_delete(team_id, invite_id)
+        api_response = api_instance.teams_invites_delete(team_id, invite_id, idempotency_key=idempotency_key)
         print("The response of TeamsApi->teams_invites_delete:\n")
         pprint(api_response)
     except Exception as e:
@@ -558,6 +567,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **team_id** | **str**|  | 
  **invite_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -658,7 +668,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **teams_members_delete**
-> object teams_members_delete(team_id, member_user_id)
+> object teams_members_delete(team_id, member_user_id, idempotency_key=idempotency_key)
 
 Remove a member from a team.
 
@@ -696,10 +706,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.TeamsApi(api_client)
     team_id = 'team_id_example' # str | 
     member_user_id = 'member_user_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Remove a member from a team.
-        api_response = api_instance.teams_members_delete(team_id, member_user_id)
+        api_response = api_instance.teams_members_delete(team_id, member_user_id, idempotency_key=idempotency_key)
         print("The response of TeamsApi->teams_members_delete:\n")
         pprint(api_response)
     except Exception as e:
@@ -715,6 +726,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **team_id** | **str**|  | 
  **member_user_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -739,7 +751,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **teams_members_update**
-> object teams_members_update(team_id, member_user_id, teams_members_update_request)
+> object teams_members_update(team_id, member_user_id, teams_members_update_request, idempotency_key=idempotency_key)
 
 Change a member’s role.
 
@@ -779,10 +791,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     team_id = 'team_id_example' # str | 
     member_user_id = 'member_user_id_example' # str | 
     teams_members_update_request = linkyhub_api.TeamsMembersUpdateRequest() # TeamsMembersUpdateRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Change a member’s role.
-        api_response = api_instance.teams_members_update(team_id, member_user_id, teams_members_update_request)
+        api_response = api_instance.teams_members_update(team_id, member_user_id, teams_members_update_request, idempotency_key=idempotency_key)
         print("The response of TeamsApi->teams_members_update:\n")
         pprint(api_response)
     except Exception as e:
@@ -799,6 +812,7 @@ Name | Type | Description  | Notes
  **team_id** | **str**|  | 
  **member_user_id** | **str**|  | 
  **teams_members_update_request** | [**TeamsMembersUpdateRequest**](TeamsMembersUpdateRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -823,7 +837,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **teams_profiles_create**
-> object teams_profiles_create(team_id, teams_profiles_create_request)
+> object teams_profiles_create(team_id, teams_profiles_create_request, idempotency_key=idempotency_key)
 
 Add a profile to a team, under a new username, as a draft page.
 
@@ -862,10 +876,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.TeamsApi(api_client)
     team_id = 'team_id_example' # str | 
     teams_profiles_create_request = linkyhub_api.TeamsProfilesCreateRequest() # TeamsProfilesCreateRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Add a profile to a team, under a new username, as a draft page.
-        api_response = api_instance.teams_profiles_create(team_id, teams_profiles_create_request)
+        api_response = api_instance.teams_profiles_create(team_id, teams_profiles_create_request, idempotency_key=idempotency_key)
         print("The response of TeamsApi->teams_profiles_create:\n")
         pprint(api_response)
     except Exception as e:
@@ -881,6 +896,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **team_id** | **str**|  | 
  **teams_profiles_create_request** | [**TeamsProfilesCreateRequest**](TeamsProfilesCreateRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -985,7 +1001,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **teams_update**
-> object teams_update(team_id, teams_create_request)
+> object teams_update(team_id, teams_create_request, idempotency_key=idempotency_key)
 
 Rename a team.
 
@@ -1024,10 +1040,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.TeamsApi(api_client)
     team_id = 'team_id_example' # str | 
     teams_create_request = linkyhub_api.TeamsCreateRequest() # TeamsCreateRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Rename a team.
-        api_response = api_instance.teams_update(team_id, teams_create_request)
+        api_response = api_instance.teams_update(team_id, teams_create_request, idempotency_key=idempotency_key)
         print("The response of TeamsApi->teams_update:\n")
         pprint(api_response)
     except Exception as e:
@@ -1043,6 +1060,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **team_id** | **str**|  | 
  **teams_create_request** | [**TeamsCreateRequest**](TeamsCreateRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

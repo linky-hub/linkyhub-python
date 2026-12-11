@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from linkyhub_api.models.pages_update_request_link_settings import PagesUpdateRequestLinkSettings
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -29,10 +30,12 @@ class PagesUpdateRequest(BaseModel):
     """ # noqa: E501
     seo_title: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, alias="seoTitle")
     seo_description: Optional[Annotated[str, Field(strict=True, max_length=300)]] = Field(default=None, alias="seoDescription")
+    og_image_url: Optional[Annotated[str, Field(strict=True, max_length=2048)]] = Field(default=None, description="Share image (og:image), 1200×630 works best; upload with POST /media. null uses the generated card.", alias="ogImageUrl")
     custom_css: Optional[Annotated[str, Field(strict=True, max_length=20000)]] = Field(default=None, alias="customCss")
     hide_branding: Optional[StrictBool] = Field(default=None, alias="hideBranding")
+    link_settings: Optional[PagesUpdateRequestLinkSettings] = Field(default=None, alias="linkSettings")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["seoTitle", "seoDescription", "customCss", "hideBranding"]
+    __properties: ClassVar[List[str]] = ["seoTitle", "seoDescription", "ogImageUrl", "customCss", "hideBranding", "linkSettings"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -75,6 +78,9 @@ class PagesUpdateRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of link_settings
+        if self.link_settings:
+            _dict['linkSettings'] = self.link_settings.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -89,6 +95,11 @@ class PagesUpdateRequest(BaseModel):
         # and model_fields_set contains the field
         if self.seo_description is None and "seo_description" in self.model_fields_set:
             _dict['seoDescription'] = None
+
+        # set to None if og_image_url (nullable) is None
+        # and model_fields_set contains the field
+        if self.og_image_url is None and "og_image_url" in self.model_fields_set:
+            _dict['ogImageUrl'] = None
 
         # set to None if custom_css (nullable) is None
         # and model_fields_set contains the field
@@ -109,8 +120,10 @@ class PagesUpdateRequest(BaseModel):
         _obj = cls.model_validate({
             "seoTitle": obj.get("seoTitle"),
             "seoDescription": obj.get("seoDescription"),
+            "ogImageUrl": obj.get("ogImageUrl"),
             "customCss": obj.get("customCss"),
-            "hideBranding": obj.get("hideBranding")
+            "hideBranding": obj.get("hideBranding"),
+            "linkSettings": PagesUpdateRequestLinkSettings.from_dict(obj["linkSettings"]) if obj.get("linkSettings") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

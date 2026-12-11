@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **secondary_color** | **str** |  | 
 **font_family** | **str** |  | 
 **font_source** | **str** |  | 
+**typography** | [**PagesThemeRequestThemeTypography**](PagesThemeRequestThemeTypography.md) |  | [optional] 
 **layout** | **str** |  | 
 **button_style** | **str** |  | 
 **button_radius** | **int** |  | 
@@ -19,6 +20,9 @@ Name | Type | Description | Notes
 **background_image_url** | **str** |  | [optional] 
 **background_video_url** | **str** |  | [optional] 
 **background_config** | **object** |  | [optional] 
+**motion** | [**PagesThemeRequestThemeMotion**](PagesThemeRequestThemeMotion.md) |  | [optional] 
+**responsive** | [**PagesThemeRequestThemeResponsive**](PagesThemeRequestThemeResponsive.md) |  | [optional] 
+**components** | [**PagesThemeRequestThemeComponents**](PagesThemeRequestThemeComponents.md) |  | [optional] 
 
 ## Example
 

@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from pydantic import Field
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 from typing_extensions import Annotated
 from linkyhub_api.models.deals_create_request import DealsCreateRequest
 from linkyhub_api.models.deals_notes_create_request import DealsNotesCreateRequest
@@ -47,6 +47,7 @@ class DealsApi:
     def deals_create(
         self,
         deals_create_request: DealsCreateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -65,6 +66,8 @@ class DealsApi:
 
         :param deals_create_request: (required)
         :type deals_create_request: DealsCreateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -89,6 +92,7 @@ class DealsApi:
 
         _param = self._deals_create_serialize(
             deals_create_request=deals_create_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -113,6 +117,7 @@ class DealsApi:
     def deals_create_with_http_info(
         self,
         deals_create_request: DealsCreateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -131,6 +136,8 @@ class DealsApi:
 
         :param deals_create_request: (required)
         :type deals_create_request: DealsCreateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -155,6 +162,7 @@ class DealsApi:
 
         _param = self._deals_create_serialize(
             deals_create_request=deals_create_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -179,6 +187,7 @@ class DealsApi:
     def deals_create_without_preload_content(
         self,
         deals_create_request: DealsCreateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -197,6 +206,8 @@ class DealsApi:
 
         :param deals_create_request: (required)
         :type deals_create_request: DealsCreateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -221,6 +232,7 @@ class DealsApi:
 
         _param = self._deals_create_serialize(
             deals_create_request=deals_create_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -240,6 +252,7 @@ class DealsApi:
     def _deals_create_serialize(
         self,
         deals_create_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -263,6 +276,8 @@ class DealsApi:
         # process the path parameters
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if deals_create_request is not None:
@@ -319,6 +334,7 @@ class DealsApi:
     def deals_delete(
         self,
         deal_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -337,6 +353,8 @@ class DealsApi:
 
         :param deal_id: (required)
         :type deal_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -361,6 +379,7 @@ class DealsApi:
 
         _param = self._deals_delete_serialize(
             deal_id=deal_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -385,6 +404,7 @@ class DealsApi:
     def deals_delete_with_http_info(
         self,
         deal_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -403,6 +423,8 @@ class DealsApi:
 
         :param deal_id: (required)
         :type deal_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -427,6 +449,7 @@ class DealsApi:
 
         _param = self._deals_delete_serialize(
             deal_id=deal_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -451,6 +474,7 @@ class DealsApi:
     def deals_delete_without_preload_content(
         self,
         deal_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -469,6 +493,8 @@ class DealsApi:
 
         :param deal_id: (required)
         :type deal_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -493,6 +519,7 @@ class DealsApi:
 
         _param = self._deals_delete_serialize(
             deal_id=deal_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -512,6 +539,7 @@ class DealsApi:
     def _deals_delete_serialize(
         self,
         deal_id,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -537,6 +565,8 @@ class DealsApi:
             _path_params['dealId'] = deal_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
 
@@ -837,6 +867,7 @@ class DealsApi:
     def deals_invoice(
         self,
         deal_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -855,6 +886,8 @@ class DealsApi:
 
         :param deal_id: (required)
         :type deal_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -879,6 +912,7 @@ class DealsApi:
 
         _param = self._deals_invoice_serialize(
             deal_id=deal_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -903,6 +937,7 @@ class DealsApi:
     def deals_invoice_with_http_info(
         self,
         deal_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -921,6 +956,8 @@ class DealsApi:
 
         :param deal_id: (required)
         :type deal_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -945,6 +982,7 @@ class DealsApi:
 
         _param = self._deals_invoice_serialize(
             deal_id=deal_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -969,6 +1007,7 @@ class DealsApi:
     def deals_invoice_without_preload_content(
         self,
         deal_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -987,6 +1026,8 @@ class DealsApi:
 
         :param deal_id: (required)
         :type deal_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1011,6 +1052,7 @@ class DealsApi:
 
         _param = self._deals_invoice_serialize(
             deal_id=deal_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1030,6 +1072,7 @@ class DealsApi:
     def _deals_invoice_serialize(
         self,
         deal_id,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -1055,6 +1098,8 @@ class DealsApi:
             _path_params['dealId'] = deal_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
 
@@ -1341,6 +1386,7 @@ class DealsApi:
         self,
         deal_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         deals_notes_create_request: DealsNotesCreateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1361,6 +1407,8 @@ class DealsApi:
         :type deal_id: str
         :param deals_notes_create_request: (required)
         :type deals_notes_create_request: DealsNotesCreateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1386,6 +1434,7 @@ class DealsApi:
         _param = self._deals_notes_create_serialize(
             deal_id=deal_id,
             deals_notes_create_request=deals_notes_create_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1411,6 +1460,7 @@ class DealsApi:
         self,
         deal_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         deals_notes_create_request: DealsNotesCreateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1431,6 +1481,8 @@ class DealsApi:
         :type deal_id: str
         :param deals_notes_create_request: (required)
         :type deals_notes_create_request: DealsNotesCreateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1456,6 +1508,7 @@ class DealsApi:
         _param = self._deals_notes_create_serialize(
             deal_id=deal_id,
             deals_notes_create_request=deals_notes_create_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1481,6 +1534,7 @@ class DealsApi:
         self,
         deal_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         deals_notes_create_request: DealsNotesCreateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1501,6 +1555,8 @@ class DealsApi:
         :type deal_id: str
         :param deals_notes_create_request: (required)
         :type deals_notes_create_request: DealsNotesCreateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1526,6 +1582,7 @@ class DealsApi:
         _param = self._deals_notes_create_serialize(
             deal_id=deal_id,
             deals_notes_create_request=deals_notes_create_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1546,6 +1603,7 @@ class DealsApi:
         self,
         deal_id,
         deals_notes_create_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -1571,6 +1629,8 @@ class DealsApi:
             _path_params['dealId'] = deal_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if deals_notes_create_request is not None:
@@ -1628,6 +1688,7 @@ class DealsApi:
         self,
         deal_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         deals_replace_request: DealsReplaceRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1648,6 +1709,8 @@ class DealsApi:
         :type deal_id: str
         :param deals_replace_request: (required)
         :type deals_replace_request: DealsReplaceRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1673,6 +1736,7 @@ class DealsApi:
         _param = self._deals_replace_serialize(
             deal_id=deal_id,
             deals_replace_request=deals_replace_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1698,6 +1762,7 @@ class DealsApi:
         self,
         deal_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         deals_replace_request: DealsReplaceRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1718,6 +1783,8 @@ class DealsApi:
         :type deal_id: str
         :param deals_replace_request: (required)
         :type deals_replace_request: DealsReplaceRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1743,6 +1810,7 @@ class DealsApi:
         _param = self._deals_replace_serialize(
             deal_id=deal_id,
             deals_replace_request=deals_replace_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1768,6 +1836,7 @@ class DealsApi:
         self,
         deal_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         deals_replace_request: DealsReplaceRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1788,6 +1857,8 @@ class DealsApi:
         :type deal_id: str
         :param deals_replace_request: (required)
         :type deals_replace_request: DealsReplaceRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1813,6 +1884,7 @@ class DealsApi:
         _param = self._deals_replace_serialize(
             deal_id=deal_id,
             deals_replace_request=deals_replace_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1833,6 +1905,7 @@ class DealsApi:
         self,
         deal_id,
         deals_replace_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -1858,6 +1931,8 @@ class DealsApi:
             _path_params['dealId'] = deal_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if deals_replace_request is not None:
@@ -1915,6 +1990,7 @@ class DealsApi:
         self,
         deal_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         deals_update_request: DealsUpdateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1935,6 +2011,8 @@ class DealsApi:
         :type deal_id: str
         :param deals_update_request: (required)
         :type deals_update_request: DealsUpdateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1960,6 +2038,7 @@ class DealsApi:
         _param = self._deals_update_serialize(
             deal_id=deal_id,
             deals_update_request=deals_update_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1985,6 +2064,7 @@ class DealsApi:
         self,
         deal_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         deals_update_request: DealsUpdateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2005,6 +2085,8 @@ class DealsApi:
         :type deal_id: str
         :param deals_update_request: (required)
         :type deals_update_request: DealsUpdateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2030,6 +2112,7 @@ class DealsApi:
         _param = self._deals_update_serialize(
             deal_id=deal_id,
             deals_update_request=deals_update_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2055,6 +2138,7 @@ class DealsApi:
         self,
         deal_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         deals_update_request: DealsUpdateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2075,6 +2159,8 @@ class DealsApi:
         :type deal_id: str
         :param deals_update_request: (required)
         :type deals_update_request: DealsUpdateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2100,6 +2186,7 @@ class DealsApi:
         _param = self._deals_update_serialize(
             deal_id=deal_id,
             deals_update_request=deals_update_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2120,6 +2207,7 @@ class DealsApi:
         self,
         deal_id,
         deals_update_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -2145,6 +2233,8 @@ class DealsApi:
             _path_params['dealId'] = deal_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if deals_update_request is not None:
