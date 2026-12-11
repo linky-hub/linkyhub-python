@@ -9,6 +9,8 @@ if [ "${1:-}" != "--offline" ]; then
     || curl -fsSL https://linkyhub.net/api/v3/openapi.json -o openapi.json.new
   mv openapi.json.new openapi.json
 fi
+# `{}` maps (additionalProperties: {}) crash the Python generator; `true` means the same.
+node -e 'const fs=require("fs");const s=JSON.parse(fs.readFileSync("openapi.json","utf8"));(function w(n){if(!n||typeof n!=="object")return;if(n.additionalProperties&&typeof n.additionalProperties==="object"&&!Object.keys(n.additionalProperties).length)n.additionalProperties=true;Object.values(n).forEach(w)})(s);fs.writeFileSync("openapi.json",JSON.stringify(s,null,2)+"\n")'
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT; mkdir "$tmp/out"
 # Spec in and code out over stdin/stdout, so no volume mount is needed (works with colima/remote docker).
 tar c openapi.json | docker run --rm -i --entrypoint sh openapitools/openapi-generator-cli:$GEN_VERSION -c \
