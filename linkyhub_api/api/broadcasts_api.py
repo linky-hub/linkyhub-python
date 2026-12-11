@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from pydantic import Field
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 from typing_extensions import Annotated
 from linkyhub_api.models.broadcasts_create_request import BroadcastsCreateRequest
 from linkyhub_api.models.broadcasts_schedule_request import BroadcastsScheduleRequest
@@ -46,6 +46,7 @@ class BroadcastsApi:
     def broadcasts_cancel(
         self,
         broadcast_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -64,6 +65,8 @@ class BroadcastsApi:
 
         :param broadcast_id: (required)
         :type broadcast_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -88,6 +91,7 @@ class BroadcastsApi:
 
         _param = self._broadcasts_cancel_serialize(
             broadcast_id=broadcast_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -112,6 +116,7 @@ class BroadcastsApi:
     def broadcasts_cancel_with_http_info(
         self,
         broadcast_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -130,6 +135,8 @@ class BroadcastsApi:
 
         :param broadcast_id: (required)
         :type broadcast_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -154,6 +161,7 @@ class BroadcastsApi:
 
         _param = self._broadcasts_cancel_serialize(
             broadcast_id=broadcast_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -178,6 +186,7 @@ class BroadcastsApi:
     def broadcasts_cancel_without_preload_content(
         self,
         broadcast_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -196,6 +205,8 @@ class BroadcastsApi:
 
         :param broadcast_id: (required)
         :type broadcast_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -220,6 +231,7 @@ class BroadcastsApi:
 
         _param = self._broadcasts_cancel_serialize(
             broadcast_id=broadcast_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -239,6 +251,7 @@ class BroadcastsApi:
     def _broadcasts_cancel_serialize(
         self,
         broadcast_id,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -264,6 +277,8 @@ class BroadcastsApi:
             _path_params['broadcastId'] = broadcast_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
 
@@ -305,6 +320,7 @@ class BroadcastsApi:
     def broadcasts_create(
         self,
         broadcasts_create_request: BroadcastsCreateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -323,6 +339,8 @@ class BroadcastsApi:
 
         :param broadcasts_create_request: (required)
         :type broadcasts_create_request: BroadcastsCreateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -347,6 +365,7 @@ class BroadcastsApi:
 
         _param = self._broadcasts_create_serialize(
             broadcasts_create_request=broadcasts_create_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -371,6 +390,7 @@ class BroadcastsApi:
     def broadcasts_create_with_http_info(
         self,
         broadcasts_create_request: BroadcastsCreateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -389,6 +409,8 @@ class BroadcastsApi:
 
         :param broadcasts_create_request: (required)
         :type broadcasts_create_request: BroadcastsCreateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -413,6 +435,7 @@ class BroadcastsApi:
 
         _param = self._broadcasts_create_serialize(
             broadcasts_create_request=broadcasts_create_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -437,6 +460,7 @@ class BroadcastsApi:
     def broadcasts_create_without_preload_content(
         self,
         broadcasts_create_request: BroadcastsCreateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -455,6 +479,8 @@ class BroadcastsApi:
 
         :param broadcasts_create_request: (required)
         :type broadcasts_create_request: BroadcastsCreateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -479,6 +505,7 @@ class BroadcastsApi:
 
         _param = self._broadcasts_create_serialize(
             broadcasts_create_request=broadcasts_create_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -498,6 +525,7 @@ class BroadcastsApi:
     def _broadcasts_create_serialize(
         self,
         broadcasts_create_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -521,6 +549,8 @@ class BroadcastsApi:
         # process the path parameters
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if broadcasts_create_request is not None:
@@ -1081,6 +1111,7 @@ class BroadcastsApi:
         self,
         broadcast_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         broadcasts_schedule_request: BroadcastsScheduleRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1101,6 +1132,8 @@ class BroadcastsApi:
         :type broadcast_id: str
         :param broadcasts_schedule_request: (required)
         :type broadcasts_schedule_request: BroadcastsScheduleRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1126,6 +1159,7 @@ class BroadcastsApi:
         _param = self._broadcasts_schedule_serialize(
             broadcast_id=broadcast_id,
             broadcasts_schedule_request=broadcasts_schedule_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1151,6 +1185,7 @@ class BroadcastsApi:
         self,
         broadcast_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         broadcasts_schedule_request: BroadcastsScheduleRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1171,6 +1206,8 @@ class BroadcastsApi:
         :type broadcast_id: str
         :param broadcasts_schedule_request: (required)
         :type broadcasts_schedule_request: BroadcastsScheduleRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1196,6 +1233,7 @@ class BroadcastsApi:
         _param = self._broadcasts_schedule_serialize(
             broadcast_id=broadcast_id,
             broadcasts_schedule_request=broadcasts_schedule_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1221,6 +1259,7 @@ class BroadcastsApi:
         self,
         broadcast_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         broadcasts_schedule_request: BroadcastsScheduleRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1241,6 +1280,8 @@ class BroadcastsApi:
         :type broadcast_id: str
         :param broadcasts_schedule_request: (required)
         :type broadcasts_schedule_request: BroadcastsScheduleRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1266,6 +1307,7 @@ class BroadcastsApi:
         _param = self._broadcasts_schedule_serialize(
             broadcast_id=broadcast_id,
             broadcasts_schedule_request=broadcasts_schedule_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1286,6 +1328,7 @@ class BroadcastsApi:
         self,
         broadcast_id,
         broadcasts_schedule_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -1311,6 +1354,8 @@ class BroadcastsApi:
             _path_params['broadcastId'] = broadcast_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if broadcasts_schedule_request is not None:
@@ -1367,6 +1412,7 @@ class BroadcastsApi:
     def broadcasts_test(
         self,
         broadcast_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1385,6 +1431,8 @@ class BroadcastsApi:
 
         :param broadcast_id: (required)
         :type broadcast_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1409,6 +1457,7 @@ class BroadcastsApi:
 
         _param = self._broadcasts_test_serialize(
             broadcast_id=broadcast_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1433,6 +1482,7 @@ class BroadcastsApi:
     def broadcasts_test_with_http_info(
         self,
         broadcast_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1451,6 +1501,8 @@ class BroadcastsApi:
 
         :param broadcast_id: (required)
         :type broadcast_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1475,6 +1527,7 @@ class BroadcastsApi:
 
         _param = self._broadcasts_test_serialize(
             broadcast_id=broadcast_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1499,6 +1552,7 @@ class BroadcastsApi:
     def broadcasts_test_without_preload_content(
         self,
         broadcast_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1517,6 +1571,8 @@ class BroadcastsApi:
 
         :param broadcast_id: (required)
         :type broadcast_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1541,6 +1597,7 @@ class BroadcastsApi:
 
         _param = self._broadcasts_test_serialize(
             broadcast_id=broadcast_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1560,6 +1617,7 @@ class BroadcastsApi:
     def _broadcasts_test_serialize(
         self,
         broadcast_id,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -1585,6 +1643,8 @@ class BroadcastsApi:
             _path_params['broadcastId'] = broadcast_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
 
@@ -1627,6 +1687,7 @@ class BroadcastsApi:
         self,
         broadcast_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         broadcasts_update_request: BroadcastsUpdateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1647,6 +1708,8 @@ class BroadcastsApi:
         :type broadcast_id: str
         :param broadcasts_update_request: (required)
         :type broadcasts_update_request: BroadcastsUpdateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1672,6 +1735,7 @@ class BroadcastsApi:
         _param = self._broadcasts_update_serialize(
             broadcast_id=broadcast_id,
             broadcasts_update_request=broadcasts_update_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1697,6 +1761,7 @@ class BroadcastsApi:
         self,
         broadcast_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         broadcasts_update_request: BroadcastsUpdateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1717,6 +1782,8 @@ class BroadcastsApi:
         :type broadcast_id: str
         :param broadcasts_update_request: (required)
         :type broadcasts_update_request: BroadcastsUpdateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1742,6 +1809,7 @@ class BroadcastsApi:
         _param = self._broadcasts_update_serialize(
             broadcast_id=broadcast_id,
             broadcasts_update_request=broadcasts_update_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1767,6 +1835,7 @@ class BroadcastsApi:
         self,
         broadcast_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         broadcasts_update_request: BroadcastsUpdateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1787,6 +1856,8 @@ class BroadcastsApi:
         :type broadcast_id: str
         :param broadcasts_update_request: (required)
         :type broadcasts_update_request: BroadcastsUpdateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1812,6 +1883,7 @@ class BroadcastsApi:
         _param = self._broadcasts_update_serialize(
             broadcast_id=broadcast_id,
             broadcasts_update_request=broadcasts_update_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1832,6 +1904,7 @@ class BroadcastsApi:
         self,
         broadcast_id,
         broadcasts_update_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -1857,6 +1930,8 @@ class BroadcastsApi:
             _path_params['broadcastId'] = broadcast_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if broadcasts_update_request is not None:

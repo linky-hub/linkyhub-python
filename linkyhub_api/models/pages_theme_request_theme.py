@@ -20,6 +20,10 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from linkyhub_api.models.pages_theme_request_theme_components import PagesThemeRequestThemeComponents
+from linkyhub_api.models.pages_theme_request_theme_motion import PagesThemeRequestThemeMotion
+from linkyhub_api.models.pages_theme_request_theme_responsive import PagesThemeRequestThemeResponsive
+from linkyhub_api.models.pages_theme_request_theme_typography import PagesThemeRequestThemeTypography
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -34,6 +38,7 @@ class PagesThemeRequestTheme(BaseModel):
     secondary_color: StrictStr = Field(alias="secondaryColor")
     font_family: Annotated[str, Field(strict=True, max_length=40)] = Field(alias="fontFamily")
     font_source: StrictStr = Field(alias="fontSource")
+    typography: Optional[PagesThemeRequestThemeTypography] = None
     layout: StrictStr
     button_style: StrictStr = Field(alias="buttonStyle")
     button_radius: Annotated[int, Field(le=64, strict=True, ge=0)] = Field(alias="buttonRadius")
@@ -41,14 +46,17 @@ class PagesThemeRequestTheme(BaseModel):
     background_image_url: Optional[Annotated[str, Field(strict=True, max_length=2048)]] = Field(default=None, alias="backgroundImageUrl")
     background_video_url: Optional[Annotated[str, Field(strict=True, max_length=2048)]] = Field(default=None, alias="backgroundVideoUrl")
     background_config: Optional[Dict[str, Any]] = Field(default=None, alias="backgroundConfig")
+    motion: Optional[PagesThemeRequestThemeMotion] = None
+    responsive: Optional[PagesThemeRequestThemeResponsive] = None
+    components: Optional[PagesThemeRequestThemeComponents] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["backgroundColor", "textColor", "buttonColor", "accentColor", "secondaryColor", "fontFamily", "fontSource", "layout", "buttonStyle", "buttonRadius", "backgroundType", "backgroundImageUrl", "backgroundVideoUrl", "backgroundConfig"]
+    __properties: ClassVar[List[str]] = ["backgroundColor", "textColor", "buttonColor", "accentColor", "secondaryColor", "fontFamily", "fontSource", "typography", "layout", "buttonStyle", "buttonRadius", "backgroundType", "backgroundImageUrl", "backgroundVideoUrl", "backgroundConfig", "motion", "responsive", "components"]
 
     @field_validator('font_source')
     def font_source_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in set(['system', 'google']):
-            raise ValueError("must be one of enum values ('system', 'google')")
+        if value not in set(['system', 'google', 'custom']):
+            raise ValueError("must be one of enum values ('system', 'google', 'custom')")
         return value
 
     @field_validator('layout')
@@ -113,6 +121,18 @@ class PagesThemeRequestTheme(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of typography
+        if self.typography:
+            _dict['typography'] = self.typography.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of motion
+        if self.motion:
+            _dict['motion'] = self.motion.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of responsive
+        if self.responsive:
+            _dict['responsive'] = self.responsive.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of components
+        if self.components:
+            _dict['components'] = self.components.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -147,13 +167,17 @@ class PagesThemeRequestTheme(BaseModel):
             "secondaryColor": obj.get("secondaryColor"),
             "fontFamily": obj.get("fontFamily"),
             "fontSource": obj.get("fontSource"),
+            "typography": PagesThemeRequestThemeTypography.from_dict(obj["typography"]) if obj.get("typography") is not None else None,
             "layout": obj.get("layout"),
             "buttonStyle": obj.get("buttonStyle"),
             "buttonRadius": obj.get("buttonRadius"),
             "backgroundType": obj.get("backgroundType"),
             "backgroundImageUrl": obj.get("backgroundImageUrl"),
             "backgroundVideoUrl": obj.get("backgroundVideoUrl"),
-            "backgroundConfig": obj.get("backgroundConfig")
+            "backgroundConfig": obj.get("backgroundConfig"),
+            "motion": PagesThemeRequestThemeMotion.from_dict(obj["motion"]) if obj.get("motion") is not None else None,
+            "responsive": PagesThemeRequestThemeResponsive.from_dict(obj["responsive"]) if obj.get("responsive") is not None else None,
+            "components": PagesThemeRequestThemeComponents.from_dict(obj["components"]) if obj.get("components") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

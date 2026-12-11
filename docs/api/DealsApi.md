@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 
 # **deals_create**
-> object deals_create(deals_create_request)
+> object deals_create(deals_create_request, idempotency_key=idempotency_key)
 
 Start tracking a brand deal.
 
@@ -53,10 +53,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.DealsApi(api_client)
     deals_create_request = linkyhub_api.DealsCreateRequest() # DealsCreateRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Start tracking a brand deal.
-        api_response = api_instance.deals_create(deals_create_request)
+        api_response = api_instance.deals_create(deals_create_request, idempotency_key=idempotency_key)
         print("The response of DealsApi->deals_create:\n")
         pprint(api_response)
     except Exception as e:
@@ -71,6 +72,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **deals_create_request** | [**DealsCreateRequest**](DealsCreateRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -95,7 +97,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **deals_delete**
-> object deals_delete(deal_id)
+> object deals_delete(deal_id, idempotency_key=idempotency_key)
 
 Delete a deal. An invoice raised from it stays.
 
@@ -132,10 +134,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.DealsApi(api_client)
     deal_id = 'deal_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Delete a deal. An invoice raised from it stays.
-        api_response = api_instance.deals_delete(deal_id)
+        api_response = api_instance.deals_delete(deal_id, idempotency_key=idempotency_key)
         print("The response of DealsApi->deals_delete:\n")
         pprint(api_response)
     except Exception as e:
@@ -150,6 +153,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **deal_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -253,7 +257,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **deals_invoice**
-> object deals_invoice(deal_id)
+> object deals_invoice(deal_id, idempotency_key=idempotency_key)
 
 Raise a draft invoice from a deal’s brand, contact, value and deliverables. Once per deal.
 
@@ -290,10 +294,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.DealsApi(api_client)
     deal_id = 'deal_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Raise a draft invoice from a deal’s brand, contact, value and deliverables. Once per deal.
-        api_response = api_instance.deals_invoice(deal_id)
+        api_response = api_instance.deals_invoice(deal_id, idempotency_key=idempotency_key)
         print("The response of DealsApi->deals_invoice:\n")
         pprint(api_response)
     except Exception as e:
@@ -308,6 +313,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **deal_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -408,7 +414,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **deals_notes_create**
-> object deals_notes_create(deal_id, deals_notes_create_request)
+> object deals_notes_create(deal_id, deals_notes_create_request, idempotency_key=idempotency_key)
 
 Add a note to a deal.
 
@@ -447,10 +453,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.DealsApi(api_client)
     deal_id = 'deal_id_example' # str | 
     deals_notes_create_request = linkyhub_api.DealsNotesCreateRequest() # DealsNotesCreateRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Add a note to a deal.
-        api_response = api_instance.deals_notes_create(deal_id, deals_notes_create_request)
+        api_response = api_instance.deals_notes_create(deal_id, deals_notes_create_request, idempotency_key=idempotency_key)
         print("The response of DealsApi->deals_notes_create:\n")
         pprint(api_response)
     except Exception as e:
@@ -466,6 +473,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **deal_id** | **str**|  | 
  **deals_notes_create_request** | [**DealsNotesCreateRequest**](DealsNotesCreateRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -490,7 +498,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **deals_replace**
-> object deals_replace(deal_id, deals_replace_request)
+> object deals_replace(deal_id, deals_replace_request, idempotency_key=idempotency_key)
 
 Rewrite a deal’s details. Omitted optional fields are cleared; stage is kept unless sent.
 
@@ -529,10 +537,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.DealsApi(api_client)
     deal_id = 'deal_id_example' # str | 
     deals_replace_request = linkyhub_api.DealsReplaceRequest() # DealsReplaceRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Rewrite a deal’s details. Omitted optional fields are cleared; stage is kept unless sent.
-        api_response = api_instance.deals_replace(deal_id, deals_replace_request)
+        api_response = api_instance.deals_replace(deal_id, deals_replace_request, idempotency_key=idempotency_key)
         print("The response of DealsApi->deals_replace:\n")
         pprint(api_response)
     except Exception as e:
@@ -548,6 +557,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **deal_id** | **str**|  | 
  **deals_replace_request** | [**DealsReplaceRequest**](DealsReplaceRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -572,7 +582,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **deals_update**
-> object deals_update(deal_id, deals_update_request)
+> object deals_update(deal_id, deals_update_request, idempotency_key=idempotency_key)
 
 Move a deal to another stage.
 
@@ -611,10 +621,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.DealsApi(api_client)
     deal_id = 'deal_id_example' # str | 
     deals_update_request = linkyhub_api.DealsUpdateRequest() # DealsUpdateRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Move a deal to another stage.
-        api_response = api_instance.deals_update(deal_id, deals_update_request)
+        api_response = api_instance.deals_update(deal_id, deals_update_request, idempotency_key=idempotency_key)
         print("The response of DealsApi->deals_update:\n")
         pprint(api_response)
     except Exception as e:
@@ -630,6 +641,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **deal_id** | **str**|  | 
  **deals_update_request** | [**DealsUpdateRequest**](DealsUpdateRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from pydantic import Field, StrictStr
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 from typing_extensions import Annotated
 from linkyhub_api.models.profile_get200_response import ProfileGet200Response
 from linkyhub_api.models.profile_settings_update_request import ProfileSettingsUpdateRequest
@@ -45,6 +45,7 @@ class ProfileApi:
     @validate_call
     def profile_avatar_delete(
         self,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -61,6 +62,8 @@ class ProfileApi:
         """Remove the avatar.
 
 
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -84,6 +87,7 @@ class ProfileApi:
         """ # noqa: E501
 
         _param = self._profile_avatar_delete_serialize(
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -107,6 +111,7 @@ class ProfileApi:
     @validate_call
     def profile_avatar_delete_with_http_info(
         self,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -123,6 +128,8 @@ class ProfileApi:
         """Remove the avatar.
 
 
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -146,6 +153,7 @@ class ProfileApi:
         """ # noqa: E501
 
         _param = self._profile_avatar_delete_serialize(
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -169,6 +177,7 @@ class ProfileApi:
     @validate_call
     def profile_avatar_delete_without_preload_content(
         self,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -185,6 +194,8 @@ class ProfileApi:
         """Remove the avatar.
 
 
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -208,6 +219,7 @@ class ProfileApi:
         """ # noqa: E501
 
         _param = self._profile_avatar_delete_serialize(
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -226,6 +238,7 @@ class ProfileApi:
 
     def _profile_avatar_delete_serialize(
         self,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -249,6 +262,8 @@ class ProfileApi:
         # process the path parameters
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
 
@@ -290,6 +305,7 @@ class ProfileApi:
     def profile_avatar_upload(
         self,
         file: StrictStr,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -308,6 +324,8 @@ class ProfileApi:
 
         :param file: (required)
         :type file: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -332,6 +350,7 @@ class ProfileApi:
 
         _param = self._profile_avatar_upload_serialize(
             file=file,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -356,6 +375,7 @@ class ProfileApi:
     def profile_avatar_upload_with_http_info(
         self,
         file: StrictStr,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -374,6 +394,8 @@ class ProfileApi:
 
         :param file: (required)
         :type file: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -398,6 +420,7 @@ class ProfileApi:
 
         _param = self._profile_avatar_upload_serialize(
             file=file,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -422,6 +445,7 @@ class ProfileApi:
     def profile_avatar_upload_without_preload_content(
         self,
         file: StrictStr,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -440,6 +464,8 @@ class ProfileApi:
 
         :param file: (required)
         :type file: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -464,6 +490,7 @@ class ProfileApi:
 
         _param = self._profile_avatar_upload_serialize(
             file=file,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -483,6 +510,7 @@ class ProfileApi:
     def _profile_avatar_upload_serialize(
         self,
         file,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -506,6 +534,8 @@ class ProfileApi:
         # process the path parameters
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         if file is not None:
             _form_params.append(('file', file))
@@ -1050,6 +1080,7 @@ class ProfileApi:
     def profile_settings_update(
         self,
         profile_settings_update_request: ProfileSettingsUpdateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1068,6 +1099,8 @@ class ProfileApi:
 
         :param profile_settings_update_request: (required)
         :type profile_settings_update_request: ProfileSettingsUpdateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1092,6 +1125,7 @@ class ProfileApi:
 
         _param = self._profile_settings_update_serialize(
             profile_settings_update_request=profile_settings_update_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1116,6 +1150,7 @@ class ProfileApi:
     def profile_settings_update_with_http_info(
         self,
         profile_settings_update_request: ProfileSettingsUpdateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1134,6 +1169,8 @@ class ProfileApi:
 
         :param profile_settings_update_request: (required)
         :type profile_settings_update_request: ProfileSettingsUpdateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1158,6 +1195,7 @@ class ProfileApi:
 
         _param = self._profile_settings_update_serialize(
             profile_settings_update_request=profile_settings_update_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1182,6 +1220,7 @@ class ProfileApi:
     def profile_settings_update_without_preload_content(
         self,
         profile_settings_update_request: ProfileSettingsUpdateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1200,6 +1239,8 @@ class ProfileApi:
 
         :param profile_settings_update_request: (required)
         :type profile_settings_update_request: ProfileSettingsUpdateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1224,6 +1265,7 @@ class ProfileApi:
 
         _param = self._profile_settings_update_serialize(
             profile_settings_update_request=profile_settings_update_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1243,6 +1285,7 @@ class ProfileApi:
     def _profile_settings_update_serialize(
         self,
         profile_settings_update_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -1266,6 +1309,8 @@ class ProfileApi:
         # process the path parameters
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if profile_settings_update_request is not None:
@@ -1322,6 +1367,7 @@ class ProfileApi:
     def profile_update(
         self,
         profile_update_request: ProfileUpdateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1340,6 +1386,8 @@ class ProfileApi:
 
         :param profile_update_request: (required)
         :type profile_update_request: ProfileUpdateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1364,6 +1412,7 @@ class ProfileApi:
 
         _param = self._profile_update_serialize(
             profile_update_request=profile_update_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1388,6 +1437,7 @@ class ProfileApi:
     def profile_update_with_http_info(
         self,
         profile_update_request: ProfileUpdateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1406,6 +1456,8 @@ class ProfileApi:
 
         :param profile_update_request: (required)
         :type profile_update_request: ProfileUpdateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1430,6 +1482,7 @@ class ProfileApi:
 
         _param = self._profile_update_serialize(
             profile_update_request=profile_update_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1454,6 +1507,7 @@ class ProfileApi:
     def profile_update_without_preload_content(
         self,
         profile_update_request: ProfileUpdateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1472,6 +1526,8 @@ class ProfileApi:
 
         :param profile_update_request: (required)
         :type profile_update_request: ProfileUpdateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1496,6 +1552,7 @@ class ProfileApi:
 
         _param = self._profile_update_serialize(
             profile_update_request=profile_update_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1515,6 +1572,7 @@ class ProfileApi:
     def _profile_update_serialize(
         self,
         profile_update_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -1538,6 +1596,8 @@ class ProfileApi:
         # process the path parameters
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if profile_update_request is not None:
@@ -1855,6 +1915,7 @@ class ProfileApi:
     def profile_username_update(
         self,
         profile_username_update_request: ProfileUsernameUpdateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1873,6 +1934,8 @@ class ProfileApi:
 
         :param profile_username_update_request: (required)
         :type profile_username_update_request: ProfileUsernameUpdateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1897,6 +1960,7 @@ class ProfileApi:
 
         _param = self._profile_username_update_serialize(
             profile_username_update_request=profile_username_update_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1921,6 +1985,7 @@ class ProfileApi:
     def profile_username_update_with_http_info(
         self,
         profile_username_update_request: ProfileUsernameUpdateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1939,6 +2004,8 @@ class ProfileApi:
 
         :param profile_username_update_request: (required)
         :type profile_username_update_request: ProfileUsernameUpdateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1963,6 +2030,7 @@ class ProfileApi:
 
         _param = self._profile_username_update_serialize(
             profile_username_update_request=profile_username_update_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1987,6 +2055,7 @@ class ProfileApi:
     def profile_username_update_without_preload_content(
         self,
         profile_username_update_request: ProfileUsernameUpdateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2005,6 +2074,8 @@ class ProfileApi:
 
         :param profile_username_update_request: (required)
         :type profile_username_update_request: ProfileUsernameUpdateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2029,6 +2100,7 @@ class ProfileApi:
 
         _param = self._profile_username_update_serialize(
             profile_username_update_request=profile_username_update_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2048,6 +2120,7 @@ class ProfileApi:
     def _profile_username_update_serialize(
         self,
         profile_username_update_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -2071,6 +2144,8 @@ class ProfileApi:
         # process the path parameters
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if profile_username_update_request is not None:

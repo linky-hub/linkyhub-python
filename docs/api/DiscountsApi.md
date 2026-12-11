@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 
 # **discounts_create**
-> object discounts_create(discounts_create_request)
+> object discounts_create(discounts_create_request, idempotency_key=idempotency_key)
 
 Create a code buyers enter at checkout. Live immediately; it costs the creator real money.
 
@@ -49,10 +49,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.DiscountsApi(api_client)
     discounts_create_request = linkyhub_api.DiscountsCreateRequest() # DiscountsCreateRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Create a code buyers enter at checkout. Live immediately; it costs the creator real money.
-        api_response = api_instance.discounts_create(discounts_create_request)
+        api_response = api_instance.discounts_create(discounts_create_request, idempotency_key=idempotency_key)
         print("The response of DiscountsApi->discounts_create:\n")
         pprint(api_response)
     except Exception as e:
@@ -67,6 +68,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **discounts_create_request** | [**DiscountsCreateRequest**](DiscountsCreateRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -91,7 +93,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **discounts_delete**
-> object discounts_delete(discount_id)
+> object discounts_delete(discount_id, idempotency_key=idempotency_key)
 
 Delete a code. Orders that used it keep their price.
 
@@ -128,10 +130,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.DiscountsApi(api_client)
     discount_id = 'discount_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Delete a code. Orders that used it keep their price.
-        api_response = api_instance.discounts_delete(discount_id)
+        api_response = api_instance.discounts_delete(discount_id, idempotency_key=idempotency_key)
         print("The response of DiscountsApi->discounts_delete:\n")
         pprint(api_response)
     except Exception as e:
@@ -146,6 +149,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **discount_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -246,7 +250,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **discounts_update**
-> object discounts_update(discount_id, discounts_update_request)
+> object discounts_update(discount_id, discounts_update_request, idempotency_key=idempotency_key)
 
 Switch a code on or off.
 
@@ -285,10 +289,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.DiscountsApi(api_client)
     discount_id = 'discount_id_example' # str | 
     discounts_update_request = linkyhub_api.DiscountsUpdateRequest() # DiscountsUpdateRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Switch a code on or off.
-        api_response = api_instance.discounts_update(discount_id, discounts_update_request)
+        api_response = api_instance.discounts_update(discount_id, discounts_update_request, idempotency_key=idempotency_key)
         print("The response of DiscountsApi->discounts_update:\n")
         pprint(api_response)
     except Exception as e:
@@ -304,6 +309,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **discount_id** | **str**|  | 
  **discounts_update_request** | [**DiscountsUpdateRequest**](DiscountsUpdateRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

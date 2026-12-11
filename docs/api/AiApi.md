@@ -9,7 +9,7 @@ Method | HTTP request | Description
 
 
 # **ai_bio**
-> object ai_bio(ai_bio_request)
+> object ai_bio(ai_bio_request, idempotency_key=idempotency_key)
 
 Draft bios, calls to action and improvements. Nothing is saved; apply a bio with profile.update.
 
@@ -47,10 +47,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.AiApi(api_client)
     ai_bio_request = linkyhub_api.AiBioRequest() # AiBioRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Draft bios, calls to action and improvements. Nothing is saved; apply a bio with profile.update.
-        api_response = api_instance.ai_bio(ai_bio_request)
+        api_response = api_instance.ai_bio(ai_bio_request, idempotency_key=idempotency_key)
         print("The response of AiApi->ai_bio:\n")
         pprint(api_response)
     except Exception as e:
@@ -65,6 +66,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **ai_bio_request** | [**AiBioRequest**](AiBioRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -89,7 +91,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **ai_optimize**
-> object ai_optimize()
+> object ai_optimize(idempotency_key=idempotency_key)
 
 Review the creator’s page and suggest improvements. Nothing is changed.
 
@@ -125,10 +127,11 @@ configuration.access_token = os.environ["ACCESS_TOKEN"]
 with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.AiApi(api_client)
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Review the creator’s page and suggest improvements. Nothing is changed.
-        api_response = api_instance.ai_optimize()
+        api_response = api_instance.ai_optimize(idempotency_key=idempotency_key)
         print("The response of AiApi->ai_optimize:\n")
         pprint(api_response)
     except Exception as e:
@@ -139,7 +142,10 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

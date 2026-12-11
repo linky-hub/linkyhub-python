@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 
 # **links_create**
-> object links_create(links_create_request)
+> object links_create(links_create_request, idempotency_key=idempotency_key)
 
 Create a short link to a public URL. The slug is generated unless given.
 
@@ -49,10 +49,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.LinksApi(api_client)
     links_create_request = linkyhub_api.LinksCreateRequest() # LinksCreateRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Create a short link to a public URL. The slug is generated unless given.
-        api_response = api_instance.links_create(links_create_request)
+        api_response = api_instance.links_create(links_create_request, idempotency_key=idempotency_key)
         print("The response of LinksApi->links_create:\n")
         pprint(api_response)
     except Exception as e:
@@ -67,6 +68,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **links_create_request** | [**LinksCreateRequest**](LinksCreateRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -91,7 +93,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **links_delete**
-> object links_delete(link_id)
+> object links_delete(link_id, idempotency_key=idempotency_key)
 
 Delete a short link. Anyone following it afterwards gets a 404.
 
@@ -128,10 +130,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.LinksApi(api_client)
     link_id = 'link_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Delete a short link. Anyone following it afterwards gets a 404.
-        api_response = api_instance.links_delete(link_id)
+        api_response = api_instance.links_delete(link_id, idempotency_key=idempotency_key)
         print("The response of LinksApi->links_delete:\n")
         pprint(api_response)
     except Exception as e:
@@ -146,6 +149,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **link_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -246,7 +250,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **links_update**
-> object links_update(link_id, links_update_request)
+> object links_update(link_id, links_update_request, idempotency_key=idempotency_key)
 
 Change where a short link points, its title, or switch it off.
 
@@ -285,10 +289,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.LinksApi(api_client)
     link_id = 'link_id_example' # str | 
     links_update_request = linkyhub_api.LinksUpdateRequest() # LinksUpdateRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Change where a short link points, its title, or switch it off.
-        api_response = api_instance.links_update(link_id, links_update_request)
+        api_response = api_instance.links_update(link_id, links_update_request, idempotency_key=idempotency_key)
         print("The response of LinksApi->links_update:\n")
         pprint(api_response)
     except Exception as e:
@@ -304,6 +309,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **link_id** | **str**|  | 
  **links_update_request** | [**LinksUpdateRequest**](LinksUpdateRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

@@ -7,8 +7,10 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **seo_title** | **str** |  | [optional] 
 **seo_description** | **str** |  | [optional] 
+**og_image_url** | **str** | Share image (og:image), 1200×630 works best; upload with POST /media. null uses the generated card. | [optional] 
 **custom_css** | **str** |  | [optional] 
 **hide_branding** | **bool** |  | [optional] 
+**link_settings** | [**PagesUpdateRequestLinkSettings**](PagesUpdateRequestLinkSettings.md) |  | [optional] 
 
 ## Example
 

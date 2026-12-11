@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from pydantic import Field
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 from typing_extensions import Annotated
 from linkyhub_api.models.invoices_create_request import InvoicesCreateRequest
 from linkyhub_api.models.invoices_replace_request import InvoicesReplaceRequest
@@ -46,6 +46,7 @@ class InvoicesApi:
     def invoices_create(
         self,
         invoices_create_request: InvoicesCreateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -64,6 +65,8 @@ class InvoicesApi:
 
         :param invoices_create_request: (required)
         :type invoices_create_request: InvoicesCreateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -88,6 +91,7 @@ class InvoicesApi:
 
         _param = self._invoices_create_serialize(
             invoices_create_request=invoices_create_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -112,6 +116,7 @@ class InvoicesApi:
     def invoices_create_with_http_info(
         self,
         invoices_create_request: InvoicesCreateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -130,6 +135,8 @@ class InvoicesApi:
 
         :param invoices_create_request: (required)
         :type invoices_create_request: InvoicesCreateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -154,6 +161,7 @@ class InvoicesApi:
 
         _param = self._invoices_create_serialize(
             invoices_create_request=invoices_create_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -178,6 +186,7 @@ class InvoicesApi:
     def invoices_create_without_preload_content(
         self,
         invoices_create_request: InvoicesCreateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -196,6 +205,8 @@ class InvoicesApi:
 
         :param invoices_create_request: (required)
         :type invoices_create_request: InvoicesCreateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -220,6 +231,7 @@ class InvoicesApi:
 
         _param = self._invoices_create_serialize(
             invoices_create_request=invoices_create_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -239,6 +251,7 @@ class InvoicesApi:
     def _invoices_create_serialize(
         self,
         invoices_create_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -262,6 +275,8 @@ class InvoicesApi:
         # process the path parameters
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if invoices_create_request is not None:
@@ -318,6 +333,7 @@ class InvoicesApi:
     def invoices_delete(
         self,
         invoice_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -336,6 +352,8 @@ class InvoicesApi:
 
         :param invoice_id: (required)
         :type invoice_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -360,6 +378,7 @@ class InvoicesApi:
 
         _param = self._invoices_delete_serialize(
             invoice_id=invoice_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -384,6 +403,7 @@ class InvoicesApi:
     def invoices_delete_with_http_info(
         self,
         invoice_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -402,6 +422,8 @@ class InvoicesApi:
 
         :param invoice_id: (required)
         :type invoice_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -426,6 +448,7 @@ class InvoicesApi:
 
         _param = self._invoices_delete_serialize(
             invoice_id=invoice_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -450,6 +473,7 @@ class InvoicesApi:
     def invoices_delete_without_preload_content(
         self,
         invoice_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -468,6 +492,8 @@ class InvoicesApi:
 
         :param invoice_id: (required)
         :type invoice_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -492,6 +518,7 @@ class InvoicesApi:
 
         _param = self._invoices_delete_serialize(
             invoice_id=invoice_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -511,6 +538,7 @@ class InvoicesApi:
     def _invoices_delete_serialize(
         self,
         invoice_id,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -536,6 +564,8 @@ class InvoicesApi:
             _path_params['invoiceId'] = invoice_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
 
@@ -1081,6 +1111,7 @@ class InvoicesApi:
         self,
         invoice_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         invoices_replace_request: InvoicesReplaceRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1101,6 +1132,8 @@ class InvoicesApi:
         :type invoice_id: str
         :param invoices_replace_request: (required)
         :type invoices_replace_request: InvoicesReplaceRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1126,6 +1159,7 @@ class InvoicesApi:
         _param = self._invoices_replace_serialize(
             invoice_id=invoice_id,
             invoices_replace_request=invoices_replace_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1151,6 +1185,7 @@ class InvoicesApi:
         self,
         invoice_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         invoices_replace_request: InvoicesReplaceRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1171,6 +1206,8 @@ class InvoicesApi:
         :type invoice_id: str
         :param invoices_replace_request: (required)
         :type invoices_replace_request: InvoicesReplaceRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1196,6 +1233,7 @@ class InvoicesApi:
         _param = self._invoices_replace_serialize(
             invoice_id=invoice_id,
             invoices_replace_request=invoices_replace_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1221,6 +1259,7 @@ class InvoicesApi:
         self,
         invoice_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         invoices_replace_request: InvoicesReplaceRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1241,6 +1280,8 @@ class InvoicesApi:
         :type invoice_id: str
         :param invoices_replace_request: (required)
         :type invoices_replace_request: InvoicesReplaceRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1266,6 +1307,7 @@ class InvoicesApi:
         _param = self._invoices_replace_serialize(
             invoice_id=invoice_id,
             invoices_replace_request=invoices_replace_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1286,6 +1328,7 @@ class InvoicesApi:
         self,
         invoice_id,
         invoices_replace_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -1311,6 +1354,8 @@ class InvoicesApi:
             _path_params['invoiceId'] = invoice_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if invoices_replace_request is not None:
@@ -1367,6 +1412,7 @@ class InvoicesApi:
     def invoices_send(
         self,
         invoice_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1385,6 +1431,8 @@ class InvoicesApi:
 
         :param invoice_id: (required)
         :type invoice_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1409,6 +1457,7 @@ class InvoicesApi:
 
         _param = self._invoices_send_serialize(
             invoice_id=invoice_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1433,6 +1482,7 @@ class InvoicesApi:
     def invoices_send_with_http_info(
         self,
         invoice_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1451,6 +1501,8 @@ class InvoicesApi:
 
         :param invoice_id: (required)
         :type invoice_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1475,6 +1527,7 @@ class InvoicesApi:
 
         _param = self._invoices_send_serialize(
             invoice_id=invoice_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1499,6 +1552,7 @@ class InvoicesApi:
     def invoices_send_without_preload_content(
         self,
         invoice_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1517,6 +1571,8 @@ class InvoicesApi:
 
         :param invoice_id: (required)
         :type invoice_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1541,6 +1597,7 @@ class InvoicesApi:
 
         _param = self._invoices_send_serialize(
             invoice_id=invoice_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1560,6 +1617,7 @@ class InvoicesApi:
     def _invoices_send_serialize(
         self,
         invoice_id,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -1585,6 +1643,8 @@ class InvoicesApi:
             _path_params['invoiceId'] = invoice_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
 
@@ -1627,6 +1687,7 @@ class InvoicesApi:
         self,
         invoice_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         invoices_update_request: InvoicesUpdateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1647,6 +1708,8 @@ class InvoicesApi:
         :type invoice_id: str
         :param invoices_update_request: (required)
         :type invoices_update_request: InvoicesUpdateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1672,6 +1735,7 @@ class InvoicesApi:
         _param = self._invoices_update_serialize(
             invoice_id=invoice_id,
             invoices_update_request=invoices_update_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1697,6 +1761,7 @@ class InvoicesApi:
         self,
         invoice_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         invoices_update_request: InvoicesUpdateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1717,6 +1782,8 @@ class InvoicesApi:
         :type invoice_id: str
         :param invoices_update_request: (required)
         :type invoices_update_request: InvoicesUpdateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1742,6 +1809,7 @@ class InvoicesApi:
         _param = self._invoices_update_serialize(
             invoice_id=invoice_id,
             invoices_update_request=invoices_update_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1767,6 +1835,7 @@ class InvoicesApi:
         self,
         invoice_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         invoices_update_request: InvoicesUpdateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1787,6 +1856,8 @@ class InvoicesApi:
         :type invoice_id: str
         :param invoices_update_request: (required)
         :type invoices_update_request: InvoicesUpdateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1812,6 +1883,7 @@ class InvoicesApi:
         _param = self._invoices_update_serialize(
             invoice_id=invoice_id,
             invoices_update_request=invoices_update_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1832,6 +1904,7 @@ class InvoicesApi:
         self,
         invoice_id,
         invoices_update_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -1857,6 +1930,8 @@ class InvoicesApi:
             _path_params['invoiceId'] = invoice_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if invoices_update_request is not None:

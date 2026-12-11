@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 
 # **experiments_create**
-> object experiments_create(experiments_create_request)
+> object experiments_create(experiments_create_request, idempotency_key=idempotency_key)
 
 Start an A/B test on a block (stopped until started). Both variants begin as the block’s current settings.
 
@@ -52,10 +52,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.ExperimentsApi(api_client)
     experiments_create_request = linkyhub_api.ExperimentsCreateRequest() # ExperimentsCreateRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Start an A/B test on a block (stopped until started). Both variants begin as the block’s current settings.
-        api_response = api_instance.experiments_create(experiments_create_request)
+        api_response = api_instance.experiments_create(experiments_create_request, idempotency_key=idempotency_key)
         print("The response of ExperimentsApi->experiments_create:\n")
         pprint(api_response)
     except Exception as e:
@@ -70,6 +71,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experiments_create_request** | [**ExperimentsCreateRequest**](ExperimentsCreateRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -94,7 +96,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **experiments_delete**
-> object experiments_delete(experiment_id)
+> object experiments_delete(experiment_id, idempotency_key=idempotency_key)
 
 Delete a test and its numbers. The block keeps its current settings.
 
@@ -131,10 +133,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.ExperimentsApi(api_client)
     experiment_id = 'experiment_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Delete a test and its numbers. The block keeps its current settings.
-        api_response = api_instance.experiments_delete(experiment_id)
+        api_response = api_instance.experiments_delete(experiment_id, idempotency_key=idempotency_key)
         print("The response of ExperimentsApi->experiments_delete:\n")
         pprint(api_response)
     except Exception as e:
@@ -149,6 +152,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experiment_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -249,7 +253,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **experiments_promote**
-> object experiments_promote(experiment_id, experiments_promote_request)
+> object experiments_promote(experiment_id, experiments_promote_request, idempotency_key=idempotency_key)
 
 Make a variant the block’s real settings and stop the test.
 
@@ -288,10 +292,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.ExperimentsApi(api_client)
     experiment_id = 'experiment_id_example' # str | 
     experiments_promote_request = linkyhub_api.ExperimentsPromoteRequest() # ExperimentsPromoteRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Make a variant the block’s real settings and stop the test.
-        api_response = api_instance.experiments_promote(experiment_id, experiments_promote_request)
+        api_response = api_instance.experiments_promote(experiment_id, experiments_promote_request, idempotency_key=idempotency_key)
         print("The response of ExperimentsApi->experiments_promote:\n")
         pprint(api_response)
     except Exception as e:
@@ -307,6 +312,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experiment_id** | **str**|  | 
  **experiments_promote_request** | [**ExperimentsPromoteRequest**](ExperimentsPromoteRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -331,7 +337,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **experiments_start**
-> object experiments_start(experiment_id)
+> object experiments_start(experiment_id, idempotency_key=idempotency_key)
 
 Start (or resume) showing the variants to visitors.
 
@@ -368,10 +374,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.ExperimentsApi(api_client)
     experiment_id = 'experiment_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Start (or resume) showing the variants to visitors.
-        api_response = api_instance.experiments_start(experiment_id)
+        api_response = api_instance.experiments_start(experiment_id, idempotency_key=idempotency_key)
         print("The response of ExperimentsApi->experiments_start:\n")
         pprint(api_response)
     except Exception as e:
@@ -386,6 +393,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experiment_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -410,7 +418,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **experiments_stop**
-> object experiments_stop(experiment_id)
+> object experiments_stop(experiment_id, idempotency_key=idempotency_key)
 
 Stop the test; every visitor sees the block as it is.
 
@@ -447,10 +455,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.ExperimentsApi(api_client)
     experiment_id = 'experiment_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Stop the test; every visitor sees the block as it is.
-        api_response = api_instance.experiments_stop(experiment_id)
+        api_response = api_instance.experiments_stop(experiment_id, idempotency_key=idempotency_key)
         print("The response of ExperimentsApi->experiments_stop:\n")
         pprint(api_response)
     except Exception as e:
@@ -465,6 +474,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experiment_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -489,7 +499,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **experiments_update_variant**
-> object experiments_update_variant(variant_id, experiments_update_variant_request)
+> object experiments_update_variant(variant_id, experiments_update_variant_request, idempotency_key=idempotency_key)
 
 Change a variant’s block settings and its share of traffic.
 
@@ -528,10 +538,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.ExperimentsApi(api_client)
     variant_id = 'variant_id_example' # str | 
     experiments_update_variant_request = linkyhub_api.ExperimentsUpdateVariantRequest() # ExperimentsUpdateVariantRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Change a variant’s block settings and its share of traffic.
-        api_response = api_instance.experiments_update_variant(variant_id, experiments_update_variant_request)
+        api_response = api_instance.experiments_update_variant(variant_id, experiments_update_variant_request, idempotency_key=idempotency_key)
         print("The response of ExperimentsApi->experiments_update_variant:\n")
         pprint(api_response)
     except Exception as e:
@@ -547,6 +558,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **variant_id** | **str**|  | 
  **experiments_update_variant_request** | [**ExperimentsUpdateVariantRequest**](ExperimentsUpdateVariantRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

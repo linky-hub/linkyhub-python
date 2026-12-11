@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **theme** | [**PagesThemeRequestTheme**](PagesThemeRequestTheme.md) |  | 
+**draft** | **bool** | Write the theme into the page’s draft instead of the live page; see drafts.publish. | [optional] 
 
 ## Example
 

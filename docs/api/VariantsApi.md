@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 
 # **variants_create**
-> object variants_create(product_id, products_create_request_variants_inner)
+> object variants_create(product_id, products_create_request_variants_inner, idempotency_key=idempotency_key)
 
 Add a size, colour or other option. Buyers must then pick one at checkout.
 
@@ -50,10 +50,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.VariantsApi(api_client)
     product_id = 'product_id_example' # str | 
     products_create_request_variants_inner = linkyhub_api.ProductsCreateRequestVariantsInner() # ProductsCreateRequestVariantsInner | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Add a size, colour or other option. Buyers must then pick one at checkout.
-        api_response = api_instance.variants_create(product_id, products_create_request_variants_inner)
+        api_response = api_instance.variants_create(product_id, products_create_request_variants_inner, idempotency_key=idempotency_key)
         print("The response of VariantsApi->variants_create:\n")
         pprint(api_response)
     except Exception as e:
@@ -69,6 +70,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **product_id** | **str**|  | 
  **products_create_request_variants_inner** | [**ProductsCreateRequestVariantsInner**](ProductsCreateRequestVariantsInner.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -93,7 +95,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **variants_delete**
-> object variants_delete(variant_id)
+> object variants_delete(variant_id, idempotency_key=idempotency_key)
 
 Delete a variant. Past orders keep their amounts.
 
@@ -130,10 +132,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.VariantsApi(api_client)
     variant_id = 'variant_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Delete a variant. Past orders keep their amounts.
-        api_response = api_instance.variants_delete(variant_id)
+        api_response = api_instance.variants_delete(variant_id, idempotency_key=idempotency_key)
         print("The response of VariantsApi->variants_delete:\n")
         pprint(api_response)
     except Exception as e:
@@ -148,6 +151,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **variant_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -172,7 +176,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **variants_inventory**
-> object variants_inventory(variant_id, inventory_set_request)
+> object variants_inventory(variant_id, inventory_set_request, idempotency_key=idempotency_key)
 
 Set one variant’s stock; null means untracked.
 
@@ -211,10 +215,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.VariantsApi(api_client)
     variant_id = 'variant_id_example' # str | 
     inventory_set_request = linkyhub_api.InventorySetRequest() # InventorySetRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Set one variant’s stock; null means untracked.
-        api_response = api_instance.variants_inventory(variant_id, inventory_set_request)
+        api_response = api_instance.variants_inventory(variant_id, inventory_set_request, idempotency_key=idempotency_key)
         print("The response of VariantsApi->variants_inventory:\n")
         pprint(api_response)
     except Exception as e:
@@ -230,6 +235,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **variant_id** | **str**|  | 
  **inventory_set_request** | [**InventorySetRequest**](InventorySetRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -254,7 +260,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **variants_update**
-> object variants_update(variant_id, variants_update_request)
+> object variants_update(variant_id, variants_update_request, idempotency_key=idempotency_key)
 
 Change a variant’s name, SKU, price, stock, order or availability.
 
@@ -293,10 +299,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.VariantsApi(api_client)
     variant_id = 'variant_id_example' # str | 
     variants_update_request = linkyhub_api.VariantsUpdateRequest() # VariantsUpdateRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Change a variant’s name, SKU, price, stock, order or availability.
-        api_response = api_instance.variants_update(variant_id, variants_update_request)
+        api_response = api_instance.variants_update(variant_id, variants_update_request, idempotency_key=idempotency_key)
         print("The response of VariantsApi->variants_update:\n")
         pprint(api_response)
     except Exception as e:
@@ -312,6 +319,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **variant_id** | **str**|  | 
  **variants_update_request** | [**VariantsUpdateRequest**](VariantsUpdateRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 
 # **social_connect**
-> object social_connect(social_connect_request)
+> object social_connect(social_connect_request, idempotency_key=idempotency_key)
 
 Connect a public profile by handle. It is synced once straight away; a handle that never resolves is refused.
 
@@ -49,10 +49,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.SocialApi(api_client)
     social_connect_request = linkyhub_api.SocialConnectRequest() # SocialConnectRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Connect a public profile by handle. It is synced once straight away; a handle that never resolves is refused.
-        api_response = api_instance.social_connect(social_connect_request)
+        api_response = api_instance.social_connect(social_connect_request, idempotency_key=idempotency_key)
         print("The response of SocialApi->social_connect:\n")
         pprint(api_response)
     except Exception as e:
@@ -67,6 +68,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **social_connect_request** | [**SocialConnectRequest**](SocialConnectRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -91,7 +93,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **social_disconnect**
-> object social_disconnect(account_id)
+> object social_disconnect(account_id, idempotency_key=idempotency_key)
 
 Remove a connected account and its synced posts.
 
@@ -128,10 +130,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.SocialApi(api_client)
     account_id = 'account_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Remove a connected account and its synced posts.
-        api_response = api_instance.social_disconnect(account_id)
+        api_response = api_instance.social_disconnect(account_id, idempotency_key=idempotency_key)
         print("The response of SocialApi->social_disconnect:\n")
         pprint(api_response)
     except Exception as e:
@@ -146,6 +149,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **account_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -246,7 +250,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **social_sync**
-> object social_sync(account_id)
+> object social_sync(account_id, idempotency_key=idempotency_key)
 
 Refresh a connected account now. It also refreshes hourly on its own.
 
@@ -283,10 +287,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.SocialApi(api_client)
     account_id = 'account_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Refresh a connected account now. It also refreshes hourly on its own.
-        api_response = api_instance.social_sync(account_id)
+        api_response = api_instance.social_sync(account_id, idempotency_key=idempotency_key)
         print("The response of SocialApi->social_sync:\n")
         pprint(api_response)
     except Exception as e:
@@ -301,6 +306,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **account_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

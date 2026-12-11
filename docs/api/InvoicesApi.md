@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 
 # **invoices_create**
-> object invoices_create(invoices_create_request)
+> object invoices_create(invoices_create_request, idempotency_key=idempotency_key)
 
 Create a one-line draft invoice.
 
@@ -52,10 +52,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.InvoicesApi(api_client)
     invoices_create_request = linkyhub_api.InvoicesCreateRequest() # InvoicesCreateRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Create a one-line draft invoice.
-        api_response = api_instance.invoices_create(invoices_create_request)
+        api_response = api_instance.invoices_create(invoices_create_request, idempotency_key=idempotency_key)
         print("The response of InvoicesApi->invoices_create:\n")
         pprint(api_response)
     except Exception as e:
@@ -70,6 +71,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **invoices_create_request** | [**InvoicesCreateRequest**](InvoicesCreateRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -94,7 +96,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **invoices_delete**
-> object invoices_delete(invoice_id)
+> object invoices_delete(invoice_id, idempotency_key=idempotency_key)
 
 Delete a draft invoice. Anything sent is voided instead, so numbering stays continuous.
 
@@ -131,10 +133,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.InvoicesApi(api_client)
     invoice_id = 'invoice_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Delete a draft invoice. Anything sent is voided instead, so numbering stays continuous.
-        api_response = api_instance.invoices_delete(invoice_id)
+        api_response = api_instance.invoices_delete(invoice_id, idempotency_key=idempotency_key)
         print("The response of InvoicesApi->invoices_delete:\n")
         pprint(api_response)
     except Exception as e:
@@ -149,6 +152,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **invoice_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -328,7 +332,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **invoices_replace**
-> object invoices_replace(invoice_id, invoices_replace_request)
+> object invoices_replace(invoice_id, invoices_replace_request, idempotency_key=idempotency_key)
 
 Rewrite a draft or sent invoice: client, lines, tax, notes, due date. Paid and void ones are fixed.
 
@@ -367,10 +371,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.InvoicesApi(api_client)
     invoice_id = 'invoice_id_example' # str | 
     invoices_replace_request = linkyhub_api.InvoicesReplaceRequest() # InvoicesReplaceRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Rewrite a draft or sent invoice: client, lines, tax, notes, due date. Paid and void ones are fixed.
-        api_response = api_instance.invoices_replace(invoice_id, invoices_replace_request)
+        api_response = api_instance.invoices_replace(invoice_id, invoices_replace_request, idempotency_key=idempotency_key)
         print("The response of InvoicesApi->invoices_replace:\n")
         pprint(api_response)
     except Exception as e:
@@ -386,6 +391,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **invoice_id** | **str**|  | 
  **invoices_replace_request** | [**InvoicesReplaceRequest**](InvoicesReplaceRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -410,7 +416,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **invoices_send**
-> object invoices_send(invoice_id)
+> object invoices_send(invoice_id, idempotency_key=idempotency_key)
 
 Mark an invoice sent and email the client its link.
 
@@ -447,10 +453,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.InvoicesApi(api_client)
     invoice_id = 'invoice_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Mark an invoice sent and email the client its link.
-        api_response = api_instance.invoices_send(invoice_id)
+        api_response = api_instance.invoices_send(invoice_id, idempotency_key=idempotency_key)
         print("The response of InvoicesApi->invoices_send:\n")
         pprint(api_response)
     except Exception as e:
@@ -465,6 +472,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **invoice_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -489,7 +497,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **invoices_update**
-> object invoices_update(invoice_id, invoices_update_request)
+> object invoices_update(invoice_id, invoices_update_request, idempotency_key=idempotency_key)
 
 Mark an invoice paid or void.
 
@@ -528,10 +536,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.InvoicesApi(api_client)
     invoice_id = 'invoice_id_example' # str | 
     invoices_update_request = linkyhub_api.InvoicesUpdateRequest() # InvoicesUpdateRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Mark an invoice paid or void.
-        api_response = api_instance.invoices_update(invoice_id, invoices_update_request)
+        api_response = api_instance.invoices_update(invoice_id, invoices_update_request, idempotency_key=idempotency_key)
         print("The response of InvoicesApi->invoices_update:\n")
         pprint(api_response)
     except Exception as e:
@@ -547,6 +556,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **invoice_id** | **str**|  | 
  **invoices_update_request** | [**InvoicesUpdateRequest**](InvoicesUpdateRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

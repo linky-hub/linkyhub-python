@@ -7,8 +7,11 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **settings** | **object** | The full settings; checked against the block type’s schema. | [optional] 
 **hidden** | **bool** |  | [optional] 
+**style** | [**BlocksUpdateRequestStyle**](BlocksUpdateRequestStyle.md) |  | [optional] 
 **visible_from** | **datetime** |  | [optional] 
 **visible_until** | **datetime** |  | [optional] 
+**dry_run** | **bool** | Validate the settings only; changes nothing. | [optional] 
+**allow_empty** | **bool** | Allow emptying the type’s required content (see blocks.create). | [optional] 
 
 ## Example
 

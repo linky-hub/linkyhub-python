@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 
 # **events_cancel**
-> object events_cancel(event_id)
+> object events_cancel(event_id, idempotency_key=idempotency_key)
 
 Mark an event cancelled. Use this instead of delete once people have registered.
 
@@ -52,10 +52,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.EventsApi(api_client)
     event_id = 'event_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Mark an event cancelled. Use this instead of delete once people have registered.
-        api_response = api_instance.events_cancel(event_id)
+        api_response = api_instance.events_cancel(event_id, idempotency_key=idempotency_key)
         print("The response of EventsApi->events_cancel:\n")
         pprint(api_response)
     except Exception as e:
@@ -70,6 +71,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **event_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -94,7 +96,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **events_create**
-> object events_create(events_create_request)
+> object events_create(events_create_request, idempotency_key=idempotency_key)
 
 Create an event. Drafts are private until published.
 
@@ -132,10 +134,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.EventsApi(api_client)
     events_create_request = linkyhub_api.EventsCreateRequest() # EventsCreateRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Create an event. Drafts are private until published.
-        api_response = api_instance.events_create(events_create_request)
+        api_response = api_instance.events_create(events_create_request, idempotency_key=idempotency_key)
         print("The response of EventsApi->events_create:\n")
         pprint(api_response)
     except Exception as e:
@@ -150,6 +153,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **events_create_request** | [**EventsCreateRequest**](EventsCreateRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -174,7 +178,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **events_delete**
-> object events_delete(event_id)
+> object events_delete(event_id, idempotency_key=idempotency_key)
 
 Delete an event.
 
@@ -211,10 +215,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.EventsApi(api_client)
     event_id = 'event_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Delete an event.
-        api_response = api_instance.events_delete(event_id)
+        api_response = api_instance.events_delete(event_id, idempotency_key=idempotency_key)
         print("The response of EventsApi->events_delete:\n")
         pprint(api_response)
     except Exception as e:
@@ -229,6 +234,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **event_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -487,7 +493,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **events_status**
-> object events_status(event_id, events_status_request)
+> object events_status(event_id, events_status_request, idempotency_key=idempotency_key)
 
 Publish, go live, end or cancel an event, without resending its details.
 
@@ -526,10 +532,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.EventsApi(api_client)
     event_id = 'event_id_example' # str | 
     events_status_request = linkyhub_api.EventsStatusRequest() # EventsStatusRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Publish, go live, end or cancel an event, without resending its details.
-        api_response = api_instance.events_status(event_id, events_status_request)
+        api_response = api_instance.events_status(event_id, events_status_request, idempotency_key=idempotency_key)
         print("The response of EventsApi->events_status:\n")
         pprint(api_response)
     except Exception as e:
@@ -545,6 +552,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **event_id** | **str**|  | 
  **events_status_request** | [**EventsStatusRequest**](EventsStatusRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -569,7 +577,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **events_update**
-> object events_update(event_id, events_create_request)
+> object events_update(event_id, events_create_request, idempotency_key=idempotency_key)
 
 Replace an event’s details. Registrants see the change immediately.
 
@@ -608,10 +616,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.EventsApi(api_client)
     event_id = 'event_id_example' # str | 
     events_create_request = linkyhub_api.EventsCreateRequest() # EventsCreateRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Replace an event’s details. Registrants see the change immediately.
-        api_response = api_instance.events_update(event_id, events_create_request)
+        api_response = api_instance.events_update(event_id, events_create_request, idempotency_key=idempotency_key)
         print("The response of EventsApi->events_update:\n")
         pprint(api_response)
     except Exception as e:
@@ -627,6 +636,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **event_id** | **str**|  | 
  **events_create_request** | [**EventsCreateRequest**](EventsCreateRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

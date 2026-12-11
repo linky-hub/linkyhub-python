@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from pydantic import Field
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 from typing_extensions import Annotated
 from linkyhub_api.models.affiliates_program_set_request import AffiliatesProgramSetRequest
 from linkyhub_api.models.affiliates_update_request import AffiliatesUpdateRequest
@@ -289,6 +289,7 @@ class AffiliatesApi:
     def affiliates_mark_paid(
         self,
         affiliate_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -307,6 +308,8 @@ class AffiliatesApi:
 
         :param affiliate_id: (required)
         :type affiliate_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -331,6 +334,7 @@ class AffiliatesApi:
 
         _param = self._affiliates_mark_paid_serialize(
             affiliate_id=affiliate_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -355,6 +359,7 @@ class AffiliatesApi:
     def affiliates_mark_paid_with_http_info(
         self,
         affiliate_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -373,6 +378,8 @@ class AffiliatesApi:
 
         :param affiliate_id: (required)
         :type affiliate_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -397,6 +404,7 @@ class AffiliatesApi:
 
         _param = self._affiliates_mark_paid_serialize(
             affiliate_id=affiliate_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -421,6 +429,7 @@ class AffiliatesApi:
     def affiliates_mark_paid_without_preload_content(
         self,
         affiliate_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -439,6 +448,8 @@ class AffiliatesApi:
 
         :param affiliate_id: (required)
         :type affiliate_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -463,6 +474,7 @@ class AffiliatesApi:
 
         _param = self._affiliates_mark_paid_serialize(
             affiliate_id=affiliate_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -482,6 +494,7 @@ class AffiliatesApi:
     def _affiliates_mark_paid_serialize(
         self,
         affiliate_id,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -507,6 +520,8 @@ class AffiliatesApi:
             _path_params['affiliateId'] = affiliate_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
 
@@ -792,6 +807,7 @@ class AffiliatesApi:
     def affiliates_program_set(
         self,
         affiliates_program_set_request: AffiliatesProgramSetRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -810,6 +826,8 @@ class AffiliatesApi:
 
         :param affiliates_program_set_request: (required)
         :type affiliates_program_set_request: AffiliatesProgramSetRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -834,6 +852,7 @@ class AffiliatesApi:
 
         _param = self._affiliates_program_set_serialize(
             affiliates_program_set_request=affiliates_program_set_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -858,6 +877,7 @@ class AffiliatesApi:
     def affiliates_program_set_with_http_info(
         self,
         affiliates_program_set_request: AffiliatesProgramSetRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -876,6 +896,8 @@ class AffiliatesApi:
 
         :param affiliates_program_set_request: (required)
         :type affiliates_program_set_request: AffiliatesProgramSetRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -900,6 +922,7 @@ class AffiliatesApi:
 
         _param = self._affiliates_program_set_serialize(
             affiliates_program_set_request=affiliates_program_set_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -924,6 +947,7 @@ class AffiliatesApi:
     def affiliates_program_set_without_preload_content(
         self,
         affiliates_program_set_request: AffiliatesProgramSetRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -942,6 +966,8 @@ class AffiliatesApi:
 
         :param affiliates_program_set_request: (required)
         :type affiliates_program_set_request: AffiliatesProgramSetRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -966,6 +992,7 @@ class AffiliatesApi:
 
         _param = self._affiliates_program_set_serialize(
             affiliates_program_set_request=affiliates_program_set_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -985,6 +1012,7 @@ class AffiliatesApi:
     def _affiliates_program_set_serialize(
         self,
         affiliates_program_set_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -1008,6 +1036,8 @@ class AffiliatesApi:
         # process the path parameters
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if affiliates_program_set_request is not None:
@@ -1065,6 +1095,7 @@ class AffiliatesApi:
         self,
         affiliate_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         affiliates_update_request: AffiliatesUpdateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1085,6 +1116,8 @@ class AffiliatesApi:
         :type affiliate_id: str
         :param affiliates_update_request: (required)
         :type affiliates_update_request: AffiliatesUpdateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1110,6 +1143,7 @@ class AffiliatesApi:
         _param = self._affiliates_update_serialize(
             affiliate_id=affiliate_id,
             affiliates_update_request=affiliates_update_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1135,6 +1169,7 @@ class AffiliatesApi:
         self,
         affiliate_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         affiliates_update_request: AffiliatesUpdateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1155,6 +1190,8 @@ class AffiliatesApi:
         :type affiliate_id: str
         :param affiliates_update_request: (required)
         :type affiliates_update_request: AffiliatesUpdateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1180,6 +1217,7 @@ class AffiliatesApi:
         _param = self._affiliates_update_serialize(
             affiliate_id=affiliate_id,
             affiliates_update_request=affiliates_update_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1205,6 +1243,7 @@ class AffiliatesApi:
         self,
         affiliate_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         affiliates_update_request: AffiliatesUpdateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1225,6 +1264,8 @@ class AffiliatesApi:
         :type affiliate_id: str
         :param affiliates_update_request: (required)
         :type affiliates_update_request: AffiliatesUpdateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1250,6 +1291,7 @@ class AffiliatesApi:
         _param = self._affiliates_update_serialize(
             affiliate_id=affiliate_id,
             affiliates_update_request=affiliates_update_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1270,6 +1312,7 @@ class AffiliatesApi:
         self,
         affiliate_id,
         affiliates_update_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -1295,6 +1338,8 @@ class AffiliatesApi:
             _path_params['affiliateId'] = affiliate_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if affiliates_update_request is not None:

@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 
 # **bumps_create**
-> object bumps_create(bumps_create_request)
+> object bumps_create(bumps_create_request, idempotency_key=idempotency_key)
 
 Offer one of the creator’s products as a checkout add-on.
 
@@ -49,10 +49,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.BumpsApi(api_client)
     bumps_create_request = linkyhub_api.BumpsCreateRequest() # BumpsCreateRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Offer one of the creator’s products as a checkout add-on.
-        api_response = api_instance.bumps_create(bumps_create_request)
+        api_response = api_instance.bumps_create(bumps_create_request, idempotency_key=idempotency_key)
         print("The response of BumpsApi->bumps_create:\n")
         pprint(api_response)
     except Exception as e:
@@ -67,6 +68,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **bumps_create_request** | [**BumpsCreateRequest**](BumpsCreateRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -91,7 +93,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **bumps_delete**
-> object bumps_delete(bump_id)
+> object bumps_delete(bump_id, idempotency_key=idempotency_key)
 
 Delete an order bump.
 
@@ -128,10 +130,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.BumpsApi(api_client)
     bump_id = 'bump_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Delete an order bump.
-        api_response = api_instance.bumps_delete(bump_id)
+        api_response = api_instance.bumps_delete(bump_id, idempotency_key=idempotency_key)
         print("The response of BumpsApi->bumps_delete:\n")
         pprint(api_response)
     except Exception as e:
@@ -146,6 +149,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **bump_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -246,7 +250,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **bumps_update**
-> object bumps_update(bump_id, discounts_update_request)
+> object bumps_update(bump_id, discounts_update_request, idempotency_key=idempotency_key)
 
 Switch an order bump on or off.
 
@@ -285,10 +289,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.BumpsApi(api_client)
     bump_id = 'bump_id_example' # str | 
     discounts_update_request = linkyhub_api.DiscountsUpdateRequest() # DiscountsUpdateRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Switch an order bump on or off.
-        api_response = api_instance.bumps_update(bump_id, discounts_update_request)
+        api_response = api_instance.bumps_update(bump_id, discounts_update_request, idempotency_key=idempotency_key)
         print("The response of BumpsApi->bumps_update:\n")
         pprint(api_response)
     except Exception as e:
@@ -304,6 +309,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **bump_id** | **str**|  | 
  **discounts_update_request** | [**DiscountsUpdateRequest**](DiscountsUpdateRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

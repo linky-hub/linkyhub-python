@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from pydantic import Field
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 from typing_extensions import Annotated
 from linkyhub_api.models.pages_list200_response import PagesList200Response
 from linkyhub_api.models.texts_create_request import TextsCreateRequest
@@ -47,6 +47,7 @@ class TextsApi:
     def texts_create(
         self,
         texts_create_request: TextsCreateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -65,6 +66,8 @@ class TextsApi:
 
         :param texts_create_request: (required)
         :type texts_create_request: TextsCreateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -89,6 +92,7 @@ class TextsApi:
 
         _param = self._texts_create_serialize(
             texts_create_request=texts_create_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -113,6 +117,7 @@ class TextsApi:
     def texts_create_with_http_info(
         self,
         texts_create_request: TextsCreateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -131,6 +136,8 @@ class TextsApi:
 
         :param texts_create_request: (required)
         :type texts_create_request: TextsCreateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -155,6 +162,7 @@ class TextsApi:
 
         _param = self._texts_create_serialize(
             texts_create_request=texts_create_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -179,6 +187,7 @@ class TextsApi:
     def texts_create_without_preload_content(
         self,
         texts_create_request: TextsCreateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -197,6 +206,8 @@ class TextsApi:
 
         :param texts_create_request: (required)
         :type texts_create_request: TextsCreateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -221,6 +232,7 @@ class TextsApi:
 
         _param = self._texts_create_serialize(
             texts_create_request=texts_create_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -240,6 +252,7 @@ class TextsApi:
     def _texts_create_serialize(
         self,
         texts_create_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -263,6 +276,8 @@ class TextsApi:
         # process the path parameters
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if texts_create_request is not None:
@@ -319,6 +334,7 @@ class TextsApi:
     def texts_delete(
         self,
         text_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -337,6 +353,8 @@ class TextsApi:
 
         :param text_id: (required)
         :type text_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -361,6 +379,7 @@ class TextsApi:
 
         _param = self._texts_delete_serialize(
             text_id=text_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -385,6 +404,7 @@ class TextsApi:
     def texts_delete_with_http_info(
         self,
         text_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -403,6 +423,8 @@ class TextsApi:
 
         :param text_id: (required)
         :type text_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -427,6 +449,7 @@ class TextsApi:
 
         _param = self._texts_delete_serialize(
             text_id=text_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -451,6 +474,7 @@ class TextsApi:
     def texts_delete_without_preload_content(
         self,
         text_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -469,6 +493,8 @@ class TextsApi:
 
         :param text_id: (required)
         :type text_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -493,6 +519,7 @@ class TextsApi:
 
         _param = self._texts_delete_serialize(
             text_id=text_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -512,6 +539,7 @@ class TextsApi:
     def _texts_delete_serialize(
         self,
         text_id,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -537,6 +565,8 @@ class TextsApi:
             _path_params['textId'] = text_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
 
@@ -822,6 +852,7 @@ class TextsApi:
     def texts_measure(
         self,
         texts_measure_request: TextsMeasureRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -840,6 +871,8 @@ class TextsApi:
 
         :param texts_measure_request: (required)
         :type texts_measure_request: TextsMeasureRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -864,6 +897,7 @@ class TextsApi:
 
         _param = self._texts_measure_serialize(
             texts_measure_request=texts_measure_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -888,6 +922,7 @@ class TextsApi:
     def texts_measure_with_http_info(
         self,
         texts_measure_request: TextsMeasureRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -906,6 +941,8 @@ class TextsApi:
 
         :param texts_measure_request: (required)
         :type texts_measure_request: TextsMeasureRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -930,6 +967,7 @@ class TextsApi:
 
         _param = self._texts_measure_serialize(
             texts_measure_request=texts_measure_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -954,6 +992,7 @@ class TextsApi:
     def texts_measure_without_preload_content(
         self,
         texts_measure_request: TextsMeasureRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -972,6 +1011,8 @@ class TextsApi:
 
         :param texts_measure_request: (required)
         :type texts_measure_request: TextsMeasureRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -996,6 +1037,7 @@ class TextsApi:
 
         _param = self._texts_measure_serialize(
             texts_measure_request=texts_measure_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1015,6 +1057,7 @@ class TextsApi:
     def _texts_measure_serialize(
         self,
         texts_measure_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -1038,6 +1081,8 @@ class TextsApi:
         # process the path parameters
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if texts_measure_request is not None:
@@ -1094,6 +1139,7 @@ class TextsApi:
     def texts_send(
         self,
         text_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1112,6 +1158,8 @@ class TextsApi:
 
         :param text_id: (required)
         :type text_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1136,6 +1184,7 @@ class TextsApi:
 
         _param = self._texts_send_serialize(
             text_id=text_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1160,6 +1209,7 @@ class TextsApi:
     def texts_send_with_http_info(
         self,
         text_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1178,6 +1228,8 @@ class TextsApi:
 
         :param text_id: (required)
         :type text_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1202,6 +1254,7 @@ class TextsApi:
 
         _param = self._texts_send_serialize(
             text_id=text_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1226,6 +1279,7 @@ class TextsApi:
     def texts_send_without_preload_content(
         self,
         text_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1244,6 +1298,8 @@ class TextsApi:
 
         :param text_id: (required)
         :type text_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1268,6 +1324,7 @@ class TextsApi:
 
         _param = self._texts_send_serialize(
             text_id=text_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1287,6 +1344,7 @@ class TextsApi:
     def _texts_send_serialize(
         self,
         text_id,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -1312,6 +1370,8 @@ class TextsApi:
             _path_params['textId'] = text_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
 
@@ -1353,6 +1413,7 @@ class TextsApi:
     def texts_subscribers_create(
         self,
         texts_subscribers_create_request: TextsSubscribersCreateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1371,6 +1432,8 @@ class TextsApi:
 
         :param texts_subscribers_create_request: (required)
         :type texts_subscribers_create_request: TextsSubscribersCreateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1395,6 +1458,7 @@ class TextsApi:
 
         _param = self._texts_subscribers_create_serialize(
             texts_subscribers_create_request=texts_subscribers_create_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1419,6 +1483,7 @@ class TextsApi:
     def texts_subscribers_create_with_http_info(
         self,
         texts_subscribers_create_request: TextsSubscribersCreateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1437,6 +1502,8 @@ class TextsApi:
 
         :param texts_subscribers_create_request: (required)
         :type texts_subscribers_create_request: TextsSubscribersCreateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1461,6 +1528,7 @@ class TextsApi:
 
         _param = self._texts_subscribers_create_serialize(
             texts_subscribers_create_request=texts_subscribers_create_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1485,6 +1553,7 @@ class TextsApi:
     def texts_subscribers_create_without_preload_content(
         self,
         texts_subscribers_create_request: TextsSubscribersCreateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1503,6 +1572,8 @@ class TextsApi:
 
         :param texts_subscribers_create_request: (required)
         :type texts_subscribers_create_request: TextsSubscribersCreateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1527,6 +1598,7 @@ class TextsApi:
 
         _param = self._texts_subscribers_create_serialize(
             texts_subscribers_create_request=texts_subscribers_create_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1546,6 +1618,7 @@ class TextsApi:
     def _texts_subscribers_create_serialize(
         self,
         texts_subscribers_create_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -1569,6 +1642,8 @@ class TextsApi:
         # process the path parameters
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if texts_subscribers_create_request is not None:
@@ -1869,6 +1944,7 @@ class TextsApi:
     def texts_subscribers_opt_out(
         self,
         texts_subscribers_opt_out_request: TextsSubscribersOptOutRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1887,6 +1963,8 @@ class TextsApi:
 
         :param texts_subscribers_opt_out_request: (required)
         :type texts_subscribers_opt_out_request: TextsSubscribersOptOutRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1911,6 +1989,7 @@ class TextsApi:
 
         _param = self._texts_subscribers_opt_out_serialize(
             texts_subscribers_opt_out_request=texts_subscribers_opt_out_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1935,6 +2014,7 @@ class TextsApi:
     def texts_subscribers_opt_out_with_http_info(
         self,
         texts_subscribers_opt_out_request: TextsSubscribersOptOutRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1953,6 +2033,8 @@ class TextsApi:
 
         :param texts_subscribers_opt_out_request: (required)
         :type texts_subscribers_opt_out_request: TextsSubscribersOptOutRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1977,6 +2059,7 @@ class TextsApi:
 
         _param = self._texts_subscribers_opt_out_serialize(
             texts_subscribers_opt_out_request=texts_subscribers_opt_out_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2001,6 +2084,7 @@ class TextsApi:
     def texts_subscribers_opt_out_without_preload_content(
         self,
         texts_subscribers_opt_out_request: TextsSubscribersOptOutRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2019,6 +2103,8 @@ class TextsApi:
 
         :param texts_subscribers_opt_out_request: (required)
         :type texts_subscribers_opt_out_request: TextsSubscribersOptOutRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2043,6 +2129,7 @@ class TextsApi:
 
         _param = self._texts_subscribers_opt_out_serialize(
             texts_subscribers_opt_out_request=texts_subscribers_opt_out_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2062,6 +2149,7 @@ class TextsApi:
     def _texts_subscribers_opt_out_serialize(
         self,
         texts_subscribers_opt_out_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -2085,6 +2173,8 @@ class TextsApi:
         # process the path parameters
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if texts_subscribers_opt_out_request is not None:

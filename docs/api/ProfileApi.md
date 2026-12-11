@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 
 # **profile_avatar_delete**
-> object profile_avatar_delete()
+> object profile_avatar_delete(idempotency_key=idempotency_key)
 
 Remove the avatar.
 
@@ -51,10 +51,11 @@ configuration.access_token = os.environ["ACCESS_TOKEN"]
 with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.ProfileApi(api_client)
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Remove the avatar.
-        api_response = api_instance.profile_avatar_delete()
+        api_response = api_instance.profile_avatar_delete(idempotency_key=idempotency_key)
         print("The response of ProfileApi->profile_avatar_delete:\n")
         pprint(api_response)
     except Exception as e:
@@ -65,7 +66,10 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -90,7 +94,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **profile_avatar_upload**
-> object profile_avatar_upload(file)
+> object profile_avatar_upload(file, idempotency_key=idempotency_key)
 
 Replace the avatar (multipart, part \"file\").
 
@@ -127,10 +131,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.ProfileApi(api_client)
     file = 'file_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Replace the avatar (multipart, part \"file\").
-        api_response = api_instance.profile_avatar_upload(file)
+        api_response = api_instance.profile_avatar_upload(file, idempotency_key=idempotency_key)
         print("The response of ProfileApi->profile_avatar_upload:\n")
         pprint(api_response)
     except Exception as e:
@@ -145,6 +150,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **file** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -320,7 +326,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **profile_settings_update**
-> object profile_settings_update(profile_settings_update_request)
+> object profile_settings_update(profile_settings_update_request, idempotency_key=idempotency_key)
 
 Change the timezone or language. Name, bio and social links are PATCH /me.
 
@@ -358,10 +364,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.ProfileApi(api_client)
     profile_settings_update_request = linkyhub_api.ProfileSettingsUpdateRequest() # ProfileSettingsUpdateRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Change the timezone or language. Name, bio and social links are PATCH /me.
-        api_response = api_instance.profile_settings_update(profile_settings_update_request)
+        api_response = api_instance.profile_settings_update(profile_settings_update_request, idempotency_key=idempotency_key)
         print("The response of ProfileApi->profile_settings_update:\n")
         pprint(api_response)
     except Exception as e:
@@ -376,6 +383,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **profile_settings_update_request** | [**ProfileSettingsUpdateRequest**](ProfileSettingsUpdateRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -400,7 +408,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **profile_update**
-> object profile_update(profile_update_request)
+> object profile_update(profile_update_request, idempotency_key=idempotency_key)
 
 Change the display name, bio or social links. Social links replace the whole set.
 
@@ -438,10 +446,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.ProfileApi(api_client)
     profile_update_request = linkyhub_api.ProfileUpdateRequest() # ProfileUpdateRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Change the display name, bio or social links. Social links replace the whole set.
-        api_response = api_instance.profile_update(profile_update_request)
+        api_response = api_instance.profile_update(profile_update_request, idempotency_key=idempotency_key)
         print("The response of ProfileApi->profile_update:\n")
         pprint(api_response)
     except Exception as e:
@@ -456,6 +465,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **profile_update_request** | [**ProfileUpdateRequest**](ProfileUpdateRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -559,7 +569,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **profile_username_update**
-> object profile_username_update(profile_username_update_request)
+> object profile_username_update(profile_username_update_request, idempotency_key=idempotency_key)
 
 Change the username. The page moves to the new address and old links to it stop working.
 
@@ -597,10 +607,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.ProfileApi(api_client)
     profile_username_update_request = linkyhub_api.ProfileUsernameUpdateRequest() # ProfileUsernameUpdateRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Change the username. The page moves to the new address and old links to it stop working.
-        api_response = api_instance.profile_username_update(profile_username_update_request)
+        api_response = api_instance.profile_username_update(profile_username_update_request, idempotency_key=idempotency_key)
         print("The response of ProfileApi->profile_username_update:\n")
         pprint(api_response)
     except Exception as e:
@@ -615,6 +626,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **profile_username_update_request** | [**ProfileUsernameUpdateRequest**](ProfileUsernameUpdateRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

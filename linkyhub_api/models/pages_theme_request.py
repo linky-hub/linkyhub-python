@@ -17,8 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field, StrictBool
+from typing import Any, ClassVar, Dict, List, Optional
 from linkyhub_api.models.pages_theme_request_theme import PagesThemeRequestTheme
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,8 +28,9 @@ class PagesThemeRequest(BaseModel):
     PagesThemeRequest
     """ # noqa: E501
     theme: PagesThemeRequestTheme
+    draft: Optional[StrictBool] = Field(default=None, description="Write the theme into the page’s draft instead of the live page; see drafts.publish.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["theme"]
+    __properties: ClassVar[List[str]] = ["theme", "draft"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -92,7 +93,8 @@ class PagesThemeRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "theme": PagesThemeRequestTheme.from_dict(obj["theme"]) if obj.get("theme") is not None else None
+            "theme": PagesThemeRequestTheme.from_dict(obj["theme"]) if obj.get("theme") is not None else None,
+            "draft": obj.get("draft")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

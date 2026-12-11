@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 
 # **lessons_create**
-> object lessons_create(product_id, lessons_create_request)
+> object lessons_create(product_id, lessons_create_request, idempotency_key=idempotency_key)
 
 Add a lesson at the end. A digital download becomes a course.
 
@@ -51,10 +51,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.LessonsApi(api_client)
     product_id = 'product_id_example' # str | 
     lessons_create_request = linkyhub_api.LessonsCreateRequest() # LessonsCreateRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Add a lesson at the end. A digital download becomes a course.
-        api_response = api_instance.lessons_create(product_id, lessons_create_request)
+        api_response = api_instance.lessons_create(product_id, lessons_create_request, idempotency_key=idempotency_key)
         print("The response of LessonsApi->lessons_create:\n")
         pprint(api_response)
     except Exception as e:
@@ -70,6 +71,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **product_id** | **str**|  | 
  **lessons_create_request** | [**LessonsCreateRequest**](LessonsCreateRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -94,7 +96,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **lessons_delete**
-> object lessons_delete(lesson_id)
+> object lessons_delete(lesson_id, idempotency_key=idempotency_key)
 
 Delete a lesson.
 
@@ -131,10 +133,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.LessonsApi(api_client)
     lesson_id = 'lesson_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Delete a lesson.
-        api_response = api_instance.lessons_delete(lesson_id)
+        api_response = api_instance.lessons_delete(lesson_id, idempotency_key=idempotency_key)
         print("The response of LessonsApi->lessons_delete:\n")
         pprint(api_response)
     except Exception as e:
@@ -149,6 +152,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **lesson_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -253,7 +257,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **lessons_move**
-> object lessons_move(lesson_id, lessons_move_request)
+> object lessons_move(lesson_id, lessons_move_request, idempotency_key=idempotency_key)
 
 Move a lesson between two others of the same course (null for either end).
 
@@ -292,10 +296,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.LessonsApi(api_client)
     lesson_id = 'lesson_id_example' # str | 
     lessons_move_request = linkyhub_api.LessonsMoveRequest() # LessonsMoveRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Move a lesson between two others of the same course (null for either end).
-        api_response = api_instance.lessons_move(lesson_id, lessons_move_request)
+        api_response = api_instance.lessons_move(lesson_id, lessons_move_request, idempotency_key=idempotency_key)
         print("The response of LessonsApi->lessons_move:\n")
         pprint(api_response)
     except Exception as e:
@@ -311,6 +316,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **lesson_id** | **str**|  | 
  **lessons_move_request** | [**LessonsMoveRequest**](LessonsMoveRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -335,7 +341,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **lessons_update**
-> object lessons_update(lesson_id, lessons_update_request)
+> object lessons_update(lesson_id, lessons_update_request, idempotency_key=idempotency_key)
 
 Change a lesson. Only the fields sent change; null clears body or video.
 
@@ -374,10 +380,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.LessonsApi(api_client)
     lesson_id = 'lesson_id_example' # str | 
     lessons_update_request = linkyhub_api.LessonsUpdateRequest() # LessonsUpdateRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Change a lesson. Only the fields sent change; null clears body or video.
-        api_response = api_instance.lessons_update(lesson_id, lessons_update_request)
+        api_response = api_instance.lessons_update(lesson_id, lessons_update_request, idempotency_key=idempotency_key)
         print("The response of LessonsApi->lessons_update:\n")
         pprint(api_response)
     except Exception as e:
@@ -393,6 +400,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **lesson_id** | **str**|  | 
  **lessons_update_request** | [**LessonsUpdateRequest**](LessonsUpdateRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

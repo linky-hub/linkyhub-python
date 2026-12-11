@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from pydantic import Field
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 from typing_extensions import Annotated
 from linkyhub_api.models.inventory_set_request import InventorySetRequest
 from linkyhub_api.models.products_create_request_variants_inner import ProductsCreateRequestVariantsInner
@@ -46,6 +46,7 @@ class VariantsApi:
         self,
         product_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         products_create_request_variants_inner: ProductsCreateRequestVariantsInner,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -66,6 +67,8 @@ class VariantsApi:
         :type product_id: str
         :param products_create_request_variants_inner: (required)
         :type products_create_request_variants_inner: ProductsCreateRequestVariantsInner
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -91,6 +94,7 @@ class VariantsApi:
         _param = self._variants_create_serialize(
             product_id=product_id,
             products_create_request_variants_inner=products_create_request_variants_inner,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -116,6 +120,7 @@ class VariantsApi:
         self,
         product_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         products_create_request_variants_inner: ProductsCreateRequestVariantsInner,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -136,6 +141,8 @@ class VariantsApi:
         :type product_id: str
         :param products_create_request_variants_inner: (required)
         :type products_create_request_variants_inner: ProductsCreateRequestVariantsInner
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -161,6 +168,7 @@ class VariantsApi:
         _param = self._variants_create_serialize(
             product_id=product_id,
             products_create_request_variants_inner=products_create_request_variants_inner,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -186,6 +194,7 @@ class VariantsApi:
         self,
         product_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         products_create_request_variants_inner: ProductsCreateRequestVariantsInner,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -206,6 +215,8 @@ class VariantsApi:
         :type product_id: str
         :param products_create_request_variants_inner: (required)
         :type products_create_request_variants_inner: ProductsCreateRequestVariantsInner
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -231,6 +242,7 @@ class VariantsApi:
         _param = self._variants_create_serialize(
             product_id=product_id,
             products_create_request_variants_inner=products_create_request_variants_inner,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -251,6 +263,7 @@ class VariantsApi:
         self,
         product_id,
         products_create_request_variants_inner,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -276,6 +289,8 @@ class VariantsApi:
             _path_params['productId'] = product_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if products_create_request_variants_inner is not None:
@@ -332,6 +347,7 @@ class VariantsApi:
     def variants_delete(
         self,
         variant_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -350,6 +366,8 @@ class VariantsApi:
 
         :param variant_id: (required)
         :type variant_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -374,6 +392,7 @@ class VariantsApi:
 
         _param = self._variants_delete_serialize(
             variant_id=variant_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -398,6 +417,7 @@ class VariantsApi:
     def variants_delete_with_http_info(
         self,
         variant_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -416,6 +436,8 @@ class VariantsApi:
 
         :param variant_id: (required)
         :type variant_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -440,6 +462,7 @@ class VariantsApi:
 
         _param = self._variants_delete_serialize(
             variant_id=variant_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -464,6 +487,7 @@ class VariantsApi:
     def variants_delete_without_preload_content(
         self,
         variant_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -482,6 +506,8 @@ class VariantsApi:
 
         :param variant_id: (required)
         :type variant_id: str
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -506,6 +532,7 @@ class VariantsApi:
 
         _param = self._variants_delete_serialize(
             variant_id=variant_id,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -525,6 +552,7 @@ class VariantsApi:
     def _variants_delete_serialize(
         self,
         variant_id,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -550,6 +578,8 @@ class VariantsApi:
             _path_params['variantId'] = variant_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
 
@@ -592,6 +622,7 @@ class VariantsApi:
         self,
         variant_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         inventory_set_request: InventorySetRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -612,6 +643,8 @@ class VariantsApi:
         :type variant_id: str
         :param inventory_set_request: (required)
         :type inventory_set_request: InventorySetRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -637,6 +670,7 @@ class VariantsApi:
         _param = self._variants_inventory_serialize(
             variant_id=variant_id,
             inventory_set_request=inventory_set_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -662,6 +696,7 @@ class VariantsApi:
         self,
         variant_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         inventory_set_request: InventorySetRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -682,6 +717,8 @@ class VariantsApi:
         :type variant_id: str
         :param inventory_set_request: (required)
         :type inventory_set_request: InventorySetRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -707,6 +744,7 @@ class VariantsApi:
         _param = self._variants_inventory_serialize(
             variant_id=variant_id,
             inventory_set_request=inventory_set_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -732,6 +770,7 @@ class VariantsApi:
         self,
         variant_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         inventory_set_request: InventorySetRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -752,6 +791,8 @@ class VariantsApi:
         :type variant_id: str
         :param inventory_set_request: (required)
         :type inventory_set_request: InventorySetRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -777,6 +818,7 @@ class VariantsApi:
         _param = self._variants_inventory_serialize(
             variant_id=variant_id,
             inventory_set_request=inventory_set_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -797,6 +839,7 @@ class VariantsApi:
         self,
         variant_id,
         inventory_set_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -822,6 +865,8 @@ class VariantsApi:
             _path_params['variantId'] = variant_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if inventory_set_request is not None:
@@ -879,6 +924,7 @@ class VariantsApi:
         self,
         variant_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         variants_update_request: VariantsUpdateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -899,6 +945,8 @@ class VariantsApi:
         :type variant_id: str
         :param variants_update_request: (required)
         :type variants_update_request: VariantsUpdateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -924,6 +972,7 @@ class VariantsApi:
         _param = self._variants_update_serialize(
             variant_id=variant_id,
             variants_update_request=variants_update_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -949,6 +998,7 @@ class VariantsApi:
         self,
         variant_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         variants_update_request: VariantsUpdateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -969,6 +1019,8 @@ class VariantsApi:
         :type variant_id: str
         :param variants_update_request: (required)
         :type variants_update_request: VariantsUpdateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -994,6 +1046,7 @@ class VariantsApi:
         _param = self._variants_update_serialize(
             variant_id=variant_id,
             variants_update_request=variants_update_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1019,6 +1072,7 @@ class VariantsApi:
         self,
         variant_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)],
         variants_update_request: VariantsUpdateRequest,
+        idempotency_key: Annotated[Optional[Annotated[str, Field(min_length=1, strict=True, max_length=255)]], Field(description="A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1039,6 +1093,8 @@ class VariantsApi:
         :type variant_id: str
         :param variants_update_request: (required)
         :type variants_update_request: VariantsUpdateRequest
+        :param idempotency_key: A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours.
+        :type idempotency_key: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1064,6 +1120,7 @@ class VariantsApi:
         _param = self._variants_update_serialize(
             variant_id=variant_id,
             variants_update_request=variants_update_request,
+            idempotency_key=idempotency_key,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1084,6 +1141,7 @@ class VariantsApi:
         self,
         variant_id,
         variants_update_request,
+        idempotency_key,
         _request_auth,
         _content_type,
         _headers,
@@ -1109,6 +1167,8 @@ class VariantsApi:
             _path_params['variantId'] = variant_id
         # process the query parameters
         # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
         # process the form parameters
         # process the body parameter
         if variants_update_request is not None:

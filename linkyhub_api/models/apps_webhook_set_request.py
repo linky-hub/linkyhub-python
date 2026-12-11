@@ -36,8 +36,8 @@ class AppsWebhookSetRequest(BaseModel):
     def events_validate_enum(cls, value):
         """Validates the enum"""
         for i in value:
-            if i not in set(['order.paid', 'order.refunded', 'order.fulfilled', 'product.updated', 'inventory.low', 'subscriber.created', 'event.registration', 'grant.revoked', 'user.updated', 'user.deleted']):
-                raise ValueError("each list item must be one of ('order.paid', 'order.refunded', 'order.fulfilled', 'product.updated', 'inventory.low', 'subscriber.created', 'event.registration', 'grant.revoked', 'user.updated', 'user.deleted')")
+            if i not in set(['order.paid', 'order.refunded', 'order.fulfilled', 'product.updated', 'inventory.low', 'subscriber.created', 'event.registration', 'link.clicked', 'grant.revoked', 'user.updated', 'user.deleted']):
+                raise ValueError("each list item must be one of ('order.paid', 'order.refunded', 'order.fulfilled', 'product.updated', 'inventory.low', 'subscriber.created', 'event.registration', 'link.clicked', 'grant.revoked', 'user.updated', 'user.deleted')")
         return value
 
     model_config = ConfigDict(

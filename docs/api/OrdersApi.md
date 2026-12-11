@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 
 # **orders_fulfil**
-> object orders_fulfil(order_id, orders_fulfil_request)
+> object orders_fulfil(order_id, orders_fulfil_request, idempotency_key=idempotency_key)
 
 Mark a paid order fulfilled (shipped), with optional tracking. Calling it again replaces the tracking.
 
@@ -53,10 +53,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.OrdersApi(api_client)
     order_id = 'order_id_example' # str | 
     orders_fulfil_request = linkyhub_api.OrdersFulfilRequest() # OrdersFulfilRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Mark a paid order fulfilled (shipped), with optional tracking. Calling it again replaces the tracking.
-        api_response = api_instance.orders_fulfil(order_id, orders_fulfil_request)
+        api_response = api_instance.orders_fulfil(order_id, orders_fulfil_request, idempotency_key=idempotency_key)
         print("The response of OrdersApi->orders_fulfil:\n")
         pprint(api_response)
     except Exception as e:
@@ -72,6 +73,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **order_id** | **str**|  | 
  **orders_fulfil_request** | [**OrdersFulfilRequest**](OrdersFulfilRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -175,7 +177,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **orders_grant_downloads**
-> object orders_grant_downloads(order_id, orders_grant_downloads_request)
+> object orders_grant_downloads(order_id, orders_grant_downloads_request, idempotency_key=idempotency_key)
 
 Give a buyer more downloads and a fresh 30-day window.
 
@@ -214,10 +216,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     api_instance = linkyhub_api.OrdersApi(api_client)
     order_id = 'order_id_example' # str | 
     orders_grant_downloads_request = linkyhub_api.OrdersGrantDownloadsRequest() # OrdersGrantDownloadsRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Give a buyer more downloads and a fresh 30-day window.
-        api_response = api_instance.orders_grant_downloads(order_id, orders_grant_downloads_request)
+        api_response = api_instance.orders_grant_downloads(order_id, orders_grant_downloads_request, idempotency_key=idempotency_key)
         print("The response of OrdersApi->orders_grant_downloads:\n")
         pprint(api_response)
     except Exception as e:
@@ -233,6 +236,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **order_id** | **str**|  | 
  **orders_grant_downloads_request** | [**OrdersGrantDownloadsRequest**](OrdersGrantDownloadsRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -510,7 +514,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **orders_resend_receipt**
-> object orders_resend_receipt(order_id)
+> object orders_resend_receipt(order_id, idempotency_key=idempotency_key)
 
 Email the buyer their receipt again.
 
@@ -547,10 +551,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.OrdersApi(api_client)
     order_id = 'order_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Email the buyer their receipt again.
-        api_response = api_instance.orders_resend_receipt(order_id)
+        api_response = api_instance.orders_resend_receipt(order_id, idempotency_key=idempotency_key)
         print("The response of OrdersApi->orders_resend_receipt:\n")
         pprint(api_response)
     except Exception as e:
@@ -565,6 +570,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **order_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

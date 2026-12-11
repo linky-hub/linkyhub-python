@@ -85,7 +85,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **bookings_availability_set**
-> object bookings_availability_set(bookings_availability_set_request)
+> object bookings_availability_set(bookings_availability_set_request, idempotency_key=idempotency_key)
 
 Replace the weekly availability. Minutes count from midnight in each rule’s time zone.
 
@@ -123,10 +123,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.BookingsApi(api_client)
     bookings_availability_set_request = linkyhub_api.BookingsAvailabilitySetRequest() # BookingsAvailabilitySetRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Replace the weekly availability. Minutes count from midnight in each rule’s time zone.
-        api_response = api_instance.bookings_availability_set(bookings_availability_set_request)
+        api_response = api_instance.bookings_availability_set(bookings_availability_set_request, idempotency_key=idempotency_key)
         print("The response of BookingsApi->bookings_availability_set:\n")
         pprint(api_response)
     except Exception as e:
@@ -141,6 +142,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **bookings_availability_set_request** | [**BookingsAvailabilitySetRequest**](BookingsAvailabilitySetRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 

@@ -162,7 +162,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **templates_submit**
-> object templates_submit(templates_submit_request)
+> object templates_submit(templates_submit_request, idempotency_key=idempotency_key)
 
 Submit the page’s layout and look to the template gallery. Links and text are stripped first.
 
@@ -200,10 +200,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.TemplatesApi(api_client)
     templates_submit_request = linkyhub_api.TemplatesSubmitRequest() # TemplatesSubmitRequest | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Submit the page’s layout and look to the template gallery. Links and text are stripped first.
-        api_response = api_instance.templates_submit(templates_submit_request)
+        api_response = api_instance.templates_submit(templates_submit_request, idempotency_key=idempotency_key)
         print("The response of TemplatesApi->templates_submit:\n")
         pprint(api_response)
     except Exception as e:
@@ -218,6 +219,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **templates_submit_request** | [**TemplatesSubmitRequest**](TemplatesSubmitRequest.md)|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
@@ -242,7 +244,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **templates_withdraw**
-> object templates_withdraw(template_id)
+> object templates_withdraw(template_id, idempotency_key=idempotency_key)
 
 Withdraw a submission that is still waiting for review.
 
@@ -279,10 +281,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.TemplatesApi(api_client)
     template_id = 'template_id_example' # str | 
+    idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
         # Withdraw a submission that is still waiting for review.
-        api_response = api_instance.templates_withdraw(template_id)
+        api_response = api_instance.templates_withdraw(template_id, idempotency_key=idempotency_key)
         print("The response of TemplatesApi->templates_withdraw:\n")
         pprint(api_response)
     except Exception as e:
@@ -297,6 +300,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **template_id** | **str**|  | 
+ **idempotency_key** | **str**| A unique key per action (a UUID). A retry with the same key returns the first response (header &#x60;idempotent-replayed: true&#x60;) instead of running again; with a different request, a 409. Kept 24 hours. | [optional] 
 
 ### Return type
 
