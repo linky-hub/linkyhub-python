@@ -7,6 +7,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **display_name** | **str** |  | [optional] 
 **bio** | **str** |  | [optional] 
+**labels** | [**TranslationsSaveRequestProfileOverridesLabels**](TranslationsSaveRequestProfileOverridesLabels.md) |  | [optional] 
+**og_image_url** | **str** | This language’s own share image (http(s)). Unset &#x3D; the page’s. | [optional] 
+**og_image_alt** | **str** | This language’s share image alt text. | [optional] 
 
 ## Example
 

@@ -27,16 +27,56 @@ class PagesThemeRequestThemeResponsiveMobileComponentsControls(BaseModel):
     """
     PagesThemeRequestThemeResponsiveMobileComponentsControls
     """ # noqa: E501
-    accent: Optional[StrictStr] = Field(default=None, description="Checked colour")
-    mark: Optional[StrictStr] = Field(default=None, description="Check mark / knob")
-    border: Optional[StrictStr] = Field(default=None, description="Border")
-    bg: Optional[StrictStr] = Field(default=None, description="Unchecked fill")
-    size: Optional[Annotated[int, Field(le=32, strict=True, ge=12)]] = Field(default=None, description="Size (px)")
-    checkbox_radius: Optional[Annotated[int, Field(le=16, strict=True, ge=0)]] = Field(default=None, description="Checkbox radius (px)", alias="checkboxRadius")
+    accent: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Checked colour")
+    mark: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Check mark / knob")
+    border: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Border")
+    bg: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Unchecked fill")
+    size: Optional[Annotated[int, Field(le=32, strict=True, ge=12)]] = Field(default=None, description="Size (px, 12 to 32)")
+    checkbox_radius: Optional[Annotated[int, Field(le=16, strict=True, ge=0)]] = Field(default=None, description="Checkbox radius (px, 0 to 16)", alias="checkboxRadius")
     check_style: Optional[StrictStr] = Field(default=None, description="Check style", alias="checkStyle")
-    switch_radius: Optional[Annotated[int, Field(le=16, strict=True, ge=0)]] = Field(default=None, description="Switch radius (px)", alias="switchRadius")
+    switch_radius: Optional[Annotated[int, Field(le=16, strict=True, ge=0)]] = Field(default=None, description="Switch radius (px, 0 to 16)", alias="switchRadius")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["accent", "mark", "border", "bg", "size", "checkboxRadius", "checkStyle", "switchRadius"]
+
+    @field_validator('accent')
+    def accent_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('mark')
+    def mark_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('border')
+    def border_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('bg')
+    def bg_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
 
     @field_validator('check_style')
     def check_style_validate_enum(cls, value):

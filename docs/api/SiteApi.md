@@ -90,7 +90,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **site_get**
-> object site_get(path=path)
+> object site_get(path=path, subpages=subpages)
 
 Serving the page on your own site: its address there (the canonical) and ready-made setups. A proxy must send the `x-linkhub-proxy: 1` header.
 
@@ -127,10 +127,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = linkyhub_api.SiteApi(api_client)
     path = 'path_example' # str |  (optional)
+    subpages = True # bool |  (optional)
 
     try:
         # Serving the page on your own site: its address there (the canonical) and ready-made setups. A proxy must send the `x-linkhub-proxy: 1` header.
-        api_response = api_instance.site_get(path=path)
+        api_response = api_instance.site_get(path=path, subpages=subpages)
         print("The response of SiteApi->site_get:\n")
         pprint(api_response)
     except Exception as e:
@@ -145,6 +146,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **path** | **str**|  | [optional] 
+ **subpages** | **bool**|  | [optional] 
 
 ### Return type
 
@@ -169,7 +171,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **site_proxy_snippet**
-> object site_proxy_snippet(platform, path=path, host=host)
+> object site_proxy_snippet(platform, path=path, host=host, subpages=subpages)
 
 One ready-made proxy setup for serving the page at a path on your site: nginx, cloudflare-worker, vercel, next, caddy (or iframe). Serves /path and /path/ without a redirect, rewrites redirects, strips Cookie/Authorization and Set-Cookie, answers only on your host.
 
@@ -208,10 +210,11 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     platform = 'platform_example' # str | 
     path = 'path_example' # str |  (optional)
     host = 'host_example' # str |  (optional)
+    subpages = True # bool |  (optional)
 
     try:
         # One ready-made proxy setup for serving the page at a path on your site: nginx, cloudflare-worker, vercel, next, caddy (or iframe). Serves /path and /path/ without a redirect, rewrites redirects, strips Cookie/Authorization and Set-Cookie, answers only on your host.
-        api_response = api_instance.site_proxy_snippet(platform, path=path, host=host)
+        api_response = api_instance.site_proxy_snippet(platform, path=path, host=host, subpages=subpages)
         print("The response of SiteApi->site_proxy_snippet:\n")
         pprint(api_response)
     except Exception as e:
@@ -228,6 +231,7 @@ Name | Type | Description  | Notes
  **platform** | **str**|  | 
  **path** | **str**|  | [optional] 
  **host** | **str**|  | [optional] 
+ **subpages** | **bool**|  | [optional] 
 
 ### Return type
 

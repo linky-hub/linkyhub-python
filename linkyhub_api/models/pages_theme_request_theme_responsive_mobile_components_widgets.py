@@ -27,26 +27,94 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets(BaseModel):
     """
     PagesThemeRequestThemeResponsiveMobileComponentsWidgets
     """ # noqa: E501
-    arrow_bg: Optional[StrictStr] = Field(default=None, description="Carousel arrow background", alias="arrowBg")
-    arrow_text: Optional[StrictStr] = Field(default=None, description="Carousel arrow icon", alias="arrowText")
-    arrow_border: Optional[StrictStr] = Field(default=None, description="Carousel arrow border", alias="arrowBorder")
-    arrow_radius: Optional[Annotated[int, Field(le=32, strict=True, ge=0)]] = Field(default=None, description="Carousel arrow radius (px)", alias="arrowRadius")
-    dot: Optional[StrictStr] = Field(default=None, description="Carousel dot")
-    dot_active: Optional[StrictStr] = Field(default=None, description="Carousel active dot", alias="dotActive")
-    dot_size: Optional[Annotated[int, Field(le=16, strict=True, ge=4)]] = Field(default=None, description="Carousel dot size (px)", alias="dotSize")
-    tab_active_text: Optional[StrictStr] = Field(default=None, description="Active tab text", alias="tabActiveText")
+    arrow_bg: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Carousel arrow background", alias="arrowBg")
+    arrow_text: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Carousel arrow icon", alias="arrowText")
+    arrow_border: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Carousel arrow border", alias="arrowBorder")
+    arrow_radius: Optional[Annotated[int, Field(le=32, strict=True, ge=0)]] = Field(default=None, description="Carousel arrow radius (px, 0 to 32)", alias="arrowRadius")
+    arrow_size: Optional[Annotated[int, Field(le=64, strict=True, ge=24)]] = Field(default=None, description="Carousel arrow size (px, 24 to 64)", alias="arrowSize")
+    dot: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Carousel dot")
+    dot_active: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Carousel active dot", alias="dotActive")
+    dot_size: Optional[Annotated[int, Field(le=16, strict=True, ge=4)]] = Field(default=None, description="Carousel dot size (px, 4 to 16)", alias="dotSize")
+    tab_active_text: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Active tab text", alias="tabActiveText")
     chevron_turn: Optional[StrictStr] = Field(default=None, description="Accordion chevron", alias="chevronTurn")
-    star: Optional[StrictStr] = Field(default=None, description="Star rating")
-    star_off: Optional[StrictStr] = Field(default=None, description="Star rating (empty)", alias="starOff")
-    progress_track: Optional[StrictStr] = Field(default=None, description="Progress track", alias="progressTrack")
-    progress_fill: Optional[StrictStr] = Field(default=None, description="Progress fill", alias="progressFill")
-    progress_height: Optional[Annotated[int, Field(le=24, strict=True, ge=2)]] = Field(default=None, description="Progress height (px)", alias="progressHeight")
-    progress_radius: Optional[Annotated[int, Field(le=24, strict=True, ge=0)]] = Field(default=None, description="Progress radius (px)", alias="progressRadius")
+    star: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Star rating")
+    star_off: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Star rating (empty)", alias="starOff")
+    progress_track: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Progress track", alias="progressTrack")
+    progress_fill: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Progress fill", alias="progressFill")
+    progress_height: Optional[Annotated[int, Field(le=24, strict=True, ge=2)]] = Field(default=None, description="Progress height (px, 2 to 24)", alias="progressHeight")
+    progress_radius: Optional[Annotated[int, Field(le=24, strict=True, ge=0)]] = Field(default=None, description="Progress radius (px, 0 to 24)", alias="progressRadius")
+    handle_bg: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Slider handle background", alias="handleBg")
+    handle_text: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Slider handle icon", alias="handleText")
+    live_bg: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Live badge background", alias="liveBg")
+    live_text: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Live badge text", alias="liveText")
+    device_frame: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Device mockup frame", alias="deviceFrame")
+    play_button_size: Optional[StrictStr] = Field(default=None, description="Video play button size (unset = each player's own)", alias="playButtonSize")
+    play_button_shape: Optional[StrictStr] = Field(default=None, description="Video play button shape", alias="playButtonShape")
     avatar_shape: Optional[StrictStr] = Field(default=None, description="Testimonial avatar", alias="avatarShape")
-    icon_size: Optional[Annotated[int, Field(le=48, strict=True, ge=12)]] = Field(default=None, description="Icon size (px)", alias="iconSize")
+    icon_size: Optional[Annotated[int, Field(le=48, strict=True, ge=12)]] = Field(default=None, description="Icon size (px, 12 to 48)", alias="iconSize")
     icon_stroke: Optional[StrictStr] = Field(default=None, description="Icon stroke", alias="iconStroke")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["arrowBg", "arrowText", "arrowBorder", "arrowRadius", "dot", "dotActive", "dotSize", "tabActiveText", "chevronTurn", "star", "starOff", "progressTrack", "progressFill", "progressHeight", "progressRadius", "avatarShape", "iconSize", "iconStroke"]
+    __properties: ClassVar[List[str]] = ["arrowBg", "arrowText", "arrowBorder", "arrowRadius", "arrowSize", "dot", "dotActive", "dotSize", "tabActiveText", "chevronTurn", "star", "starOff", "progressTrack", "progressFill", "progressHeight", "progressRadius", "handleBg", "handleText", "liveBg", "liveText", "deviceFrame", "playButtonSize", "playButtonShape", "avatarShape", "iconSize", "iconStroke"]
+
+    @field_validator('arrow_bg')
+    def arrow_bg_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('arrow_text')
+    def arrow_text_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('arrow_border')
+    def arrow_border_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('dot')
+    def dot_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('dot_active')
+    def dot_active_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('tab_active_text')
+    def tab_active_text_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
 
     @field_validator('chevron_turn')
     def chevron_turn_validate_enum(cls, value):
@@ -56,6 +124,116 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets(BaseModel):
 
         if value not in set(['flip', 'quarter', 'half', 'none']):
             raise ValueError("must be one of enum values ('flip', 'quarter', 'half', 'none')")
+        return value
+
+    @field_validator('star')
+    def star_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('star_off')
+    def star_off_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('progress_track')
+    def progress_track_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('progress_fill')
+    def progress_fill_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('handle_bg')
+    def handle_bg_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('handle_text')
+    def handle_text_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('live_bg')
+    def live_bg_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('live_text')
+    def live_text_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('device_frame')
+    def device_frame_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('play_button_size')
+    def play_button_size_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['sm', 'md', 'lg']):
+            raise ValueError("must be one of enum values ('sm', 'md', 'lg')")
+        return value
+
+    @field_validator('play_button_shape')
+    def play_button_shape_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['circle', 'rounded', 'square']):
+            raise ValueError("must be one of enum values ('circle', 'rounded', 'square')")
         return value
 
     @field_validator('avatar_shape')
@@ -140,6 +318,7 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets(BaseModel):
             "arrowText": obj.get("arrowText"),
             "arrowBorder": obj.get("arrowBorder"),
             "arrowRadius": obj.get("arrowRadius"),
+            "arrowSize": obj.get("arrowSize"),
             "dot": obj.get("dot"),
             "dotActive": obj.get("dotActive"),
             "dotSize": obj.get("dotSize"),
@@ -151,6 +330,13 @@ class PagesThemeRequestThemeResponsiveMobileComponentsWidgets(BaseModel):
             "progressFill": obj.get("progressFill"),
             "progressHeight": obj.get("progressHeight"),
             "progressRadius": obj.get("progressRadius"),
+            "handleBg": obj.get("handleBg"),
+            "handleText": obj.get("handleText"),
+            "liveBg": obj.get("liveBg"),
+            "liveText": obj.get("liveText"),
+            "deviceFrame": obj.get("deviceFrame"),
+            "playButtonSize": obj.get("playButtonSize"),
+            "playButtonShape": obj.get("playButtonShape"),
             "avatarShape": obj.get("avatarShape"),
             "iconSize": obj.get("iconSize"),
             "iconStroke": obj.get("iconStroke")

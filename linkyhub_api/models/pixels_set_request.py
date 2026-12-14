@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
@@ -27,9 +27,10 @@ class PixelsSetRequest(BaseModel):
     """
     PixelsSetRequest
     """ # noqa: E501
-    pixel_id: Annotated[str, Field(strict=True, max_length=64)] = Field(alias="pixelId")
+    pixel_id: Annotated[str, Field(strict=True, max_length=96)] = Field(alias="pixelId")
+    extra: Optional[Dict[str, Annotated[str, Field(strict=True, max_length=200)]]] = Field(default=None, description="Provider fields (see pixels.list `fields`) and `category`: analytics | marketing.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["pixelId"]
+    __properties: ClassVar[List[str]] = ["pixelId", "extra"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -89,7 +90,8 @@ class PixelsSetRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "pixelId": obj.get("pixelId")
+            "pixelId": obj.get("pixelId"),
+            "extra": obj.get("extra")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

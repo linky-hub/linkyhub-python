@@ -8,7 +8,7 @@ Method | HTTP request | Description
 
 
 # **qr_get**
-> object qr_get(foreground=foreground, background=background, size=size, logo=logo, margin=margin)
+> object qr_get(foreground=foreground, background=background, size=size, logo=logo, margin=margin, track=track, utm_medium=utm_medium, short_link_id=short_link_id)
 
 An SVG QR code pointing at the creator’s page, in their colours and optionally with their avatar.
 
@@ -49,10 +49,13 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     size = 56 # int |  (optional)
     logo = True # bool |  (optional)
     margin = 56 # int |  (optional)
+    track = True # bool |  (optional)
+    utm_medium = 'utm_medium_example' # str |  (optional)
+    short_link_id = 'short_link_id_example' # str |  (optional)
 
     try:
         # An SVG QR code pointing at the creator’s page, in their colours and optionally with their avatar.
-        api_response = api_instance.qr_get(foreground=foreground, background=background, size=size, logo=logo, margin=margin)
+        api_response = api_instance.qr_get(foreground=foreground, background=background, size=size, logo=logo, margin=margin, track=track, utm_medium=utm_medium, short_link_id=short_link_id)
         print("The response of QrApi->qr_get:\n")
         pprint(api_response)
     except Exception as e:
@@ -71,6 +74,9 @@ Name | Type | Description  | Notes
  **size** | **int**|  | [optional] 
  **logo** | **bool**|  | [optional] 
  **margin** | **int**|  | [optional] 
+ **track** | **bool**|  | [optional] 
+ **utm_medium** | **str**|  | [optional] 
+ **short_link_id** | **str**|  | [optional] 
 
 ### Return type
 

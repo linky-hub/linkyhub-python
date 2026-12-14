@@ -12,6 +12,7 @@ from linkyhub_api.api.bookings_api import BookingsApi
 from linkyhub_api.api.broadcasts_api import BroadcastsApi
 from linkyhub_api.api.bumps_api import BumpsApi
 from linkyhub_api.api.deals_api import DealsApi
+from linkyhub_api.api.default_api import DefaultApi
 from linkyhub_api.api.discounts_api import DiscountsApi
 from linkyhub_api.api.domains_api import DomainsApi
 from linkyhub_api.api.drafts_api import DraftsApi
@@ -19,12 +20,14 @@ from linkyhub_api.api.events_api import EventsApi
 from linkyhub_api.api.experiments_api import ExperimentsApi
 from linkyhub_api.api.forms_api import FormsApi
 from linkyhub_api.api.home_api import HomeApi
+from linkyhub_api.api.hooks_api import HooksApi
 from linkyhub_api.api.import_api import ImportApi
 from linkyhub_api.api.installations_api import InstallationsApi
 from linkyhub_api.api.integrations_api import IntegrationsApi
 from linkyhub_api.api.inventory_api import InventoryApi
 from linkyhub_api.api.invoices_api import InvoicesApi
 from linkyhub_api.api.lessons_api import LessonsApi
+from linkyhub_api.api.licenses_api import LicensesApi
 from linkyhub_api.api.links_api import LinksApi
 from linkyhub_api.api.mail_api import MailApi
 from linkyhub_api.api.media_api import MediaApi
@@ -40,6 +43,7 @@ from linkyhub_api.api.profile_api import ProfileApi
 from linkyhub_api.api.qr_api import QrApi
 from linkyhub_api.api.referrals_api import ReferralsApi
 from linkyhub_api.api.registrations_api import RegistrationsApi
+from linkyhub_api.api.reviews_api import ReviewsApi
 from linkyhub_api.api.revisions_api import RevisionsApi
 from linkyhub_api.api.shopify_api import ShopifyApi
 from linkyhub_api.api.site_api import SiteApi

@@ -16,7 +16,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictStr, field_validator
+from pydantic import Field, StrictBool, StrictStr, field_validator
 from typing import Any, Dict, Optional
 from typing_extensions import Annotated
 from linkyhub_api.models.site_update_request import SiteUpdateRequest
@@ -304,6 +304,7 @@ class SiteApi:
     def site_get(
         self,
         path: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None,
+        subpages: Optional[StrictBool] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -322,6 +323,8 @@ class SiteApi:
 
         :param path:
         :type path: str
+        :param subpages:
+        :type subpages: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -346,6 +349,7 @@ class SiteApi:
 
         _param = self._site_get_serialize(
             path=path,
+            subpages=subpages,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -370,6 +374,7 @@ class SiteApi:
     def site_get_with_http_info(
         self,
         path: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None,
+        subpages: Optional[StrictBool] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -388,6 +393,8 @@ class SiteApi:
 
         :param path:
         :type path: str
+        :param subpages:
+        :type subpages: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -412,6 +419,7 @@ class SiteApi:
 
         _param = self._site_get_serialize(
             path=path,
+            subpages=subpages,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -436,6 +444,7 @@ class SiteApi:
     def site_get_without_preload_content(
         self,
         path: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None,
+        subpages: Optional[StrictBool] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -454,6 +463,8 @@ class SiteApi:
 
         :param path:
         :type path: str
+        :param subpages:
+        :type subpages: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -478,6 +489,7 @@ class SiteApi:
 
         _param = self._site_get_serialize(
             path=path,
+            subpages=subpages,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -497,6 +509,7 @@ class SiteApi:
     def _site_get_serialize(
         self,
         path,
+        subpages,
         _request_auth,
         _content_type,
         _headers,
@@ -522,6 +535,10 @@ class SiteApi:
         if path is not None:
             
             _query_params.append(('path', path))
+            
+        if subpages is not None:
+            
+            _query_params.append(('subpages', subpages))
             
         # process the header parameters
         # process the form parameters
@@ -567,6 +584,7 @@ class SiteApi:
         platform: StrictStr,
         path: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None,
         host: Optional[Annotated[str, Field(strict=True, max_length=253)]] = None,
+        subpages: Optional[StrictBool] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -589,6 +607,8 @@ class SiteApi:
         :type path: str
         :param host:
         :type host: str
+        :param subpages:
+        :type subpages: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -615,6 +635,7 @@ class SiteApi:
             platform=platform,
             path=path,
             host=host,
+            subpages=subpages,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -641,6 +662,7 @@ class SiteApi:
         platform: StrictStr,
         path: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None,
         host: Optional[Annotated[str, Field(strict=True, max_length=253)]] = None,
+        subpages: Optional[StrictBool] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -663,6 +685,8 @@ class SiteApi:
         :type path: str
         :param host:
         :type host: str
+        :param subpages:
+        :type subpages: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -689,6 +713,7 @@ class SiteApi:
             platform=platform,
             path=path,
             host=host,
+            subpages=subpages,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -715,6 +740,7 @@ class SiteApi:
         platform: StrictStr,
         path: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None,
         host: Optional[Annotated[str, Field(strict=True, max_length=253)]] = None,
+        subpages: Optional[StrictBool] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -737,6 +763,8 @@ class SiteApi:
         :type path: str
         :param host:
         :type host: str
+        :param subpages:
+        :type subpages: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -763,6 +791,7 @@ class SiteApi:
             platform=platform,
             path=path,
             host=host,
+            subpages=subpages,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -784,6 +813,7 @@ class SiteApi:
         platform,
         path,
         host,
+        subpages,
         _request_auth,
         _content_type,
         _headers,
@@ -817,6 +847,10 @@ class SiteApi:
         if host is not None:
             
             _query_params.append(('host', host))
+            
+        if subpages is not None:
+            
+            _query_params.append(('subpages', subpages))
             
         # process the header parameters
         # process the form parameters

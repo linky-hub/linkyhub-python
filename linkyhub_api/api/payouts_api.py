@@ -520,8 +520,7 @@ class PayoutsApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'personalKey', 
-            'atlas'
+            'personalKey'
         ]
 
         return self.api_client.param_serialize(
@@ -779,8 +778,7 @@ class PayoutsApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'personalKey', 
-            'atlas'
+            'personalKey'
         ]
 
         return self.api_client.param_serialize(
@@ -1297,8 +1295,7 @@ class PayoutsApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'personalKey', 
-            'atlas'
+            'personalKey'
         ]
 
         return self.api_client.param_serialize(
@@ -1556,8 +1553,7 @@ class PayoutsApi:
 
         # authentication setting
         _auth_settings: List[str] = [
-            'personalKey', 
-            'atlas'
+            'personalKey'
         ]
 
         return self.api_client.param_serialize(

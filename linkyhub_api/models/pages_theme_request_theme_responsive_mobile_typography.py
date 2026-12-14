@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from typing import Optional, Set
@@ -27,13 +27,28 @@ class PagesThemeRequestThemeResponsiveMobileTypography(BaseModel):
     """
     PagesThemeRequestThemeResponsiveMobileTypography
     """ # noqa: E501
-    name_size: Optional[Annotated[int, Field(le=72, strict=True, ge=14)]] = Field(default=None, alias="nameSize")
-    body_size: Optional[Annotated[int, Field(le=22, strict=True, ge=12)]] = Field(default=None, alias="bodySize")
-    button_size: Optional[Annotated[int, Field(le=22, strict=True, ge=12)]] = Field(default=None, alias="buttonSize")
-    line_height: Optional[Union[Annotated[float, Field(le=2.2, strict=True, ge=1)], Annotated[int, Field(le=2, strict=True, ge=1)]]] = Field(default=None, alias="lineHeight")
-    letter_spacing: Optional[Union[Annotated[float, Field(le=0.3, strict=True, ge=-0.05)], Annotated[int, Field(le=0, strict=True, ge=0)]]] = Field(default=None, alias="letterSpacing")
+    name_size: Optional[Annotated[int, Field(le=72, strict=True, ge=14)]] = Field(default=None, description="Number in px, 14 to 72.", alias="nameSize")
+    body_size: Optional[Annotated[int, Field(le=22, strict=True, ge=12)]] = Field(default=None, description="Number in px, 12 to 22.", alias="bodySize")
+    button_size: Optional[Annotated[int, Field(le=22, strict=True, ge=12)]] = Field(default=None, description="Number in px, 12 to 22.", alias="buttonSize")
+    line_height: Optional[Union[Annotated[float, Field(le=2.2, strict=True, ge=1)], Annotated[int, Field(le=2, strict=True, ge=1)]]] = Field(default=None, description="Number in × the font size (unitless), 1 to 2.2.", alias="lineHeight")
+    letter_spacing: Optional[Union[Annotated[float, Field(le=0.3, strict=True, ge=-0.05)], Annotated[int, Field(le=0, strict=True, ge=0)]]] = Field(default=None, description="Number in em, -0.05 to 0.3.", alias="letterSpacing")
+    heading_size: Optional[Annotated[int, Field(le=64, strict=True, ge=14)]] = Field(default=None, description="Block titles and section headings (h2, h3). Absent = each one's built-in size.", alias="headingSize")
+    bio_size: Optional[Annotated[int, Field(le=24, strict=True, ge=11)]] = Field(default=None, description="Number in px, 11 to 24.", alias="bioSize")
+    caption_size: Optional[Annotated[int, Field(le=18, strict=True, ge=10)]] = Field(default=None, description="Image and media captions.", alias="captionSize")
+    heading_weight: Optional[StrictStr] = Field(default=None, alias="headingWeight")
+    heading_letter_spacing: Optional[Union[Annotated[float, Field(le=0.3, strict=True, ge=-0.05)], Annotated[int, Field(le=0, strict=True, ge=0)]]] = Field(default=None, description="Number in em, -0.05 to 0.3.", alias="headingLetterSpacing")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["nameSize", "bodySize", "buttonSize", "lineHeight", "letterSpacing"]
+    __properties: ClassVar[List[str]] = ["nameSize", "bodySize", "buttonSize", "lineHeight", "letterSpacing", "headingSize", "bioSize", "captionSize", "headingWeight", "headingLetterSpacing"]
+
+    @field_validator('heading_weight')
+    def heading_weight_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['400', '500', '600', '700', '800', '900']):
+            raise ValueError("must be one of enum values ('400', '500', '600', '700', '800', '900')")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -97,7 +112,12 @@ class PagesThemeRequestThemeResponsiveMobileTypography(BaseModel):
             "bodySize": obj.get("bodySize"),
             "buttonSize": obj.get("buttonSize"),
             "lineHeight": obj.get("lineHeight"),
-            "letterSpacing": obj.get("letterSpacing")
+            "letterSpacing": obj.get("letterSpacing"),
+            "headingSize": obj.get("headingSize"),
+            "bioSize": obj.get("bioSize"),
+            "captionSize": obj.get("captionSize"),
+            "headingWeight": obj.get("headingWeight"),
+            "headingLetterSpacing": obj.get("headingLetterSpacing")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

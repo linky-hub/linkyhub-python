@@ -27,22 +27,78 @@ class PagesThemeRequestThemeResponsiveMobileComponentsButtons(BaseModel):
     """
     PagesThemeRequestThemeResponsiveMobileComponentsButtons
     """ # noqa: E501
-    primary_bg: Optional[StrictStr] = Field(default=None, description="Primary background", alias="primaryBg")
-    primary_text: Optional[StrictStr] = Field(default=None, description="Primary text", alias="primaryText")
-    primary_border: Optional[StrictStr] = Field(default=None, description="Primary border", alias="primaryBorder")
-    border_width: Optional[Annotated[int, Field(le=6, strict=True, ge=0)]] = Field(default=None, description="Border width (px)", alias="borderWidth")
-    radius: Optional[Annotated[int, Field(le=40, strict=True, ge=0)]] = Field(default=None, description="Radius (px)")
-    padding_y: Optional[Annotated[int, Field(le=32, strict=True, ge=0)]] = Field(default=None, description="Padding (vertical) (px)", alias="paddingY")
-    padding_x: Optional[Annotated[int, Field(le=48, strict=True, ge=0)]] = Field(default=None, description="Padding (horizontal) (px)", alias="paddingX")
+    primary_bg: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Primary background", alias="primaryBg")
+    primary_text: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Primary text", alias="primaryText")
+    primary_border: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Primary border", alias="primaryBorder")
+    border_width: Optional[Annotated[int, Field(le=6, strict=True, ge=0)]] = Field(default=None, description="Border width (px, 0 to 6)", alias="borderWidth")
+    radius: Optional[Annotated[int, Field(le=40, strict=True, ge=0)]] = Field(default=None, description="Radius (px, 0 to 40)")
+    padding_y: Optional[Annotated[int, Field(le=32, strict=True, ge=0)]] = Field(default=None, description="Padding (vertical) (px, 0 to 32)", alias="paddingY")
+    padding_x: Optional[Annotated[int, Field(le=48, strict=True, ge=0)]] = Field(default=None, description="Padding (horizontal) (px, 0 to 48)", alias="paddingX")
+    link_padding: Optional[StrictStr] = Field(default=None, description="Link blocks use this padding", alias="linkPadding")
     shadow: Optional[StrictStr] = Field(default=None, description="Shadow")
     weight: Optional[StrictStr] = Field(default=None, description="Weight")
     text_case: Optional[StrictStr] = Field(default=None, description="Text case", alias="textCase")
-    secondary_bg: Optional[StrictStr] = Field(default=None, description="Secondary background", alias="secondaryBg")
-    secondary_text: Optional[StrictStr] = Field(default=None, description="Secondary text", alias="secondaryText")
-    secondary_border: Optional[StrictStr] = Field(default=None, description="Secondary border", alias="secondaryBorder")
-    ghost_text: Optional[StrictStr] = Field(default=None, description="Ghost text", alias="ghostText")
+    secondary_bg: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Secondary background", alias="secondaryBg")
+    secondary_text: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Secondary text", alias="secondaryText")
+    secondary_border: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Secondary border", alias="secondaryBorder")
+    ghost_text: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Ghost text", alias="ghostText")
+    auto_text: Optional[StrictStr] = Field(default=None, description="Primary text auto-contrast (black or white, whichever reads best on the button colour; overrides Primary text)", alias="autoText")
+    hover: Optional[StrictStr] = Field(default=None, description="Hover")
+    hover_amount: Optional[Annotated[int, Field(le=30, strict=True, ge=0)]] = Field(default=None, description="Hover amount (%, 0 to 30)", alias="hoverAmount")
+    hover_bg: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Primary background on hover", alias="hoverBg")
+    hover_text: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Primary text on hover", alias="hoverText")
+    link_hover: Optional[StrictStr] = Field(default=None, description="Link blocks use this hover/press too", alias="linkHover")
+    feedback_style: Optional[StrictStr] = Field(default=None, description="Link \"Copied\" feedback", alias="feedbackStyle")
+    press_scale: Optional[Annotated[int, Field(le=100, strict=True, ge=90)]] = Field(default=None, description="Size while pressed (%, 90 to 100)", alias="pressScale")
+    transition_ms: Optional[Annotated[int, Field(le=600, strict=True, ge=0)]] = Field(default=None, description="Hover/press transition (ms, 0 to 600)", alias="transitionMs")
+    transition_ease: Optional[StrictStr] = Field(default=None, description="Hover/press easing", alias="transitionEase")
+    loading_style: Optional[StrictStr] = Field(default=None, description="While submitting", alias="loadingStyle")
+    font_size: Optional[Annotated[int, Field(le=22, strict=True, ge=11)]] = Field(default=None, description="Text size (px, 11 to 22)", alias="fontSize")
+    gap: Optional[Annotated[int, Field(le=24, strict=True, ge=0)]] = Field(default=None, description="Gap between icon and text (px, 0 to 24)")
+    secondary_border_width: Optional[Annotated[int, Field(le=6, strict=True, ge=0)]] = Field(default=None, description="Secondary border width (px, 0 to 6)", alias="secondaryBorderWidth")
+    ghost_hover_tint: Optional[Annotated[int, Field(le=30, strict=True, ge=0)]] = Field(default=None, description="Ghost hover tint (%, 0 to 30)", alias="ghostHoverTint")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["primaryBg", "primaryText", "primaryBorder", "borderWidth", "radius", "paddingY", "paddingX", "shadow", "weight", "textCase", "secondaryBg", "secondaryText", "secondaryBorder", "ghostText"]
+    __properties: ClassVar[List[str]] = ["primaryBg", "primaryText", "primaryBorder", "borderWidth", "radius", "paddingY", "paddingX", "linkPadding", "shadow", "weight", "textCase", "secondaryBg", "secondaryText", "secondaryBorder", "ghostText", "autoText", "hover", "hoverAmount", "hoverBg", "hoverText", "linkHover", "feedbackStyle", "pressScale", "transitionMs", "transitionEase", "loadingStyle", "fontSize", "gap", "secondaryBorderWidth", "ghostHoverTint"]
+
+    @field_validator('primary_bg')
+    def primary_bg_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('primary_text')
+    def primary_text_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('primary_border')
+    def primary_border_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('link_padding')
+    def link_padding_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['preset', 'theme']):
+            raise ValueError("must be one of enum values ('preset', 'theme')")
+        return value
 
     @field_validator('shadow')
     def shadow_validate_enum(cls, value):
@@ -72,6 +128,126 @@ class PagesThemeRequestThemeResponsiveMobileComponentsButtons(BaseModel):
 
         if value not in set(['none', 'uppercase']):
             raise ValueError("must be one of enum values ('none', 'uppercase')")
+        return value
+
+    @field_validator('secondary_bg')
+    def secondary_bg_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('secondary_text')
+    def secondary_text_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('secondary_border')
+    def secondary_border_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('ghost_text')
+    def ghost_text_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('auto_text')
+    def auto_text_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['on', 'off']):
+            raise ValueError("must be one of enum values ('on', 'off')")
+        return value
+
+    @field_validator('hover')
+    def hover_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['brighten', 'darken', 'lift', 'scale', 'none']):
+            raise ValueError("must be one of enum values ('brighten', 'darken', 'lift', 'scale', 'none')")
+        return value
+
+    @field_validator('hover_bg')
+    def hover_bg_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('hover_text')
+    def hover_text_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('link_hover')
+    def link_hover_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['off', 'on']):
+            raise ValueError("must be one of enum values ('off', 'on')")
+        return value
+
+    @field_validator('feedback_style')
+    def feedback_style_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['overlay', 'replaceText', 'toast']):
+            raise ValueError("must be one of enum values ('overlay', 'replaceText', 'toast')")
+        return value
+
+    @field_validator('transition_ease')
+    def transition_ease_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['ease', 'ease-out', 'ease-in-out', 'linear', 'spring']):
+            raise ValueError("must be one of enum values ('ease', 'ease-out', 'ease-in-out', 'linear', 'spring')")
+        return value
+
+    @field_validator('loading_style')
+    def loading_style_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['text', 'spinner', 'spinner+text']):
+            raise ValueError("must be one of enum values ('text', 'spinner', 'spinner+text')")
         return value
 
     model_config = ConfigDict(
@@ -139,13 +315,29 @@ class PagesThemeRequestThemeResponsiveMobileComponentsButtons(BaseModel):
             "radius": obj.get("radius"),
             "paddingY": obj.get("paddingY"),
             "paddingX": obj.get("paddingX"),
+            "linkPadding": obj.get("linkPadding"),
             "shadow": obj.get("shadow"),
             "weight": obj.get("weight"),
             "textCase": obj.get("textCase"),
             "secondaryBg": obj.get("secondaryBg"),
             "secondaryText": obj.get("secondaryText"),
             "secondaryBorder": obj.get("secondaryBorder"),
-            "ghostText": obj.get("ghostText")
+            "ghostText": obj.get("ghostText"),
+            "autoText": obj.get("autoText"),
+            "hover": obj.get("hover"),
+            "hoverAmount": obj.get("hoverAmount"),
+            "hoverBg": obj.get("hoverBg"),
+            "hoverText": obj.get("hoverText"),
+            "linkHover": obj.get("linkHover"),
+            "feedbackStyle": obj.get("feedbackStyle"),
+            "pressScale": obj.get("pressScale"),
+            "transitionMs": obj.get("transitionMs"),
+            "transitionEase": obj.get("transitionEase"),
+            "loadingStyle": obj.get("loadingStyle"),
+            "fontSize": obj.get("fontSize"),
+            "gap": obj.get("gap"),
+            "secondaryBorderWidth": obj.get("secondaryBorderWidth"),
+            "ghostHoverTint": obj.get("ghostHoverTint")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

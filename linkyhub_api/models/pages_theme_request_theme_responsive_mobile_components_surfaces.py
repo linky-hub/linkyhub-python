@@ -27,36 +27,90 @@ class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces(BaseModel):
     """
     PagesThemeRequestThemeResponsiveMobileComponentsSurfaces
     """ # noqa: E501
-    card_bg: Optional[StrictStr] = Field(default=None, description="Card background", alias="cardBg")
-    card_border: Optional[StrictStr] = Field(default=None, description="Card border", alias="cardBorder")
-    card_border_width: Optional[Annotated[int, Field(le=8, strict=True, ge=0)]] = Field(default=None, description="Card border width (px)", alias="cardBorderWidth")
-    card_radius: Optional[Annotated[int, Field(le=48, strict=True, ge=0)]] = Field(default=None, description="Card radius (px)", alias="cardRadius")
+    corners: Optional[StrictStr] = Field(default=None, description="Corners")
+    roundness: Optional[Annotated[int, Field(le=48, strict=True, ge=0)]] = Field(default=None, description="Corner roundness (px, 0 to 48)")
+    card_bg: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Card background", alias="cardBg")
+    card_border: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Card border", alias="cardBorder")
+    card_border_width: Optional[Annotated[int, Field(le=8, strict=True, ge=0)]] = Field(default=None, description="Card border width (px, 0 to 8)", alias="cardBorderWidth")
+    card_radius: Optional[Annotated[int, Field(le=48, strict=True, ge=0)]] = Field(default=None, description="Card radius (px, 0 to 48)", alias="cardRadius")
     card_shadow: Optional[StrictStr] = Field(default=None, description="Card shadow", alias="cardShadow")
-    card_blur: Optional[Annotated[int, Field(le=40, strict=True, ge=0)]] = Field(default=None, description="Card glass blur (px)", alias="cardBlur")
-    divider_color: Optional[StrictStr] = Field(default=None, description="Divider colour", alias="dividerColor")
-    divider_width: Optional[Annotated[int, Field(le=8, strict=True, ge=0)]] = Field(default=None, description="Divider width (px)", alias="dividerWidth")
+    card_blur: Optional[Annotated[int, Field(le=40, strict=True, ge=0)]] = Field(default=None, description="Card glass blur (px, 0 to 40)", alias="cardBlur")
+    outline_color: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Outline base colour (cards, tiles, chips; default the text colour)", alias="outlineColor")
+    outline_strength: Optional[StrictStr] = Field(default=None, description="Outline strength (% of built-in; keeps weak/normal/hover steps)", alias="outlineStrength")
+    tint_bg: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Tint base colour (tiles, rows, placeholders; default the text colour)", alias="tintBg")
+    tint_strength: Optional[StrictStr] = Field(default=None, description="Tint strength (% of built-in; keeps the steps)", alias="tintStrength")
+    float_shadow: Optional[StrictStr] = Field(default=None, description="Floating element shadow (buttons, popovers)", alias="floatShadow")
+    shadow_color: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Shadow colour (every shadow preset)", alias="shadowColor")
+    shadow_strength: Optional[Annotated[int, Field(le=200, strict=True, ge=0)]] = Field(default=None, description="Shadow strength (%, 0 to 200)", alias="shadowStrength")
+    scrim_bg: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Scrim on media (labels, overlays)", alias="scrimBg")
+    scrim_text: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Text on scrim", alias="scrimText")
+    media_bg: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Media letterbox background", alias="mediaBg")
+    divider_color: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Divider colour", alias="dividerColor")
+    divider_width: Optional[Annotated[int, Field(le=8, strict=True, ge=0)]] = Field(default=None, description="Divider width (px, 0 to 8)", alias="dividerWidth")
     divider_style: Optional[StrictStr] = Field(default=None, description="Divider style", alias="dividerStyle")
-    chip_bg: Optional[StrictStr] = Field(default=None, description="Badge/chip background", alias="chipBg")
-    chip_text: Optional[StrictStr] = Field(default=None, description="Badge/chip text", alias="chipText")
-    chip_active_bg: Optional[StrictStr] = Field(default=None, description="Selected chip background", alias="chipActiveBg")
-    chip_active_text: Optional[StrictStr] = Field(default=None, description="Selected chip text", alias="chipActiveText")
-    chip_radius: Optional[Annotated[int, Field(le=40, strict=True, ge=0)]] = Field(default=None, description="Chip radius (px)", alias="chipRadius")
-    tooltip_bg: Optional[StrictStr] = Field(default=None, description="Tooltip background", alias="tooltipBg")
-    tooltip_text: Optional[StrictStr] = Field(default=None, description="Tooltip text", alias="tooltipText")
-    tooltip_radius: Optional[Annotated[int, Field(le=24, strict=True, ge=0)]] = Field(default=None, description="Tooltip radius (px)", alias="tooltipRadius")
-    overlay: Optional[StrictStr] = Field(default=None, description="Modal overlay")
-    overlay_blur: Optional[Annotated[int, Field(le=40, strict=True, ge=0)]] = Field(default=None, description="Modal overlay blur (px)", alias="overlayBlur")
-    modal_bg: Optional[StrictStr] = Field(default=None, description="Modal background", alias="modalBg")
-    modal_radius: Optional[Annotated[int, Field(le=48, strict=True, ge=0)]] = Field(default=None, description="Modal radius (px)", alias="modalRadius")
+    chip_bg: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Badge/chip background", alias="chipBg")
+    chip_text: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Badge/chip text", alias="chipText")
+    chip_active_bg: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Selected chip background", alias="chipActiveBg")
+    chip_active_text: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Selected chip text", alias="chipActiveText")
+    chip_radius: Optional[Annotated[int, Field(le=40, strict=True, ge=0)]] = Field(default=None, description="Chip radius (px, 0 to 40)", alias="chipRadius")
+    tooltip_bg: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Tooltip background", alias="tooltipBg")
+    tooltip_text: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Tooltip text", alias="tooltipText")
+    tooltip_radius: Optional[Annotated[int, Field(le=24, strict=True, ge=0)]] = Field(default=None, description="Tooltip radius (px, 0 to 24)", alias="tooltipRadius")
+    overlay: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Modal overlay")
+    overlay_blur: Optional[Annotated[int, Field(le=40, strict=True, ge=0)]] = Field(default=None, description="Modal overlay blur (px, 0 to 40)", alias="overlayBlur")
+    lightbox_bg: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Full-screen image backdrop (unset = modal overlay)", alias="lightboxBg")
+    lightbox_blur: Optional[Annotated[int, Field(le=24, strict=True, ge=0)]] = Field(default=None, description="Full-screen image backdrop blur (px, 0 to 24)", alias="lightboxBlur")
+    modal_bg: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Modal background", alias="modalBg")
+    modal_text: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Modal text", alias="modalText")
+    modal_radius: Optional[Annotated[int, Field(le=48, strict=True, ge=0)]] = Field(default=None, description="Modal radius (px, 0 to 48)", alias="modalRadius")
     modal_animation: Optional[StrictStr] = Field(default=None, description="Modal entrance", alias="modalAnimation")
-    toast_bg: Optional[StrictStr] = Field(default=None, description="Toast background", alias="toastBg")
-    toast_text: Optional[StrictStr] = Field(default=None, description="Toast text", alias="toastText")
-    toast_radius: Optional[Annotated[int, Field(le=32, strict=True, ge=0)]] = Field(default=None, description="Toast radius (px)", alias="toastRadius")
-    skeleton_base: Optional[StrictStr] = Field(default=None, description="Loading shimmer base", alias="skeletonBase")
-    skeleton_shine: Optional[StrictStr] = Field(default=None, description="Loading shimmer shine", alias="skeletonShine")
-    skeleton_radius: Optional[Annotated[int, Field(le=32, strict=True, ge=0)]] = Field(default=None, description="Loading shimmer radius (px)", alias="skeletonRadius")
+    modal_ms: Optional[Annotated[int, Field(le=800, strict=True, ge=0)]] = Field(default=None, description="Modal entrance duration (ms, 0 to 800)", alias="modalMs")
+    toast_bg: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Toast background", alias="toastBg")
+    toast_text: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Toast text", alias="toastText")
+    toast_radius: Optional[Annotated[int, Field(le=32, strict=True, ge=0)]] = Field(default=None, description="Toast radius (px, 0 to 32)", alias="toastRadius")
+    toast_position: Optional[StrictStr] = Field(default=None, description="Toast position", alias="toastPosition")
+    toast_offset: Optional[Annotated[int, Field(le=96, strict=True, ge=0)]] = Field(default=None, description="Toast distance from the screen edge (px, 0 to 96)", alias="toastOffset")
+    toast_duration_ms: Optional[Annotated[int, Field(le=15000, strict=True, ge=1000)]] = Field(default=None, description="Toast shows for (ms, 1000 to 15000)", alias="toastDurationMs")
+    toast_error_bg: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Error toast background (unset = the error colour)", alias="toastErrorBg")
+    toast_error_text: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Error toast text", alias="toastErrorText")
+    skeleton_base: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Loading shimmer base", alias="skeletonBase")
+    skeleton_shine: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Loading shimmer shine", alias="skeletonShine")
+    skeleton_radius: Optional[Annotated[int, Field(le=32, strict=True, ge=0)]] = Field(default=None, description="Loading shimmer radius (px, 0 to 32)", alias="skeletonRadius")
+    skeleton_style: Optional[StrictStr] = Field(default=None, description="Loading placeholder animation", alias="skeletonStyle")
+    skeleton_ms: Optional[Annotated[int, Field(le=4000, strict=True, ge=600)]] = Field(default=None, description="Loading placeholder cycle (ms, 600 to 4000)", alias="skeletonMs")
+    card_hover: Optional[StrictStr] = Field(default=None, description="Card hover", alias="cardHover")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["cardBg", "cardBorder", "cardBorderWidth", "cardRadius", "cardShadow", "cardBlur", "dividerColor", "dividerWidth", "dividerStyle", "chipBg", "chipText", "chipActiveBg", "chipActiveText", "chipRadius", "tooltipBg", "tooltipText", "tooltipRadius", "overlay", "overlayBlur", "modalBg", "modalRadius", "modalAnimation", "toastBg", "toastText", "toastRadius", "skeletonBase", "skeletonShine", "skeletonRadius"]
+    __properties: ClassVar[List[str]] = ["corners", "roundness", "cardBg", "cardBorder", "cardBorderWidth", "cardRadius", "cardShadow", "cardBlur", "outlineColor", "outlineStrength", "tintBg", "tintStrength", "floatShadow", "shadowColor", "shadowStrength", "scrimBg", "scrimText", "mediaBg", "dividerColor", "dividerWidth", "dividerStyle", "chipBg", "chipText", "chipActiveBg", "chipActiveText", "chipRadius", "tooltipBg", "tooltipText", "tooltipRadius", "overlay", "overlayBlur", "lightboxBg", "lightboxBlur", "modalBg", "modalText", "modalRadius", "modalAnimation", "modalMs", "toastBg", "toastText", "toastRadius", "toastPosition", "toastOffset", "toastDurationMs", "toastErrorBg", "toastErrorText", "skeletonBase", "skeletonShine", "skeletonRadius", "skeletonStyle", "skeletonMs", "cardHover"]
+
+    @field_validator('corners')
+    def corners_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['match-buttons', 'custom']):
+            raise ValueError("must be one of enum values ('match-buttons', 'custom')")
+        return value
+
+    @field_validator('card_bg')
+    def card_bg_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('card_border')
+    def card_border_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
 
     @field_validator('card_shadow')
     def card_shadow_validate_enum(cls, value):
@@ -66,6 +120,106 @@ class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces(BaseModel):
 
         if value not in set(['none', 'sm', 'md', 'lg', 'hard', 'glow']):
             raise ValueError("must be one of enum values ('none', 'sm', 'md', 'lg', 'hard', 'glow')")
+        return value
+
+    @field_validator('outline_color')
+    def outline_color_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('outline_strength')
+    def outline_strength_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['0', '25', '50', '75', '100', '125', '150', '200', '300']):
+            raise ValueError("must be one of enum values ('0', '25', '50', '75', '100', '125', '150', '200', '300')")
+        return value
+
+    @field_validator('tint_bg')
+    def tint_bg_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('tint_strength')
+    def tint_strength_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['0', '25', '50', '75', '100', '125', '150', '200', '300']):
+            raise ValueError("must be one of enum values ('0', '25', '50', '75', '100', '125', '150', '200', '300')")
+        return value
+
+    @field_validator('float_shadow')
+    def float_shadow_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['none', 'sm', 'md', 'lg', 'hard', 'glow']):
+            raise ValueError("must be one of enum values ('none', 'sm', 'md', 'lg', 'hard', 'glow')")
+        return value
+
+    @field_validator('shadow_color')
+    def shadow_color_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('scrim_bg')
+    def scrim_bg_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('scrim_text')
+    def scrim_text_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('media_bg')
+    def media_bg_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('divider_color')
+    def divider_color_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
         return value
 
     @field_validator('divider_style')
@@ -78,6 +232,106 @@ class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces(BaseModel):
             raise ValueError("must be one of enum values ('solid', 'dashed', 'dotted')")
         return value
 
+    @field_validator('chip_bg')
+    def chip_bg_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('chip_text')
+    def chip_text_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('chip_active_bg')
+    def chip_active_bg_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('chip_active_text')
+    def chip_active_text_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('tooltip_bg')
+    def tooltip_bg_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('tooltip_text')
+    def tooltip_text_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('overlay')
+    def overlay_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('lightbox_bg')
+    def lightbox_bg_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('modal_bg')
+    def modal_bg_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('modal_text')
+    def modal_text_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
     @field_validator('modal_animation')
     def modal_animation_validate_enum(cls, value):
         """Validates the enum"""
@@ -86,6 +340,96 @@ class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces(BaseModel):
 
         if value not in set(['up', 'fade', 'zoom', 'none']):
             raise ValueError("must be one of enum values ('up', 'fade', 'zoom', 'none')")
+        return value
+
+    @field_validator('toast_bg')
+    def toast_bg_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('toast_text')
+    def toast_text_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('toast_position')
+    def toast_position_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['bottom', 'top', 'bottom-left', 'bottom-right', 'top-right']):
+            raise ValueError("must be one of enum values ('bottom', 'top', 'bottom-left', 'bottom-right', 'top-right')")
+        return value
+
+    @field_validator('toast_error_bg')
+    def toast_error_bg_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('toast_error_text')
+    def toast_error_text_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('skeleton_base')
+    def skeleton_base_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('skeleton_shine')
+    def skeleton_shine_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('skeleton_style')
+    def skeleton_style_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['shimmer', 'pulse', 'static']):
+            raise ValueError("must be one of enum values ('shimmer', 'pulse', 'static')")
+        return value
+
+    @field_validator('card_hover')
+    def card_hover_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['ring', 'lift', 'shadow', 'none']):
+            raise ValueError("must be one of enum values ('ring', 'lift', 'shadow', 'none')")
         return value
 
     model_config = ConfigDict(
@@ -146,12 +490,24 @@ class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "corners": obj.get("corners"),
+            "roundness": obj.get("roundness"),
             "cardBg": obj.get("cardBg"),
             "cardBorder": obj.get("cardBorder"),
             "cardBorderWidth": obj.get("cardBorderWidth"),
             "cardRadius": obj.get("cardRadius"),
             "cardShadow": obj.get("cardShadow"),
             "cardBlur": obj.get("cardBlur"),
+            "outlineColor": obj.get("outlineColor"),
+            "outlineStrength": obj.get("outlineStrength"),
+            "tintBg": obj.get("tintBg"),
+            "tintStrength": obj.get("tintStrength"),
+            "floatShadow": obj.get("floatShadow"),
+            "shadowColor": obj.get("shadowColor"),
+            "shadowStrength": obj.get("shadowStrength"),
+            "scrimBg": obj.get("scrimBg"),
+            "scrimText": obj.get("scrimText"),
+            "mediaBg": obj.get("mediaBg"),
             "dividerColor": obj.get("dividerColor"),
             "dividerWidth": obj.get("dividerWidth"),
             "dividerStyle": obj.get("dividerStyle"),
@@ -165,15 +521,27 @@ class PagesThemeRequestThemeResponsiveMobileComponentsSurfaces(BaseModel):
             "tooltipRadius": obj.get("tooltipRadius"),
             "overlay": obj.get("overlay"),
             "overlayBlur": obj.get("overlayBlur"),
+            "lightboxBg": obj.get("lightboxBg"),
+            "lightboxBlur": obj.get("lightboxBlur"),
             "modalBg": obj.get("modalBg"),
+            "modalText": obj.get("modalText"),
             "modalRadius": obj.get("modalRadius"),
             "modalAnimation": obj.get("modalAnimation"),
+            "modalMs": obj.get("modalMs"),
             "toastBg": obj.get("toastBg"),
             "toastText": obj.get("toastText"),
             "toastRadius": obj.get("toastRadius"),
+            "toastPosition": obj.get("toastPosition"),
+            "toastOffset": obj.get("toastOffset"),
+            "toastDurationMs": obj.get("toastDurationMs"),
+            "toastErrorBg": obj.get("toastErrorBg"),
+            "toastErrorText": obj.get("toastErrorText"),
             "skeletonBase": obj.get("skeletonBase"),
             "skeletonShine": obj.get("skeletonShine"),
-            "skeletonRadius": obj.get("skeletonRadius")
+            "skeletonRadius": obj.get("skeletonRadius"),
+            "skeletonStyle": obj.get("skeletonStyle"),
+            "skeletonMs": obj.get("skeletonMs"),
+            "cardHover": obj.get("cardHover")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

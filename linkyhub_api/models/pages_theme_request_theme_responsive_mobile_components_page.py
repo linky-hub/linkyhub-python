@@ -27,23 +27,85 @@ class PagesThemeRequestThemeResponsiveMobileComponentsPage(BaseModel):
     """
     PagesThemeRequestThemeResponsiveMobileComponentsPage
     """ # noqa: E501
-    focus_color: Optional[StrictStr] = Field(default=None, description="Focus ring colour", alias="focusColor")
-    focus_width: Optional[Annotated[int, Field(le=6, strict=True, ge=0)]] = Field(default=None, description="Focus ring width (px)", alias="focusWidth")
-    focus_offset: Optional[Annotated[int, Field(le=8, strict=True, ge=-2)]] = Field(default=None, description="Focus ring offset (px)", alias="focusOffset")
-    selection_bg: Optional[StrictStr] = Field(default=None, description="Selection background", alias="selectionBg")
-    selection_text: Optional[StrictStr] = Field(default=None, description="Selection text", alias="selectionText")
-    caret: Optional[StrictStr] = Field(default=None, description="Caret")
-    scrollbar: Optional[StrictStr] = Field(default=None, description="Scrollbar")
-    scrollbar_width: Optional[Annotated[int, Field(le=20, strict=True, ge=2)]] = Field(default=None, description="Scrollbar width (px)", alias="scrollbarWidth")
-    scrollbar_track: Optional[StrictStr] = Field(default=None, description="Scrollbar track", alias="scrollbarTrack")
-    scrollbar_thumb: Optional[StrictStr] = Field(default=None, description="Scrollbar thumb", alias="scrollbarThumb")
-    scrollbar_radius: Optional[Annotated[int, Field(le=12, strict=True, ge=0)]] = Field(default=None, description="Scrollbar radius (px)", alias="scrollbarRadius")
-    link_color: Optional[StrictStr] = Field(default=None, description="Link colour", alias="linkColor")
-    link_hover_color: Optional[StrictStr] = Field(default=None, description="Link hover colour", alias="linkHoverColor")
+    focus_color: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Focus ring colour", alias="focusColor")
+    focus_width: Optional[Annotated[int, Field(le=6, strict=True, ge=0)]] = Field(default=None, description="Focus ring width (px, 0 to 6)", alias="focusWidth")
+    focus_offset: Optional[Annotated[int, Field(le=8, strict=True, ge=-2)]] = Field(default=None, description="Focus ring offset (px, -2 to 8)", alias="focusOffset")
+    focus_style: Optional[StrictStr] = Field(default=None, description="Focus ring style (app = the built-in indigo)", alias="focusStyle")
+    focus_on_click: Optional[StrictStr] = Field(default=None, description="Show the focus ring on click too (not only keyboard)", alias="focusOnClick")
+    selection_bg: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Selection background", alias="selectionBg")
+    selection_text: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Selection text", alias="selectionText")
+    caret: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Caret")
+    scrollbar: Optional[StrictStr] = Field(default=None, description="Page scrollbar")
+    scrollbar_width: Optional[Annotated[int, Field(le=20, strict=True, ge=2)]] = Field(default=None, description="Page scrollbar width (px, 2 to 20)", alias="scrollbarWidth")
+    scrollbar_track: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Page scrollbar track", alias="scrollbarTrack")
+    scrollbar_thumb: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Page scrollbar thumb", alias="scrollbarThumb")
+    scrollbar_radius: Optional[Annotated[int, Field(le=12, strict=True, ge=0)]] = Field(default=None, description="Page scrollbar radius (px, 0 to 12)", alias="scrollbarRadius")
+    link_color: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Link colour", alias="linkColor")
+    link_hover_color: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Link hover colour", alias="linkHoverColor")
     link_underline: Optional[StrictStr] = Field(default=None, description="Link underline", alias="linkUnderline")
     cursor: Optional[StrictStr] = Field(default=None, description="Cursor")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["focusColor", "focusWidth", "focusOffset", "selectionBg", "selectionText", "caret", "scrollbar", "scrollbarWidth", "scrollbarTrack", "scrollbarThumb", "scrollbarRadius", "linkColor", "linkHoverColor", "linkUnderline", "cursor"]
+    __properties: ClassVar[List[str]] = ["focusColor", "focusWidth", "focusOffset", "focusStyle", "focusOnClick", "selectionBg", "selectionText", "caret", "scrollbar", "scrollbarWidth", "scrollbarTrack", "scrollbarThumb", "scrollbarRadius", "linkColor", "linkHoverColor", "linkUnderline", "cursor"]
+
+    @field_validator('focus_color')
+    def focus_color_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('focus_style')
+    def focus_style_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['app', 'accent', 'ring', 'glow']):
+            raise ValueError("must be one of enum values ('app', 'accent', 'ring', 'glow')")
+        return value
+
+    @field_validator('focus_on_click')
+    def focus_on_click_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['off', 'on']):
+            raise ValueError("must be one of enum values ('off', 'on')")
+        return value
+
+    @field_validator('selection_bg')
+    def selection_bg_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('selection_text')
+    def selection_text_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('caret')
+    def caret_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
 
     @field_validator('scrollbar')
     def scrollbar_validate_enum(cls, value):
@@ -53,6 +115,46 @@ class PagesThemeRequestThemeResponsiveMobileComponentsPage(BaseModel):
 
         if value not in set(['auto', 'thin', 'hidden']):
             raise ValueError("must be one of enum values ('auto', 'thin', 'hidden')")
+        return value
+
+    @field_validator('scrollbar_track')
+    def scrollbar_track_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('scrollbar_thumb')
+    def scrollbar_thumb_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('link_color')
+    def link_color_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('link_hover_color')
+    def link_hover_color_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
         return value
 
     @field_validator('link_underline')
@@ -136,6 +238,8 @@ class PagesThemeRequestThemeResponsiveMobileComponentsPage(BaseModel):
             "focusColor": obj.get("focusColor"),
             "focusWidth": obj.get("focusWidth"),
             "focusOffset": obj.get("focusOffset"),
+            "focusStyle": obj.get("focusStyle"),
+            "focusOnClick": obj.get("focusOnClick"),
             "selectionBg": obj.get("selectionBg"),
             "selectionText": obj.get("selectionText"),
             "caret": obj.get("caret"),

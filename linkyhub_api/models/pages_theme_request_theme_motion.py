@@ -18,8 +18,15 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
-from typing import Any, ClassVar, Dict, List, Optional
+from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from linkyhub_api.models.pages_theme_request_theme_motion_cursor_style import PagesThemeRequestThemeMotionCursorStyle
+from linkyhub_api.models.pages_theme_request_theme_motion_effects_defaults import PagesThemeRequestThemeMotionEffectsDefaults
+from linkyhub_api.models.pages_theme_request_theme_motion_intro_style import PagesThemeRequestThemeMotionIntroStyle
+from linkyhub_api.models.pages_theme_request_theme_motion_progress import PagesThemeRequestThemeMotionProgress
+from linkyhub_api.models.pages_theme_request_theme_motion_reveal import PagesThemeRequestThemeMotionReveal
+from linkyhub_api.models.pages_theme_request_theme_motion_scheme import PagesThemeRequestThemeMotionScheme
+from linkyhub_api.models.pages_theme_request_theme_motion_trail import PagesThemeRequestThemeMotionTrail
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -28,20 +35,30 @@ class PagesThemeRequestThemeMotion(BaseModel):
     PagesThemeRequestThemeMotion
     """ # noqa: E501
     level: Optional[StrictStr] = Field(default=None, description="none turns every effect off; visitors who prefer reduced motion always get none.")
-    reveal: Optional[StrictBool] = Field(default=None, description="Blocks fade in as they scroll into view.")
+    reveal: Optional[PagesThemeRequestThemeMotionReveal] = None
     progress_bar: Optional[StrictBool] = Field(default=None, description="A thin bar at the top that fills as the visitor scrolls.", alias="progressBar")
+    progress: Optional[PagesThemeRequestThemeMotionProgress] = None
     intro: Optional[StrictStr] = Field(default=None, description="A skippable opening: the avatar (logo) or the display name, once per visit.")
     intro_skip: Optional[StrictStr] = Field(default=None, description="The skip control: a themed pill button, a plain text link, or none (tapping anywhere or any key still skips).", alias="introSkip")
     intro_skip_label: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=24)]] = Field(default=None, alias="introSkipLabel")
     intro_skip_position: Optional[StrictStr] = Field(default=None, alias="introSkipPosition")
     intro_duration_ms: Optional[Annotated[int, Field(le=6000, strict=True, ge=800)]] = Field(default=None, description="How long the intro shows before fading out.", alias="introDurationMs")
     intro_repeat: Optional[StrictStr] = Field(default=None, description="session: once per visit; always: on every page load.", alias="introRepeat")
+    intro_style: Optional[PagesThemeRequestThemeMotionIntroStyle] = Field(default=None, alias="introStyle")
     cursor: Optional[StrictStr] = Field(default=None, description="Desktop only; the system cursor stays usable.")
     cursor_emoji: Optional[Annotated[str, Field(strict=True, max_length=16)]] = Field(default=None, alias="cursorEmoji")
+    cursor_style: Optional[PagesThemeRequestThemeMotionCursorStyle] = Field(default=None, alias="cursorStyle")
     cursor_trail: Optional[StrictBool] = Field(default=None, description="Fading dots behind the pointer; full level only.", alias="cursorTrail")
-    color_scheme_toggle: Optional[StrictBool] = Field(default=None, description="Shows a light/dark switch that sets data-lh-scheme on the page.", alias="colorSchemeToggle")
+    trail: Optional[PagesThemeRequestThemeMotionTrail] = None
+    effects: Optional[StrictBool] = Field(default=None, description="Global switch for effects (page defaults and every block style.effects); false turns them all off.")
+    effects_preset: Optional[StrictStr] = Field(default=None, description="A ready-made set of effects for the whole page (avatar, name, buttons, cards…). A block's own style.effects for a target wins there.", alias="effectsPreset")
+    effects_defaults: Optional[PagesThemeRequestThemeMotionEffectsDefaults] = Field(default=None, alias="effectsDefaults")
+    effects_intensity: Optional[Union[Annotated[float, Field(le=2, strict=True, ge=0)], Annotated[int, Field(le=2, strict=True, ge=0)]]] = Field(default=None, description="Multiplies every effect's intensity; 0 turns them off.", alias="effectsIntensity")
+    effects_speed: Optional[Union[Annotated[float, Field(le=3, strict=True, ge=0.25)], Annotated[int, Field(le=3, strict=True, ge=1)]]] = Field(default=None, description="Speeds every effect up (2 = twice as fast) or down (0.5 = half speed).", alias="effectsSpeed")
+    color_scheme_toggle: Optional[StrictBool] = Field(default=None, description="Legacy: same as scheme.toggle.enabled.", alias="colorSchemeToggle")
+    scheme: Optional[PagesThemeRequestThemeMotionScheme] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["level", "reveal", "progressBar", "intro", "introSkip", "introSkipLabel", "introSkipPosition", "introDurationMs", "introRepeat", "cursor", "cursorEmoji", "cursorTrail", "colorSchemeToggle"]
+    __properties: ClassVar[List[str]] = ["level", "reveal", "progressBar", "progress", "intro", "introSkip", "introSkipLabel", "introSkipPosition", "introDurationMs", "introRepeat", "introStyle", "cursor", "cursorEmoji", "cursorStyle", "cursorTrail", "trail", "effects", "effectsPreset", "effectsDefaults", "effectsIntensity", "effectsSpeed", "colorSchemeToggle", "scheme"]
 
     @field_validator('level')
     def level_validate_enum(cls, value):
@@ -103,6 +120,16 @@ class PagesThemeRequestThemeMotion(BaseModel):
             raise ValueError("must be one of enum values ('default', 'dot', 'ring', 'glow', 'emoji')")
         return value
 
+    @field_validator('effects_preset')
+    def effects_preset_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['none', 'playful', 'premium', 'neon', 'calm']):
+            raise ValueError("must be one of enum values ('none', 'playful', 'premium', 'neon', 'calm')")
+        return value
+
     model_config = ConfigDict(
         populate_by_name=True,
         validate_assignment=True,
@@ -144,6 +171,27 @@ class PagesThemeRequestThemeMotion(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of reveal
+        if self.reveal:
+            _dict['reveal'] = self.reveal.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of progress
+        if self.progress:
+            _dict['progress'] = self.progress.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of intro_style
+        if self.intro_style:
+            _dict['introStyle'] = self.intro_style.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of cursor_style
+        if self.cursor_style:
+            _dict['cursorStyle'] = self.cursor_style.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of trail
+        if self.trail:
+            _dict['trail'] = self.trail.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of effects_defaults
+        if self.effects_defaults:
+            _dict['effectsDefaults'] = self.effects_defaults.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of scheme
+        if self.scheme:
+            _dict['scheme'] = self.scheme.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -162,18 +210,28 @@ class PagesThemeRequestThemeMotion(BaseModel):
 
         _obj = cls.model_validate({
             "level": obj.get("level"),
-            "reveal": obj.get("reveal"),
+            "reveal": PagesThemeRequestThemeMotionReveal.from_dict(obj["reveal"]) if obj.get("reveal") is not None else None,
             "progressBar": obj.get("progressBar"),
+            "progress": PagesThemeRequestThemeMotionProgress.from_dict(obj["progress"]) if obj.get("progress") is not None else None,
             "intro": obj.get("intro"),
             "introSkip": obj.get("introSkip"),
             "introSkipLabel": obj.get("introSkipLabel"),
             "introSkipPosition": obj.get("introSkipPosition"),
             "introDurationMs": obj.get("introDurationMs"),
             "introRepeat": obj.get("introRepeat"),
+            "introStyle": PagesThemeRequestThemeMotionIntroStyle.from_dict(obj["introStyle"]) if obj.get("introStyle") is not None else None,
             "cursor": obj.get("cursor"),
             "cursorEmoji": obj.get("cursorEmoji"),
+            "cursorStyle": PagesThemeRequestThemeMotionCursorStyle.from_dict(obj["cursorStyle"]) if obj.get("cursorStyle") is not None else None,
             "cursorTrail": obj.get("cursorTrail"),
-            "colorSchemeToggle": obj.get("colorSchemeToggle")
+            "trail": PagesThemeRequestThemeMotionTrail.from_dict(obj["trail"]) if obj.get("trail") is not None else None,
+            "effects": obj.get("effects"),
+            "effectsPreset": obj.get("effectsPreset"),
+            "effectsDefaults": PagesThemeRequestThemeMotionEffectsDefaults.from_dict(obj["effectsDefaults"]) if obj.get("effectsDefaults") is not None else None,
+            "effectsIntensity": obj.get("effectsIntensity"),
+            "effectsSpeed": obj.get("effectsSpeed"),
+            "colorSchemeToggle": obj.get("colorSchemeToggle"),
+            "scheme": PagesThemeRequestThemeMotionScheme.from_dict(obj["scheme"]) if obj.get("scheme") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

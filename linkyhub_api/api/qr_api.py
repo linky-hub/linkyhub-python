@@ -16,7 +16,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictBool, StrictStr
+from pydantic import Field, StrictBool, StrictStr, field_validator
 from typing import Any, Dict, Optional
 from typing_extensions import Annotated
 
@@ -41,11 +41,14 @@ class QrApi:
     @validate_call
     def qr_get(
         self,
-        foreground: Optional[StrictStr] = None,
-        background: Optional[StrictStr] = None,
+        foreground: Optional[Annotated[str, Field(strict=True, max_length=120)]] = None,
+        background: Optional[Annotated[str, Field(strict=True, max_length=120)]] = None,
         size: Optional[Annotated[int, Field(le=2048, strict=True, ge=128)]] = None,
         logo: Optional[StrictBool] = None,
         margin: Optional[Annotated[int, Field(le=8, strict=True, ge=0)]] = None,
+        track: Optional[StrictBool] = None,
+        utm_medium: Optional[StrictStr] = None,
+        short_link_id: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=64)]] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -72,6 +75,12 @@ class QrApi:
         :type logo: bool
         :param margin:
         :type margin: int
+        :param track:
+        :type track: bool
+        :param utm_medium:
+        :type utm_medium: str
+        :param short_link_id:
+        :type short_link_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -100,6 +109,9 @@ class QrApi:
             size=size,
             logo=logo,
             margin=margin,
+            track=track,
+            utm_medium=utm_medium,
+            short_link_id=short_link_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -123,11 +135,14 @@ class QrApi:
     @validate_call
     def qr_get_with_http_info(
         self,
-        foreground: Optional[StrictStr] = None,
-        background: Optional[StrictStr] = None,
+        foreground: Optional[Annotated[str, Field(strict=True, max_length=120)]] = None,
+        background: Optional[Annotated[str, Field(strict=True, max_length=120)]] = None,
         size: Optional[Annotated[int, Field(le=2048, strict=True, ge=128)]] = None,
         logo: Optional[StrictBool] = None,
         margin: Optional[Annotated[int, Field(le=8, strict=True, ge=0)]] = None,
+        track: Optional[StrictBool] = None,
+        utm_medium: Optional[StrictStr] = None,
+        short_link_id: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=64)]] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -154,6 +169,12 @@ class QrApi:
         :type logo: bool
         :param margin:
         :type margin: int
+        :param track:
+        :type track: bool
+        :param utm_medium:
+        :type utm_medium: str
+        :param short_link_id:
+        :type short_link_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -182,6 +203,9 @@ class QrApi:
             size=size,
             logo=logo,
             margin=margin,
+            track=track,
+            utm_medium=utm_medium,
+            short_link_id=short_link_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -205,11 +229,14 @@ class QrApi:
     @validate_call
     def qr_get_without_preload_content(
         self,
-        foreground: Optional[StrictStr] = None,
-        background: Optional[StrictStr] = None,
+        foreground: Optional[Annotated[str, Field(strict=True, max_length=120)]] = None,
+        background: Optional[Annotated[str, Field(strict=True, max_length=120)]] = None,
         size: Optional[Annotated[int, Field(le=2048, strict=True, ge=128)]] = None,
         logo: Optional[StrictBool] = None,
         margin: Optional[Annotated[int, Field(le=8, strict=True, ge=0)]] = None,
+        track: Optional[StrictBool] = None,
+        utm_medium: Optional[StrictStr] = None,
+        short_link_id: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=64)]] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -236,6 +263,12 @@ class QrApi:
         :type logo: bool
         :param margin:
         :type margin: int
+        :param track:
+        :type track: bool
+        :param utm_medium:
+        :type utm_medium: str
+        :param short_link_id:
+        :type short_link_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -264,6 +297,9 @@ class QrApi:
             size=size,
             logo=logo,
             margin=margin,
+            track=track,
+            utm_medium=utm_medium,
+            short_link_id=short_link_id,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -287,6 +323,9 @@ class QrApi:
         size,
         logo,
         margin,
+        track,
+        utm_medium,
+        short_link_id,
         _request_auth,
         _content_type,
         _headers,
@@ -328,6 +367,18 @@ class QrApi:
         if margin is not None:
             
             _query_params.append(('margin', margin))
+            
+        if track is not None:
+            
+            _query_params.append(('track', track))
+            
+        if utm_medium is not None:
+            
+            _query_params.append(('utmMedium', utm_medium))
+            
+        if short_link_id is not None:
+            
+            _query_params.append(('shortLinkId', short_link_id))
             
         # process the header parameters
         # process the form parameters

@@ -623,7 +623,7 @@ class ProductsApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> object:
-        """Attach a file buyers receive after paying (multipart, part \"file\").
+        """Attach a file buyers receive after paying (multipart, part \"file\"; ≤500 MB).
 
 
         :param product_id: (required)
@@ -697,7 +697,7 @@ class ProductsApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[object]:
-        """Attach a file buyers receive after paying (multipart, part \"file\").
+        """Attach a file buyers receive after paying (multipart, part \"file\"; ≤500 MB).
 
 
         :param product_id: (required)
@@ -771,7 +771,7 @@ class ProductsApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Attach a file buyers receive after paying (multipart, part \"file\").
+        """Attach a file buyers receive after paying (multipart, part \"file\"; ≤500 MB).
 
 
         :param product_id: (required)

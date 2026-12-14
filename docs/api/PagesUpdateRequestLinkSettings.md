@@ -16,6 +16,8 @@ Name | Type | Description | Notes
 **sponsored_domains** | **List[str]** |  | [optional] 
 **follow_domains** | **List[str]** |  | [optional] 
 **nofollow_domains** | **List[str]** |  | [optional] 
+**default_gate** | **str** | Mark every link on the page as sensitive or age-restricted (links can override). | [optional] 
+**attribution_days** | **int** | Credit a sale to the last link clicked within this many days (0 &#x3D; off). | [optional] 
 
 ## Example
 

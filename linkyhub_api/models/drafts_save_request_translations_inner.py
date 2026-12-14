@@ -20,7 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
-from linkyhub_api.models.translations_save_request_profile_overrides import TranslationsSaveRequestProfileOverrides
+from linkyhub_api.models.drafts_save_request_translations_inner_profile_overrides import DraftsSaveRequestTranslationsInnerProfileOverrides
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -29,7 +29,7 @@ class DraftsSaveRequestTranslationsInner(BaseModel):
     DraftsSaveRequestTranslationsInner
     """ # noqa: E501
     locale: Annotated[str, Field(min_length=2, strict=True, max_length=16)]
-    profile_overrides: Optional[TranslationsSaveRequestProfileOverrides] = Field(default=None, alias="profileOverrides")
+    profile_overrides: Optional[DraftsSaveRequestTranslationsInnerProfileOverrides] = Field(default=None, alias="profileOverrides")
     seo_title: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, alias="seoTitle")
     seo_description: Optional[Annotated[str, Field(strict=True, max_length=300)]] = Field(default=None, alias="seoDescription")
     is_published: Optional[StrictBool] = Field(default=None, alias="isPublished")
@@ -108,7 +108,7 @@ class DraftsSaveRequestTranslationsInner(BaseModel):
 
         _obj = cls.model_validate({
             "locale": obj.get("locale"),
-            "profileOverrides": TranslationsSaveRequestProfileOverrides.from_dict(obj["profileOverrides"]) if obj.get("profileOverrides") is not None else None,
+            "profileOverrides": DraftsSaveRequestTranslationsInnerProfileOverrides.from_dict(obj["profileOverrides"]) if obj.get("profileOverrides") is not None else None,
             "seoTitle": obj.get("seoTitle"),
             "seoDescription": obj.get("seoDescription"),
             "isPublished": obj.get("isPublished")

@@ -17,15 +17,29 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
+from linkyhub_api.models.pages_theme_request_theme_responsive_mobile_components_behaviour import PagesThemeRequestThemeResponsiveMobileComponentsBehaviour
 from linkyhub_api.models.pages_theme_request_theme_responsive_mobile_components_buttons import PagesThemeRequestThemeResponsiveMobileComponentsButtons
+from linkyhub_api.models.pages_theme_request_theme_responsive_mobile_components_commerce import PagesThemeRequestThemeResponsiveMobileComponentsCommerce
 from linkyhub_api.models.pages_theme_request_theme_responsive_mobile_components_controls import PagesThemeRequestThemeResponsiveMobileComponentsControls
+from linkyhub_api.models.pages_theme_request_theme_responsive_mobile_components_disclosure import PagesThemeRequestThemeResponsiveMobileComponentsDisclosure
+from linkyhub_api.models.pages_theme_request_theme_responsive_mobile_components_feedback import PagesThemeRequestThemeResponsiveMobileComponentsFeedback
 from linkyhub_api.models.pages_theme_request_theme_responsive_mobile_components_inputs import PagesThemeRequestThemeResponsiveMobileComponentsInputs
+from linkyhub_api.models.pages_theme_request_theme_responsive_mobile_components_jump_nav import PagesThemeRequestThemeResponsiveMobileComponentsJumpNav
+from linkyhub_api.models.pages_theme_request_theme_responsive_mobile_components_labels import PagesThemeRequestThemeResponsiveMobileComponentsLabels
+from linkyhub_api.models.pages_theme_request_theme_responsive_mobile_components_look import PagesThemeRequestThemeResponsiveMobileComponentsLook
+from linkyhub_api.models.pages_theme_request_theme_responsive_mobile_components_media import PagesThemeRequestThemeResponsiveMobileComponentsMedia
+from linkyhub_api.models.pages_theme_request_theme_responsive_mobile_components_motion import PagesThemeRequestThemeResponsiveMobileComponentsMotion
+from linkyhub_api.models.pages_theme_request_theme_responsive_mobile_components_overlay import PagesThemeRequestThemeResponsiveMobileComponentsOverlay
 from linkyhub_api.models.pages_theme_request_theme_responsive_mobile_components_page import PagesThemeRequestThemeResponsiveMobileComponentsPage
+from linkyhub_api.models.pages_theme_request_theme_responsive_mobile_components_page_settings import PagesThemeRequestThemeResponsiveMobileComponentsPageSettings
+from linkyhub_api.models.pages_theme_request_theme_responsive_mobile_components_scrollers import PagesThemeRequestThemeResponsiveMobileComponentsScrollers
+from linkyhub_api.models.pages_theme_request_theme_responsive_mobile_components_sheet import PagesThemeRequestThemeResponsiveMobileComponentsSheet
 from linkyhub_api.models.pages_theme_request_theme_responsive_mobile_components_slider import PagesThemeRequestThemeResponsiveMobileComponentsSlider
 from linkyhub_api.models.pages_theme_request_theme_responsive_mobile_components_spacing import PagesThemeRequestThemeResponsiveMobileComponentsSpacing
 from linkyhub_api.models.pages_theme_request_theme_responsive_mobile_components_surfaces import PagesThemeRequestThemeResponsiveMobileComponentsSurfaces
+from linkyhub_api.models.pages_theme_request_theme_responsive_mobile_components_text import PagesThemeRequestThemeResponsiveMobileComponentsText
 from linkyhub_api.models.pages_theme_request_theme_responsive_mobile_components_widgets import PagesThemeRequestThemeResponsiveMobileComponentsWidgets
 from typing import Optional, Set
 from typing_extensions import Self
@@ -34,16 +48,30 @@ class PagesThemeRequestThemeComponents(BaseModel):
     """
     PagesThemeRequestThemeComponents
     """ # noqa: E501
+    text: Optional[PagesThemeRequestThemeResponsiveMobileComponentsText] = None
     inputs: Optional[PagesThemeRequestThemeResponsiveMobileComponentsInputs] = None
     controls: Optional[PagesThemeRequestThemeResponsiveMobileComponentsControls] = None
     slider: Optional[PagesThemeRequestThemeResponsiveMobileComponentsSlider] = None
     buttons: Optional[PagesThemeRequestThemeResponsiveMobileComponentsButtons] = None
     page: Optional[PagesThemeRequestThemeResponsiveMobileComponentsPage] = None
+    scrollers: Optional[PagesThemeRequestThemeResponsiveMobileComponentsScrollers] = None
     surfaces: Optional[PagesThemeRequestThemeResponsiveMobileComponentsSurfaces] = None
     widgets: Optional[PagesThemeRequestThemeResponsiveMobileComponentsWidgets] = None
+    commerce: Optional[PagesThemeRequestThemeResponsiveMobileComponentsCommerce] = None
+    sheet: Optional[PagesThemeRequestThemeResponsiveMobileComponentsSheet] = None
+    behaviour: Optional[PagesThemeRequestThemeResponsiveMobileComponentsBehaviour] = None
+    overlay: Optional[PagesThemeRequestThemeResponsiveMobileComponentsOverlay] = None
+    disclosure: Optional[PagesThemeRequestThemeResponsiveMobileComponentsDisclosure] = None
+    motion: Optional[PagesThemeRequestThemeResponsiveMobileComponentsMotion] = None
+    feedback: Optional[PagesThemeRequestThemeResponsiveMobileComponentsFeedback] = None
     spacing: Optional[PagesThemeRequestThemeResponsiveMobileComponentsSpacing] = None
+    jump_nav: Optional[PagesThemeRequestThemeResponsiveMobileComponentsJumpNav] = Field(default=None, alias="jumpNav")
+    look: Optional[PagesThemeRequestThemeResponsiveMobileComponentsLook] = None
+    media: Optional[PagesThemeRequestThemeResponsiveMobileComponentsMedia] = None
+    labels: Optional[PagesThemeRequestThemeResponsiveMobileComponentsLabels] = None
+    page_settings: Optional[PagesThemeRequestThemeResponsiveMobileComponentsPageSettings] = Field(default=None, alias="pageSettings")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["inputs", "controls", "slider", "buttons", "page", "surfaces", "widgets", "spacing"]
+    __properties: ClassVar[List[str]] = ["text", "inputs", "controls", "slider", "buttons", "page", "scrollers", "surfaces", "widgets", "commerce", "sheet", "behaviour", "overlay", "disclosure", "motion", "feedback", "spacing", "jumpNav", "look", "media", "labels", "pageSettings"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -86,6 +114,9 @@ class PagesThemeRequestThemeComponents(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of text
+        if self.text:
+            _dict['text'] = self.text.to_dict()
         # override the default output from pydantic by calling `to_dict()` of inputs
         if self.inputs:
             _dict['inputs'] = self.inputs.to_dict()
@@ -101,15 +132,54 @@ class PagesThemeRequestThemeComponents(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of page
         if self.page:
             _dict['page'] = self.page.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of scrollers
+        if self.scrollers:
+            _dict['scrollers'] = self.scrollers.to_dict()
         # override the default output from pydantic by calling `to_dict()` of surfaces
         if self.surfaces:
             _dict['surfaces'] = self.surfaces.to_dict()
         # override the default output from pydantic by calling `to_dict()` of widgets
         if self.widgets:
             _dict['widgets'] = self.widgets.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of commerce
+        if self.commerce:
+            _dict['commerce'] = self.commerce.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of sheet
+        if self.sheet:
+            _dict['sheet'] = self.sheet.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of behaviour
+        if self.behaviour:
+            _dict['behaviour'] = self.behaviour.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of overlay
+        if self.overlay:
+            _dict['overlay'] = self.overlay.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of disclosure
+        if self.disclosure:
+            _dict['disclosure'] = self.disclosure.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of motion
+        if self.motion:
+            _dict['motion'] = self.motion.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of feedback
+        if self.feedback:
+            _dict['feedback'] = self.feedback.to_dict()
         # override the default output from pydantic by calling `to_dict()` of spacing
         if self.spacing:
             _dict['spacing'] = self.spacing.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of jump_nav
+        if self.jump_nav:
+            _dict['jumpNav'] = self.jump_nav.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of look
+        if self.look:
+            _dict['look'] = self.look.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of media
+        if self.media:
+            _dict['media'] = self.media.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of labels
+        if self.labels:
+            _dict['labels'] = self.labels.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of page_settings
+        if self.page_settings:
+            _dict['pageSettings'] = self.page_settings.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -127,14 +197,28 @@ class PagesThemeRequestThemeComponents(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "text": PagesThemeRequestThemeResponsiveMobileComponentsText.from_dict(obj["text"]) if obj.get("text") is not None else None,
             "inputs": PagesThemeRequestThemeResponsiveMobileComponentsInputs.from_dict(obj["inputs"]) if obj.get("inputs") is not None else None,
             "controls": PagesThemeRequestThemeResponsiveMobileComponentsControls.from_dict(obj["controls"]) if obj.get("controls") is not None else None,
             "slider": PagesThemeRequestThemeResponsiveMobileComponentsSlider.from_dict(obj["slider"]) if obj.get("slider") is not None else None,
             "buttons": PagesThemeRequestThemeResponsiveMobileComponentsButtons.from_dict(obj["buttons"]) if obj.get("buttons") is not None else None,
             "page": PagesThemeRequestThemeResponsiveMobileComponentsPage.from_dict(obj["page"]) if obj.get("page") is not None else None,
+            "scrollers": PagesThemeRequestThemeResponsiveMobileComponentsScrollers.from_dict(obj["scrollers"]) if obj.get("scrollers") is not None else None,
             "surfaces": PagesThemeRequestThemeResponsiveMobileComponentsSurfaces.from_dict(obj["surfaces"]) if obj.get("surfaces") is not None else None,
             "widgets": PagesThemeRequestThemeResponsiveMobileComponentsWidgets.from_dict(obj["widgets"]) if obj.get("widgets") is not None else None,
-            "spacing": PagesThemeRequestThemeResponsiveMobileComponentsSpacing.from_dict(obj["spacing"]) if obj.get("spacing") is not None else None
+            "commerce": PagesThemeRequestThemeResponsiveMobileComponentsCommerce.from_dict(obj["commerce"]) if obj.get("commerce") is not None else None,
+            "sheet": PagesThemeRequestThemeResponsiveMobileComponentsSheet.from_dict(obj["sheet"]) if obj.get("sheet") is not None else None,
+            "behaviour": PagesThemeRequestThemeResponsiveMobileComponentsBehaviour.from_dict(obj["behaviour"]) if obj.get("behaviour") is not None else None,
+            "overlay": PagesThemeRequestThemeResponsiveMobileComponentsOverlay.from_dict(obj["overlay"]) if obj.get("overlay") is not None else None,
+            "disclosure": PagesThemeRequestThemeResponsiveMobileComponentsDisclosure.from_dict(obj["disclosure"]) if obj.get("disclosure") is not None else None,
+            "motion": PagesThemeRequestThemeResponsiveMobileComponentsMotion.from_dict(obj["motion"]) if obj.get("motion") is not None else None,
+            "feedback": PagesThemeRequestThemeResponsiveMobileComponentsFeedback.from_dict(obj["feedback"]) if obj.get("feedback") is not None else None,
+            "spacing": PagesThemeRequestThemeResponsiveMobileComponentsSpacing.from_dict(obj["spacing"]) if obj.get("spacing") is not None else None,
+            "jumpNav": PagesThemeRequestThemeResponsiveMobileComponentsJumpNav.from_dict(obj["jumpNav"]) if obj.get("jumpNav") is not None else None,
+            "look": PagesThemeRequestThemeResponsiveMobileComponentsLook.from_dict(obj["look"]) if obj.get("look") is not None else None,
+            "media": PagesThemeRequestThemeResponsiveMobileComponentsMedia.from_dict(obj["media"]) if obj.get("media") is not None else None,
+            "labels": PagesThemeRequestThemeResponsiveMobileComponentsLabels.from_dict(obj["labels"]) if obj.get("labels") is not None else None,
+            "pageSettings": PagesThemeRequestThemeResponsiveMobileComponentsPageSettings.from_dict(obj["pageSettings"]) if obj.get("pageSettings") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

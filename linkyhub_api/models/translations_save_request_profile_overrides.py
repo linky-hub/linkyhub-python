@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from linkyhub_api.models.translations_save_request_profile_overrides_labels import TranslationsSaveRequestProfileOverridesLabels
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -29,8 +30,11 @@ class TranslationsSaveRequestProfileOverrides(BaseModel):
     """ # noqa: E501
     display_name: Optional[Annotated[str, Field(strict=True, max_length=80)]] = Field(default=None, alias="displayName")
     bio: Optional[Annotated[str, Field(strict=True, max_length=500)]] = None
+    labels: Optional[TranslationsSaveRequestProfileOverridesLabels] = None
+    og_image_url: Optional[Annotated[str, Field(strict=True, max_length=2000)]] = Field(default=None, description="This language’s own share image (http(s)). Unset = the page’s.", alias="ogImageUrl")
+    og_image_alt: Optional[Annotated[str, Field(strict=True, max_length=200)]] = Field(default=None, description="This language’s share image alt text.", alias="ogImageAlt")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["displayName", "bio"]
+    __properties: ClassVar[List[str]] = ["displayName", "bio", "labels", "ogImageUrl", "ogImageAlt"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -73,6 +77,9 @@ class TranslationsSaveRequestProfileOverrides(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of labels
+        if self.labels:
+            _dict['labels'] = self.labels.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -91,7 +98,10 @@ class TranslationsSaveRequestProfileOverrides(BaseModel):
 
         _obj = cls.model_validate({
             "displayName": obj.get("displayName"),
-            "bio": obj.get("bio")
+            "bio": obj.get("bio"),
+            "labels": TranslationsSaveRequestProfileOverridesLabels.from_dict(obj["labels"]) if obj.get("labels") is not None else None,
+            "ogImageUrl": obj.get("ogImageUrl"),
+            "ogImageAlt": obj.get("ogImageAlt")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

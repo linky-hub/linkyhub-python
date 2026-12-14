@@ -18,8 +18,10 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from linkyhub_api.models.import_apply_request_links_inner import ImportApplyRequestLinksInner
+from linkyhub_api.models.import_apply_request_socials_inner import ImportApplyRequestSocialsInner
+from linkyhub_api.models.import_apply_request_theme import ImportApplyRequestTheme
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -29,8 +31,13 @@ class ImportApplyRequest(BaseModel):
     """ # noqa: E501
     links: List[ImportApplyRequestLinksInner]
     replace_existing: StrictBool = Field(alias="replaceExisting")
+    include_socials: Optional[StrictBool] = Field(default=None, alias="includeSocials")
+    socials: Optional[List[ImportApplyRequestSocialsInner]] = None
+    include_theme: Optional[StrictBool] = Field(default=None, alias="includeTheme")
+    theme: Optional[ImportApplyRequestTheme] = None
+    hide_imported_links: Optional[StrictBool] = Field(default=None, alias="hideImportedLinks")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["links", "replaceExisting"]
+    __properties: ClassVar[List[str]] = ["links", "replaceExisting", "includeSocials", "socials", "includeTheme", "theme", "hideImportedLinks"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -80,6 +87,16 @@ class ImportApplyRequest(BaseModel):
                 if _item_links:
                     _items.append(_item_links.to_dict())
             _dict['links'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in socials (list)
+        _items = []
+        if self.socials:
+            for _item_socials in self.socials:
+                if _item_socials:
+                    _items.append(_item_socials.to_dict())
+            _dict['socials'] = _items
+        # override the default output from pydantic by calling `to_dict()` of theme
+        if self.theme:
+            _dict['theme'] = self.theme.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -98,7 +115,12 @@ class ImportApplyRequest(BaseModel):
 
         _obj = cls.model_validate({
             "links": [ImportApplyRequestLinksInner.from_dict(_item) for _item in obj["links"]] if obj.get("links") is not None else None,
-            "replaceExisting": obj.get("replaceExisting")
+            "replaceExisting": obj.get("replaceExisting"),
+            "includeSocials": obj.get("includeSocials"),
+            "socials": [ImportApplyRequestSocialsInner.from_dict(_item) for _item in obj["socials"]] if obj.get("socials") is not None else None,
+            "includeTheme": obj.get("includeTheme"),
+            "theme": ImportApplyRequestTheme.from_dict(obj["theme"]) if obj.get("theme") is not None else None,
+            "hideImportedLinks": obj.get("hideImportedLinks")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

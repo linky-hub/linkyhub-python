@@ -27,24 +27,68 @@ class PagesThemeRequestThemeResponsiveMobileComponentsInputs(BaseModel):
     """
     PagesThemeRequestThemeResponsiveMobileComponentsInputs
     """ # noqa: E501
-    bg: Optional[StrictStr] = Field(default=None, description="Background")
-    text: Optional[StrictStr] = Field(default=None, description="Text")
-    placeholder: Optional[StrictStr] = Field(default=None, description="Placeholder")
-    border_color: Optional[StrictStr] = Field(default=None, description="Border colour", alias="borderColor")
-    border_width: Optional[Annotated[int, Field(le=8, strict=True, ge=0)]] = Field(default=None, description="Border width (px)", alias="borderWidth")
+    bg: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Background")
+    text: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Text")
+    placeholder: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Placeholder")
+    border_color: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Border colour", alias="borderColor")
+    border_width: Optional[Annotated[int, Field(le=8, strict=True, ge=0)]] = Field(default=None, description="Border width (px, 0 to 8)", alias="borderWidth")
     border_style: Optional[StrictStr] = Field(default=None, description="Border style", alias="borderStyle")
-    radius: Optional[Annotated[int, Field(le=40, strict=True, ge=0)]] = Field(default=None, description="Radius (px)")
-    padding_y: Optional[Annotated[int, Field(le=32, strict=True, ge=0)]] = Field(default=None, description="Padding (vertical) (px)", alias="paddingY")
-    padding_x: Optional[Annotated[int, Field(le=40, strict=True, ge=0)]] = Field(default=None, description="Padding (horizontal) (px)", alias="paddingX")
-    focus_color: Optional[StrictStr] = Field(default=None, description="Focus ring colour", alias="focusColor")
-    focus_width: Optional[Annotated[int, Field(le=8, strict=True, ge=0)]] = Field(default=None, description="Focus ring width (px)", alias="focusWidth")
-    focus_offset: Optional[Annotated[int, Field(le=8, strict=True, ge=-4)]] = Field(default=None, description="Focus ring offset (px)", alias="focusOffset")
+    radius: Optional[Annotated[int, Field(le=40, strict=True, ge=0)]] = Field(default=None, description="Radius (px, 0 to 40)")
+    padding_y: Optional[Annotated[int, Field(le=32, strict=True, ge=0)]] = Field(default=None, description="Padding (vertical) (px, 0 to 32)", alias="paddingY")
+    padding_x: Optional[Annotated[int, Field(le=40, strict=True, ge=0)]] = Field(default=None, description="Padding (horizontal) (px, 0 to 40)", alias="paddingX")
+    focus_color: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Focus ring colour", alias="focusColor")
+    focus_width: Optional[Annotated[int, Field(le=8, strict=True, ge=0)]] = Field(default=None, description="Focus ring width (px, 0 to 8)", alias="focusWidth")
+    focus_offset: Optional[Annotated[int, Field(le=8, strict=True, ge=-4)]] = Field(default=None, description="Focus ring offset (px, -4 to 8)", alias="focusOffset")
     shadow: Optional[StrictStr] = Field(default=None, description="Shadow")
-    blur: Optional[Annotated[int, Field(le=40, strict=True, ge=0)]] = Field(default=None, description="Glass blur (px)")
-    error_color: Optional[StrictStr] = Field(default=None, description="Error colour", alias="errorColor")
+    blur: Optional[Annotated[int, Field(le=40, strict=True, ge=0)]] = Field(default=None, description="Glass blur (px, 0 to 40)")
+    error_color: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Error colour", alias="errorColor")
     scheme: Optional[StrictStr] = Field(default=None, description="Date/time picker scheme")
+    font_size: Optional[Annotated[int, Field(le=20, strict=True, ge=12)]] = Field(default=None, description="Text size (px, 12 to 20)", alias="fontSize")
+    hover_border_color: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Border colour on hover", alias="hoverBorderColor")
+    label_color: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Label colour", alias="labelColor")
+    label_size: Optional[Annotated[int, Field(le=18, strict=True, ge=10)]] = Field(default=None, description="Label size (px, 10 to 18)", alias="labelSize")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["bg", "text", "placeholder", "borderColor", "borderWidth", "borderStyle", "radius", "paddingY", "paddingX", "focusColor", "focusWidth", "focusOffset", "shadow", "blur", "errorColor", "scheme"]
+    __properties: ClassVar[List[str]] = ["bg", "text", "placeholder", "borderColor", "borderWidth", "borderStyle", "radius", "paddingY", "paddingX", "focusColor", "focusWidth", "focusOffset", "shadow", "blur", "errorColor", "scheme", "fontSize", "hoverBorderColor", "labelColor", "labelSize"]
+
+    @field_validator('bg')
+    def bg_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('text')
+    def text_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('placeholder')
+    def placeholder_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('border_color')
+    def border_color_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
 
     @field_validator('border_style')
     def border_style_validate_enum(cls, value):
@@ -54,6 +98,16 @@ class PagesThemeRequestThemeResponsiveMobileComponentsInputs(BaseModel):
 
         if value not in set(['solid', 'dashed', 'dotted', 'none']):
             raise ValueError("must be one of enum values ('solid', 'dashed', 'dotted', 'none')")
+        return value
+
+    @field_validator('focus_color')
+    def focus_color_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
         return value
 
     @field_validator('shadow')
@@ -66,6 +120,16 @@ class PagesThemeRequestThemeResponsiveMobileComponentsInputs(BaseModel):
             raise ValueError("must be one of enum values ('none', 'sm', 'md', 'lg', 'hard', 'glow')")
         return value
 
+    @field_validator('error_color')
+    def error_color_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
     @field_validator('scheme')
     def scheme_validate_enum(cls, value):
         """Validates the enum"""
@@ -74,6 +138,26 @@ class PagesThemeRequestThemeResponsiveMobileComponentsInputs(BaseModel):
 
         if value not in set(['light', 'dark']):
             raise ValueError("must be one of enum values ('light', 'dark')")
+        return value
+
+    @field_validator('hover_border_color')
+    def hover_border_color_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('label_color')
+    def label_color_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
         return value
 
     model_config = ConfigDict(
@@ -149,7 +233,11 @@ class PagesThemeRequestThemeResponsiveMobileComponentsInputs(BaseModel):
             "shadow": obj.get("shadow"),
             "blur": obj.get("blur"),
             "errorColor": obj.get("errorColor"),
-            "scheme": obj.get("scheme")
+            "scheme": obj.get("scheme"),
+            "fontSize": obj.get("fontSize"),
+            "hoverBorderColor": obj.get("hoverBorderColor"),
+            "labelColor": obj.get("labelColor"),
+            "labelSize": obj.get("labelSize")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():
