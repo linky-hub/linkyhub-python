@@ -30,16 +30,25 @@ class PagesThemeRequestThemeTypography(BaseModel):
     """ # noqa: E501
     heading_font: Optional[Annotated[str, Field(strict=True, max_length=40)]] = Field(default=None, alias="headingFont")
     button_font: Optional[Annotated[str, Field(strict=True, max_length=40)]] = Field(default=None, alias="buttonFont")
-    name_size: Optional[Annotated[int, Field(le=72, strict=True, ge=14)]] = Field(default=None, alias="nameSize")
-    body_size: Optional[Annotated[int, Field(le=22, strict=True, ge=12)]] = Field(default=None, alias="bodySize")
-    button_size: Optional[Annotated[int, Field(le=22, strict=True, ge=12)]] = Field(default=None, alias="buttonSize")
+    name_size: Optional[Annotated[int, Field(le=72, strict=True, ge=14)]] = Field(default=None, description="Number in px, 14 to 72.", alias="nameSize")
+    body_size: Optional[Annotated[int, Field(le=22, strict=True, ge=12)]] = Field(default=None, description="Number in px, 12 to 22.", alias="bodySize")
+    button_size: Optional[Annotated[int, Field(le=22, strict=True, ge=12)]] = Field(default=None, description="Number in px, 12 to 22.", alias="buttonSize")
+    heading_size: Optional[Annotated[int, Field(le=64, strict=True, ge=14)]] = Field(default=None, description="Block titles and section headings (h2, h3). Absent = each one's built-in size.", alias="headingSize")
+    bio_size: Optional[Annotated[int, Field(le=24, strict=True, ge=11)]] = Field(default=None, description="Number in px, 11 to 24.", alias="bioSize")
+    caption_size: Optional[Annotated[int, Field(le=18, strict=True, ge=10)]] = Field(default=None, description="Image and media captions.", alias="captionSize")
     heading_weight: Optional[StrictStr] = Field(default=None, alias="headingWeight")
-    line_height: Optional[Union[Annotated[float, Field(le=2.2, strict=True, ge=1)], Annotated[int, Field(le=2, strict=True, ge=1)]]] = Field(default=None, alias="lineHeight")
-    letter_spacing: Optional[Union[Annotated[float, Field(le=0.3, strict=True, ge=-0.05)], Annotated[int, Field(le=0, strict=True, ge=0)]]] = Field(default=None, alias="letterSpacing")
-    heading_letter_spacing: Optional[Union[Annotated[float, Field(le=0.3, strict=True, ge=-0.05)], Annotated[int, Field(le=0, strict=True, ge=0)]]] = Field(default=None, alias="headingLetterSpacing")
-    custom_fonts: Optional[List[PagesThemeRequestThemeTypographyCustomFontsInner]] = Field(default=None, alias="customFonts")
+    body_weight: Optional[StrictStr] = Field(default=None, alias="bodyWeight")
+    name_weight: Optional[StrictStr] = Field(default=None, alias="nameWeight")
+    button_weight: Optional[StrictStr] = Field(default=None, description="Link buttons.", alias="buttonWeight")
+    name_case: Optional[StrictStr] = Field(default=None, alias="nameCase")
+    heading_case: Optional[StrictStr] = Field(default=None, alias="headingCase")
+    text_wrap: Optional[StrictStr] = Field(default=None, description="balance evens out heading lines; pretty avoids a lone last word in paragraphs. Absent = auto.", alias="textWrap")
+    line_height: Optional[Union[Annotated[float, Field(le=2.2, strict=True, ge=1)], Annotated[int, Field(le=2, strict=True, ge=1)]]] = Field(default=None, description="Number in × the font size (unitless), 1 to 2.2.", alias="lineHeight")
+    letter_spacing: Optional[Union[Annotated[float, Field(le=0.3, strict=True, ge=-0.05)], Annotated[int, Field(le=0, strict=True, ge=0)]]] = Field(default=None, description="Number in em, -0.05 to 0.3.", alias="letterSpacing")
+    heading_letter_spacing: Optional[Union[Annotated[float, Field(le=0.3, strict=True, ge=-0.05)], Annotated[int, Field(le=0, strict=True, ge=0)]]] = Field(default=None, description="Number in em, -0.05 to 0.3.", alias="headingLetterSpacing")
+    custom_fonts: Optional[List[PagesThemeRequestThemeTypographyCustomFontsInner]] = Field(default=None, description="Uploaded fonts; several files may share a family (one per weight/style).", alias="customFonts")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["headingFont", "buttonFont", "nameSize", "bodySize", "buttonSize", "headingWeight", "lineHeight", "letterSpacing", "headingLetterSpacing", "customFonts"]
+    __properties: ClassVar[List[str]] = ["headingFont", "buttonFont", "nameSize", "bodySize", "buttonSize", "headingSize", "bioSize", "captionSize", "headingWeight", "bodyWeight", "nameWeight", "buttonWeight", "nameCase", "headingCase", "textWrap", "lineHeight", "letterSpacing", "headingLetterSpacing", "customFonts"]
 
     @field_validator('heading_weight')
     def heading_weight_validate_enum(cls, value):
@@ -49,6 +58,66 @@ class PagesThemeRequestThemeTypography(BaseModel):
 
         if value not in set(['400', '500', '600', '700', '800', '900']):
             raise ValueError("must be one of enum values ('400', '500', '600', '700', '800', '900')")
+        return value
+
+    @field_validator('body_weight')
+    def body_weight_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['300', '400', '500', '600', '700', '800', '900']):
+            raise ValueError("must be one of enum values ('300', '400', '500', '600', '700', '800', '900')")
+        return value
+
+    @field_validator('name_weight')
+    def name_weight_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['300', '400', '500', '600', '700', '800', '900']):
+            raise ValueError("must be one of enum values ('300', '400', '500', '600', '700', '800', '900')")
+        return value
+
+    @field_validator('button_weight')
+    def button_weight_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['300', '400', '500', '600', '700', '800', '900']):
+            raise ValueError("must be one of enum values ('300', '400', '500', '600', '700', '800', '900')")
+        return value
+
+    @field_validator('name_case')
+    def name_case_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['none', 'uppercase', 'lowercase', 'capitalize']):
+            raise ValueError("must be one of enum values ('none', 'uppercase', 'lowercase', 'capitalize')")
+        return value
+
+    @field_validator('heading_case')
+    def heading_case_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['none', 'uppercase', 'lowercase', 'capitalize']):
+            raise ValueError("must be one of enum values ('none', 'uppercase', 'lowercase', 'capitalize')")
+        return value
+
+    @field_validator('text_wrap')
+    def text_wrap_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['auto', 'balance', 'pretty']):
+            raise ValueError("must be one of enum values ('auto', 'balance', 'pretty')")
         return value
 
     model_config = ConfigDict(
@@ -121,7 +190,16 @@ class PagesThemeRequestThemeTypography(BaseModel):
             "nameSize": obj.get("nameSize"),
             "bodySize": obj.get("bodySize"),
             "buttonSize": obj.get("buttonSize"),
+            "headingSize": obj.get("headingSize"),
+            "bioSize": obj.get("bioSize"),
+            "captionSize": obj.get("captionSize"),
             "headingWeight": obj.get("headingWeight"),
+            "bodyWeight": obj.get("bodyWeight"),
+            "nameWeight": obj.get("nameWeight"),
+            "buttonWeight": obj.get("buttonWeight"),
+            "nameCase": obj.get("nameCase"),
+            "headingCase": obj.get("headingCase"),
+            "textWrap": obj.get("textWrap"),
             "lineHeight": obj.get("lineHeight"),
             "letterSpacing": obj.get("letterSpacing"),
             "headingLetterSpacing": obj.get("headingLetterSpacing"),

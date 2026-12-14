@@ -17,8 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
@@ -29,8 +29,20 @@ class PagesThemeRequestThemeTypographyCustomFontsInner(BaseModel):
     """ # noqa: E501
     family: StrictStr
     url: Annotated[str, Field(strict=True, max_length=2048)]
+    weight: Optional[Annotated[int, Field(le=900, strict=True, ge=100)]] = Field(default=None, description="The weight this file is (100 to 900). Upload several files with the same family for regular, bold… Absent = 400.")
+    style: Optional[StrictStr] = Field(default=None, description="Absent = normal.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["family", "url"]
+    __properties: ClassVar[List[str]] = ["family", "url", "weight", "style"]
+
+    @field_validator('style')
+    def style_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['normal', 'italic']):
+            raise ValueError("must be one of enum values ('normal', 'italic')")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -91,7 +103,9 @@ class PagesThemeRequestThemeTypographyCustomFontsInner(BaseModel):
 
         _obj = cls.model_validate({
             "family": obj.get("family"),
-            "url": obj.get("url")
+            "url": obj.get("url"),
+            "weight": obj.get("weight"),
+            "style": obj.get("style")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

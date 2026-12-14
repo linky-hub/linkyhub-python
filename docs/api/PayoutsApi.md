@@ -95,7 +95,6 @@ Stop taking PayPal payments. Personal API keys only.
 ### Example
 
 * Bearer Authentication (personalKey):
-* OAuth Authentication (atlas):
 
 ```python
 import linkyhub_api
@@ -117,8 +116,6 @@ configuration = linkyhub_api.Configuration(
 configuration = linkyhub_api.Configuration(
     access_token = os.environ["BEARER_TOKEN"]
 )
-
-configuration.access_token = os.environ["ACCESS_TOKEN"]
 
 # Enter a context with an instance of the API client
 with linkyhub_api.ApiClient(configuration) as api_client:
@@ -150,7 +147,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+[personalKey](../README.md#personalKey)
 
 ### HTTP request headers
 
@@ -174,7 +171,6 @@ A PayPal onboarding link to take PayPal payments. Open it in a browser. Personal
 ### Example
 
 * Bearer Authentication (personalKey):
-* OAuth Authentication (atlas):
 
 ```python
 import linkyhub_api
@@ -197,8 +193,6 @@ configuration = linkyhub_api.Configuration(
 configuration = linkyhub_api.Configuration(
     access_token = os.environ["BEARER_TOKEN"]
 )
-
-configuration.access_token = os.environ["ACCESS_TOKEN"]
 
 # Enter a context with an instance of the API client
 with linkyhub_api.ApiClient(configuration) as api_client:
@@ -230,7 +224,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+[personalKey](../README.md#personalKey)
 
 ### HTTP request headers
 
@@ -333,7 +327,6 @@ A one-time sign-in link to the creator’s Stripe Express dashboard. Personal AP
 ### Example
 
 * Bearer Authentication (personalKey):
-* OAuth Authentication (atlas):
 
 ```python
 import linkyhub_api
@@ -356,8 +349,6 @@ configuration = linkyhub_api.Configuration(
 configuration = linkyhub_api.Configuration(
     access_token = os.environ["BEARER_TOKEN"]
 )
-
-configuration.access_token = os.environ["ACCESS_TOKEN"]
 
 # Enter a context with an instance of the API client
 with linkyhub_api.ApiClient(configuration) as api_client:
@@ -389,7 +380,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+[personalKey](../README.md#personalKey)
 
 ### HTTP request headers
 
@@ -413,7 +404,6 @@ A one-time Stripe onboarding link to set up or finish card payouts. Open it in a
 ### Example
 
 * Bearer Authentication (personalKey):
-* OAuth Authentication (atlas):
 
 ```python
 import linkyhub_api
@@ -436,8 +426,6 @@ configuration = linkyhub_api.Configuration(
 configuration = linkyhub_api.Configuration(
     access_token = os.environ["BEARER_TOKEN"]
 )
-
-configuration.access_token = os.environ["ACCESS_TOKEN"]
 
 # Enter a context with an instance of the API client
 with linkyhub_api.ApiClient(configuration) as api_client:
@@ -469,7 +457,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[personalKey](../README.md#personalKey), [atlas](../README.md#atlas)
+[personalKey](../README.md#personalKey)
 
 ### HTTP request headers
 

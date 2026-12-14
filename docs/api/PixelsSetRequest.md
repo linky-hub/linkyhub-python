@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **pixel_id** | **str** |  | 
+**extra** | **Dict[str, str]** | Provider fields (see pixels.list &#x60;fields&#x60;) and &#x60;category&#x60;: analytics | marketing. | [optional] 
 
 ## Example
 

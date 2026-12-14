@@ -7,6 +7,11 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **links** | [**List[ImportApplyRequestLinksInner]**](ImportApplyRequestLinksInner.md) |  | 
 **replace_existing** | **bool** |  | 
+**include_socials** | **bool** |  | [optional] 
+**socials** | [**List[ImportApplyRequestSocialsInner]**](ImportApplyRequestSocialsInner.md) |  | [optional] 
+**include_theme** | **bool** |  | [optional] 
+**theme** | [**ImportApplyRequestTheme**](ImportApplyRequestTheme.md) |  | [optional] 
+**hide_imported_links** | **bool** |  | [optional] 
 
 ## Example
 

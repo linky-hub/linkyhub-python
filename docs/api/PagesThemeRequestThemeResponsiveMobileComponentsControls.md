@@ -9,10 +9,10 @@ Name | Type | Description | Notes
 **mark** | **str** | Check mark / knob | [optional] 
 **border** | **str** | Border | [optional] 
 **bg** | **str** | Unchecked fill | [optional] 
-**size** | **int** | Size (px) | [optional] 
-**checkbox_radius** | **int** | Checkbox radius (px) | [optional] 
+**size** | **int** | Size (px, 12 to 32) | [optional] 
+**checkbox_radius** | **int** | Checkbox radius (px, 0 to 16) | [optional] 
 **check_style** | **str** | Check style | [optional] 
-**switch_radius** | **int** | Switch radius (px) | [optional] 
+**switch_radius** | **int** | Switch radius (px, 0 to 16) | [optional] 
 
 ## Example
 

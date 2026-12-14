@@ -37,8 +37,10 @@ class PagesUpdateRequestLinkSettings(BaseModel):
     sponsored_domains: Optional[List[Annotated[str, Field(strict=True, max_length=253)]]] = Field(default=None, alias="sponsoredDomains")
     follow_domains: Optional[List[Annotated[str, Field(strict=True, max_length=253)]]] = Field(default=None, alias="followDomains")
     nofollow_domains: Optional[List[Annotated[str, Field(strict=True, max_length=253)]]] = Field(default=None, alias="nofollowDomains")
+    default_gate: Optional[StrictStr] = Field(default=None, description="Mark every link on the page as sensitive or age-restricted (links can override).", alias="defaultGate")
+    attribution_days: Optional[Annotated[int, Field(le=90, strict=True, ge=0)]] = Field(default=None, description="Credit a sale to the last link clicked within this many days (0 = off).", alias="attributionDays")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["linkRouting", "utmSource", "utmMedium", "utmCampaign", "utmContent", "defaultFollow", "autoSponsored", "sponsoredDomains", "followDomains", "nofollowDomains"]
+    __properties: ClassVar[List[str]] = ["linkRouting", "utmSource", "utmMedium", "utmCampaign", "utmContent", "defaultFollow", "autoSponsored", "sponsoredDomains", "followDomains", "nofollowDomains", "defaultGate", "attributionDays"]
 
     @field_validator('link_routing')
     def link_routing_validate_enum(cls, value):
@@ -58,6 +60,16 @@ class PagesUpdateRequestLinkSettings(BaseModel):
 
         if value not in set(['nofollow', 'follow']):
             raise ValueError("must be one of enum values ('nofollow', 'follow')")
+        return value
+
+    @field_validator('default_gate')
+    def default_gate_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['none', 'sensitive', 'age']):
+            raise ValueError("must be one of enum values ('none', 'sensitive', 'age')")
         return value
 
     model_config = ConfigDict(
@@ -127,7 +139,9 @@ class PagesUpdateRequestLinkSettings(BaseModel):
             "autoSponsored": obj.get("autoSponsored"),
             "sponsoredDomains": obj.get("sponsoredDomains"),
             "followDomains": obj.get("followDomains"),
-            "nofollowDomains": obj.get("nofollowDomains")
+            "nofollowDomains": obj.get("nofollowDomains"),
+            "defaultGate": obj.get("defaultGate"),
+            "attributionDays": obj.get("attributionDays")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

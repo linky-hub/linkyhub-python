@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **template_id** | **str** | The template id. | 
+**mode** | **str** |  | [optional] 
 
 ## Example
 

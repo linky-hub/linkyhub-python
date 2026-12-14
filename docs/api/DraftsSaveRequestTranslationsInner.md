@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **locale** | **str** |  | 
-**profile_overrides** | [**TranslationsSaveRequestProfileOverrides**](TranslationsSaveRequestProfileOverrides.md) |  | [optional] 
+**profile_overrides** | [**DraftsSaveRequestTranslationsInnerProfileOverrides**](DraftsSaveRequestTranslationsInnerProfileOverrides.md) |  | [optional] 
 **seo_title** | **str** |  | [optional] 
 **seo_description** | **str** |  | [optional] 
 **is_published** | **bool** |  | [optional] 

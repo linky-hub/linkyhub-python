@@ -33,8 +33,9 @@ class IntegrationsSetRequestCredentials(BaseModel):
     publication_id: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, alias="publicationId")
     webhook_url: Optional[Annotated[str, Field(strict=True, max_length=2048)]] = Field(default=None, alias="webhookUrl")
     webhook_secret: Optional[Annotated[str, Field(strict=True, max_length=200)]] = Field(default=None, alias="webhookSecret")
+    tag_api_key: Optional[Annotated[str, Field(strict=True, max_length=200)]] = Field(default=None, alias="tagApiKey")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["apiKey", "listId", "serverPrefix", "publicationId", "webhookUrl", "webhookSecret"]
+    __properties: ClassVar[List[str]] = ["apiKey", "listId", "serverPrefix", "publicationId", "webhookUrl", "webhookSecret", "tagApiKey"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -99,7 +100,8 @@ class IntegrationsSetRequestCredentials(BaseModel):
             "serverPrefix": obj.get("serverPrefix"),
             "publicationId": obj.get("publicationId"),
             "webhookUrl": obj.get("webhookUrl"),
-            "webhookSecret": obj.get("webhookSecret")
+            "webhookSecret": obj.get("webhookSecret"),
+            "tagApiKey": obj.get("tagApiKey")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

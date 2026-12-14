@@ -7,6 +7,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **family** | **str** |  | 
 **url** | **str** |  | 
+**weight** | **int** | The weight this file is (100 to 900). Upload several files with the same family for regular, bold… Absent &#x3D; 400. | [optional] 
+**style** | **str** | Absent &#x3D; normal. | [optional] 
 
 ## Example
 

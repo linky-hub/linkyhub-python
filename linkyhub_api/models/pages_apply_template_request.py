@@ -17,8 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,8 +28,19 @@ class PagesApplyTemplateRequest(BaseModel):
     PagesApplyTemplateRequest
     """ # noqa: E501
     template_id: Annotated[str, Field(min_length=1, strict=True, max_length=64)] = Field(description="The template id.", alias="templateId")
+    mode: Optional[StrictStr] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["templateId"]
+    __properties: ClassVar[List[str]] = ["templateId", "mode"]
+
+    @field_validator('mode')
+    def mode_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['full', 'themeOnly']):
+            raise ValueError("must be one of enum values ('full', 'themeOnly')")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -89,7 +100,8 @@ class PagesApplyTemplateRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "templateId": obj.get("templateId")
+            "templateId": obj.get("templateId"),
+            "mode": obj.get("mode")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

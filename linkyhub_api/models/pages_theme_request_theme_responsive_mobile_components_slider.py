@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
@@ -27,14 +27,44 @@ class PagesThemeRequestThemeResponsiveMobileComponentsSlider(BaseModel):
     """
     PagesThemeRequestThemeResponsiveMobileComponentsSlider
     """ # noqa: E501
-    track: Optional[StrictStr] = Field(default=None, description="Track")
-    fill: Optional[StrictStr] = Field(default=None, description="Fill")
-    thumb: Optional[StrictStr] = Field(default=None, description="Thumb")
-    track_height: Optional[Annotated[int, Field(le=16, strict=True, ge=2)]] = Field(default=None, description="Track height (px)", alias="trackHeight")
-    thumb_size: Optional[Annotated[int, Field(le=32, strict=True, ge=8)]] = Field(default=None, description="Thumb size (px)", alias="thumbSize")
-    thumb_radius: Optional[Annotated[int, Field(le=16, strict=True, ge=0)]] = Field(default=None, description="Thumb radius (px)", alias="thumbRadius")
+    track: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Track")
+    fill: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Fill")
+    thumb: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Thumb")
+    track_height: Optional[Annotated[int, Field(le=16, strict=True, ge=2)]] = Field(default=None, description="Track height (px, 2 to 16)", alias="trackHeight")
+    thumb_size: Optional[Annotated[int, Field(le=32, strict=True, ge=8)]] = Field(default=None, description="Thumb size (px, 8 to 32)", alias="thumbSize")
+    thumb_radius: Optional[Annotated[int, Field(le=16, strict=True, ge=0)]] = Field(default=None, description="Thumb radius (px, 0 to 16)", alias="thumbRadius")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["track", "fill", "thumb", "trackHeight", "thumbSize", "thumbRadius"]
+
+    @field_validator('track')
+    def track_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('fill')
+    def fill_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('thumb')
+    def thumb_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,

@@ -5,7 +5,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**profile_avatar_delete**](ProfileApi.md#profile_avatar_delete) | **DELETE** /me/avatar | Remove the avatar.
-[**profile_avatar_upload**](ProfileApi.md#profile_avatar_upload) | **POST** /me/avatar | Replace the avatar (multipart, part \&quot;file\&quot;).
+[**profile_avatar_upload**](ProfileApi.md#profile_avatar_upload) | **POST** /me/avatar | Replace the avatar (multipart, part \&quot;file\&quot;; ≤8 MB; 10 avatar uploads an hour).
 [**profile_get**](ProfileApi.md#profile_get) | **GET** /me | The creator this token acts for: id, username, display name, avatar and public URL. Never their email.
 [**profile_settings_get**](ProfileApi.md#profile_settings_get) | **GET** /me/settings | Everything on the settings screen except sign-in: profile, social links, timezone, language and plan.
 [**profile_settings_update**](ProfileApi.md#profile_settings_update) | **PATCH** /me/settings | Change the timezone or language. Name, bio and social links are PATCH /me.
@@ -96,7 +96,7 @@ Name | Type | Description  | Notes
 # **profile_avatar_upload**
 > object profile_avatar_upload(file, idempotency_key=idempotency_key)
 
-Replace the avatar (multipart, part \"file\").
+Replace the avatar (multipart, part \"file\"; ≤8 MB; 10 avatar uploads an hour).
 
 ### Example
 
@@ -134,7 +134,7 @@ with linkyhub_api.ApiClient(configuration) as api_client:
     idempotency_key = 'idempotency_key_example' # str | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. (optional)
 
     try:
-        # Replace the avatar (multipart, part \"file\").
+        # Replace the avatar (multipart, part \"file\"; ≤8 MB; 10 avatar uploads an hour).
         api_response = api_instance.profile_avatar_upload(file, idempotency_key=idempotency_key)
         print("The response of ProfileApi->profile_avatar_upload:\n")
         pprint(api_response)

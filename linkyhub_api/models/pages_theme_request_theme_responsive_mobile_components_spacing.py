@@ -27,14 +27,23 @@ class PagesThemeRequestThemeResponsiveMobileComponentsSpacing(BaseModel):
     """
     PagesThemeRequestThemeResponsiveMobileComponentsSpacing
     """ # noqa: E501
-    block_gap: Optional[Annotated[int, Field(le=96, strict=True, ge=0)]] = Field(default=None, description="Gap between blocks (px)", alias="blockGap")
-    section_padding: Optional[Annotated[int, Field(le=128, strict=True, ge=0)]] = Field(default=None, description="Section padding (px)", alias="sectionPadding")
-    card_padding: Optional[Annotated[int, Field(le=64, strict=True, ge=0)]] = Field(default=None, description="Card padding (px)", alias="cardPadding")
-    inner_gap: Optional[Annotated[int, Field(le=48, strict=True, ge=0)]] = Field(default=None, description="Gap inside blocks (px)", alias="innerGap")
-    max_width: Optional[Annotated[int, Field(le=1600, strict=True, ge=320)]] = Field(default=None, description="Content max width (px)", alias="maxWidth")
+    block_gap: Optional[Annotated[int, Field(le=96, strict=True, ge=0)]] = Field(default=None, description="Gap between blocks (px, 0 to 96)", alias="blockGap")
+    section_padding: Optional[Annotated[int, Field(le=128, strict=True, ge=0)]] = Field(default=None, description="Section padding (px, 0 to 128)", alias="sectionPadding")
+    card_padding: Optional[Annotated[int, Field(le=64, strict=True, ge=0)]] = Field(default=None, description="Card padding (px, 0 to 64)", alias="cardPadding")
+    inner_gap: Optional[Annotated[int, Field(le=48, strict=True, ge=0)]] = Field(default=None, description="Gap inside blocks (px, 0 to 48)", alias="innerGap")
+    max_width: Optional[Annotated[int, Field(le=1600, strict=True, ge=320)]] = Field(default=None, description="Content max width (px, 320 to 1600)", alias="maxWidth")
     align: Optional[StrictStr] = Field(default=None, description="Default alignment")
+    page_padding_x: Optional[Annotated[int, Field(le=64, strict=True, ge=0)]] = Field(default=None, description="Page side padding (px, 0 to 64)", alias="pagePaddingX")
+    page_padding_top: Optional[Annotated[int, Field(le=200, strict=True, ge=0)]] = Field(default=None, description="Page top padding (px, 0 to 200)", alias="pagePaddingTop")
+    page_padding_bottom: Optional[Annotated[int, Field(le=200, strict=True, ge=0)]] = Field(default=None, description="Page bottom padding (px, 0 to 200)", alias="pagePaddingBottom")
+    content_align_v: Optional[StrictStr] = Field(default=None, description="Short pages sit", alias="contentAlignV")
+    bottom_zone_gap: Optional[Annotated[int, Field(le=160, strict=True, ge=0)]] = Field(default=None, description="Space above the bottom blocks (px, 0 to 160)", alias="bottomZoneGap")
+    bottom_zone_item_gap: Optional[Annotated[int, Field(le=48, strict=True, ge=0)]] = Field(default=None, description="Gap between the bottom blocks (px, 0 to 48)", alias="bottomZoneItemGap")
+    corner_inset: Optional[Annotated[int, Field(le=48, strict=True, ge=0)]] = Field(default=None, description="Corner blocks: distance from the edge (px, 0 to 48)", alias="cornerInset")
+    corner_gap: Optional[Annotated[int, Field(le=24, strict=True, ge=0)]] = Field(default=None, description="Corner blocks: gap between them (px, 0 to 24)", alias="cornerGap")
+    corner_anchor: Optional[StrictStr] = Field(default=None, description="Corner blocks line up with", alias="cornerAnchor")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["blockGap", "sectionPadding", "cardPadding", "innerGap", "maxWidth", "align"]
+    __properties: ClassVar[List[str]] = ["blockGap", "sectionPadding", "cardPadding", "innerGap", "maxWidth", "align", "pagePaddingX", "pagePaddingTop", "pagePaddingBottom", "contentAlignV", "bottomZoneGap", "bottomZoneItemGap", "cornerInset", "cornerGap", "cornerAnchor"]
 
     @field_validator('align')
     def align_validate_enum(cls, value):
@@ -44,6 +53,26 @@ class PagesThemeRequestThemeResponsiveMobileComponentsSpacing(BaseModel):
 
         if value not in set(['left', 'center', 'right']):
             raise ValueError("must be one of enum values ('left', 'center', 'right')")
+        return value
+
+    @field_validator('content_align_v')
+    def content_align_v_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['top', 'center']):
+            raise ValueError("must be one of enum values ('top', 'center')")
+        return value
+
+    @field_validator('corner_anchor')
+    def corner_anchor_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['viewport', 'column']):
+            raise ValueError("must be one of enum values ('viewport', 'column')")
         return value
 
     model_config = ConfigDict(
@@ -109,7 +138,16 @@ class PagesThemeRequestThemeResponsiveMobileComponentsSpacing(BaseModel):
             "cardPadding": obj.get("cardPadding"),
             "innerGap": obj.get("innerGap"),
             "maxWidth": obj.get("maxWidth"),
-            "align": obj.get("align")
+            "align": obj.get("align"),
+            "pagePaddingX": obj.get("pagePaddingX"),
+            "pagePaddingTop": obj.get("pagePaddingTop"),
+            "pagePaddingBottom": obj.get("pagePaddingBottom"),
+            "contentAlignV": obj.get("contentAlignV"),
+            "bottomZoneGap": obj.get("bottomZoneGap"),
+            "bottomZoneItemGap": obj.get("bottomZoneItemGap"),
+            "cornerInset": obj.get("cornerInset"),
+            "cornerGap": obj.get("cornerGap"),
+            "cornerAnchor": obj.get("cornerAnchor")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

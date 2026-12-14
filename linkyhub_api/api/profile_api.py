@@ -319,7 +319,7 @@ class ProfileApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> object:
-        """Replace the avatar (multipart, part \"file\").
+        """Replace the avatar (multipart, part \"file\"; ≤8 MB; 10 avatar uploads an hour).
 
 
         :param file: (required)
@@ -389,7 +389,7 @@ class ProfileApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[object]:
-        """Replace the avatar (multipart, part \"file\").
+        """Replace the avatar (multipart, part \"file\"; ≤8 MB; 10 avatar uploads an hour).
 
 
         :param file: (required)
@@ -459,7 +459,7 @@ class ProfileApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Replace the avatar (multipart, part \"file\").
+        """Replace the avatar (multipart, part \"file\"; ≤8 MB; 10 avatar uploads an hour).
 
 
         :param file: (required)

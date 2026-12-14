@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **publication_id** | **str** |  | [optional] 
 **webhook_url** | **str** |  | [optional] 
 **webhook_secret** | **str** |  | [optional] 
+**tag_api_key** | **str** |  | [optional] 
 
 ## Example
 

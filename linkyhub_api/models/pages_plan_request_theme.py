@@ -31,11 +31,11 @@ class PagesPlanRequestTheme(BaseModel):
     """
     The whole theme, as GET /theme-schema describes it. Omitted leaves the theme alone; null on a field resets it to the default.
     """ # noqa: E501
-    background_color: StrictStr = Field(alias="backgroundColor")
-    text_color: StrictStr = Field(alias="textColor")
-    button_color: StrictStr = Field(alias="buttonColor")
-    accent_color: StrictStr = Field(alias="accentColor")
-    secondary_color: StrictStr = Field(alias="secondaryColor")
+    background_color: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(description="Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.", alias="backgroundColor")
+    text_color: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(description="Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.", alias="textColor")
+    button_color: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(description="Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.", alias="buttonColor")
+    accent_color: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(description="Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.", alias="accentColor")
+    secondary_color: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(description="Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.", alias="secondaryColor")
     font_family: Annotated[str, Field(strict=True, max_length=40)] = Field(alias="fontFamily")
     font_source: StrictStr = Field(alias="fontSource")
     typography: Optional[PagesThemeRequestThemeTypography] = None
@@ -51,6 +51,56 @@ class PagesPlanRequestTheme(BaseModel):
     components: Optional[PagesThemeRequestThemeComponents] = None
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["backgroundColor", "textColor", "buttonColor", "accentColor", "secondaryColor", "fontFamily", "fontSource", "typography", "layout", "buttonStyle", "buttonRadius", "backgroundType", "backgroundImageUrl", "backgroundVideoUrl", "backgroundConfig", "motion", "responsive", "components"]
+
+    @field_validator('background_color')
+    def background_color_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('text_color')
+    def text_color_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('button_color')
+    def button_color_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('accent_color')
+    def accent_color_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('secondary_color')
+    def secondary_color_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
 
     @field_validator('font_source')
     def font_source_validate_enum(cls, value):
@@ -137,6 +187,31 @@ class PagesPlanRequestTheme(BaseModel):
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
+
+        # set to None if background_color (nullable) is None
+        # and model_fields_set contains the field
+        if self.background_color is None and "background_color" in self.model_fields_set:
+            _dict['backgroundColor'] = None
+
+        # set to None if text_color (nullable) is None
+        # and model_fields_set contains the field
+        if self.text_color is None and "text_color" in self.model_fields_set:
+            _dict['textColor'] = None
+
+        # set to None if button_color (nullable) is None
+        # and model_fields_set contains the field
+        if self.button_color is None and "button_color" in self.model_fields_set:
+            _dict['buttonColor'] = None
+
+        # set to None if accent_color (nullable) is None
+        # and model_fields_set contains the field
+        if self.accent_color is None and "accent_color" in self.model_fields_set:
+            _dict['accentColor'] = None
+
+        # set to None if secondary_color (nullable) is None
+        # and model_fields_set contains the field
+        if self.secondary_color is None and "secondary_color" in self.model_fields_set:
+            _dict['secondaryColor'] = None
 
         # set to None if background_image_url (nullable) is None
         # and model_fields_set contains the field

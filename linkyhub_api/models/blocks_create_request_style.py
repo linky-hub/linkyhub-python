@@ -20,7 +20,16 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from linkyhub_api.models.blocks_create_request_style_animation_options import BlocksCreateRequestStyleAnimationOptions
+from linkyhub_api.models.blocks_create_request_style_effects import BlocksCreateRequestStyleEffects
+from linkyhub_api.models.blocks_create_request_style_font_family import BlocksCreateRequestStyleFontFamily
+from linkyhub_api.models.blocks_create_request_style_item_effects_inner import BlocksCreateRequestStyleItemEffectsInner
+from linkyhub_api.models.blocks_create_request_style_look import BlocksCreateRequestStyleLook
+from linkyhub_api.models.blocks_create_request_style_media_load import BlocksCreateRequestStyleMediaLoad
+from linkyhub_api.models.blocks_create_request_style_order import BlocksCreateRequestStyleOrder
 from linkyhub_api.models.blocks_create_request_style_responsive import BlocksCreateRequestStyleResponsive
+from linkyhub_api.models.blocks_create_request_style_responsive_style import BlocksCreateRequestStyleResponsiveStyle
+from linkyhub_api.models.blocks_create_request_style_surface import BlocksCreateRequestStyleSurface
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -28,29 +37,81 @@ class BlocksCreateRequestStyle(BaseModel):
     """
     Look overrides that work on every block type; see blocks.style.
     """ # noqa: E501
-    text_color: Optional[StrictStr] = Field(default=None, alias="textColor")
-    background_color: Optional[StrictStr] = Field(default=None, description="Fills the block wrapper.", alias="backgroundColor")
-    button_color: Optional[StrictStr] = Field(default=None, description="Overrides the theme button colour inside this block.", alias="buttonColor")
-    accent_color: Optional[StrictStr] = Field(default=None, alias="accentColor")
-    border_color: Optional[StrictStr] = Field(default=None, alias="borderColor")
-    radius: Optional[Annotated[int, Field(le=64, strict=True, ge=0)]] = Field(default=None, description="Corner radius in px, for the wrapper and the buttons in it.")
+    text_color: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.", alias="textColor")
+    background_color: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Fills the block wrapper.", alias="backgroundColor")
+    button_color: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Overrides the theme button colour inside this block.", alias="buttonColor")
+    accent_color: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.", alias="accentColor")
+    border_color: Optional[Annotated[str, Field(strict=True, max_length=120)]] = Field(default=None, description="Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.", alias="borderColor")
+    radius: Optional[Annotated[int, Field(le=64, strict=True, ge=0)]] = Field(default=None, description="Corner radius in px for this block: its wrapper, buttons and every surface in it (cards, tiles, chips, inputs, media). Overrides the theme corners.")
     padding: Optional[Annotated[int, Field(le=64, strict=True, ge=0)]] = Field(default=None, description="Inner padding in px.")
-    font_family: Optional[StrictStr] = Field(default=None, alias="fontFamily")
+    space_above: Optional[Annotated[int, Field(le=160, strict=True, ge=-32)]] = Field(default=None, description="Space above this block in px (-32 to 160); replaces the theme gap between blocks there. Unset = the theme gap.", alias="spaceAbove")
+    space_below: Optional[Annotated[int, Field(le=160, strict=True, ge=-32)]] = Field(default=None, description="Space below this block in px (-32 to 160); replaces the theme gap between blocks there. Unset = the theme gap.", alias="spaceBelow")
+    font_family: Optional[BlocksCreateRequestStyleFontFamily] = Field(default=None, alias="fontFamily")
     align: Optional[StrictStr] = Field(default=None, description="Content alignment; overrides the theme default (components.spacing.align).")
+    look: Optional[BlocksCreateRequestStyleLook] = None
+    media_load: Optional[BlocksCreateRequestStyleMediaLoad] = Field(default=None, alias="mediaLoad")
+    surface: Optional[BlocksCreateRequestStyleSurface] = None
     animation: Optional[StrictStr] = None
+    animation_options: Optional[BlocksCreateRequestStyleAnimationOptions] = Field(default=None, alias="animationOptions")
+    reveal: Optional[StrictStr] = Field(default=None, description="How this block enters with the page's reveal on scroll (theme motion.reveal); none opts it out. Absent = the page's style.")
+    item_stagger: Optional[Annotated[int, Field(le=400, strict=True, ge=0)]] = Field(default=None, description="Items of this block (cards, stats, images…) enter one after another, this many ms apart (0 to 400), when the block appears. Off for reduced motion. Absent/0 = together.", alias="itemStagger")
+    effects: Optional[BlocksCreateRequestStyleEffects] = None
+    item_effects: Optional[List[BlocksCreateRequestStyleItemEffectsInner]] = Field(default=None, description="Effects on one item only (the Nth link, card, image…): [{ item: 2, effects: [{ kind: \"glow\" }] }]. Wins over the item effects above.", alias="itemEffects")
     device: Optional[StrictStr] = Field(default=None, description="Show the block only on this device (CSS, breakpoint 768px). Absent = both.")
     responsive: Optional[BlocksCreateRequestStyleResponsive] = None
+    responsive_style: Optional[BlocksCreateRequestStyleResponsiveStyle] = Field(default=None, alias="responsiveStyle")
+    order: Optional[BlocksCreateRequestStyleOrder] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["textColor", "backgroundColor", "buttonColor", "accentColor", "borderColor", "radius", "padding", "fontFamily", "align", "animation", "device", "responsive"]
+    __properties: ClassVar[List[str]] = ["textColor", "backgroundColor", "buttonColor", "accentColor", "borderColor", "radius", "padding", "spaceAbove", "spaceBelow", "fontFamily", "align", "look", "mediaLoad", "surface", "animation", "animationOptions", "reveal", "itemStagger", "effects", "itemEffects", "device", "responsive", "responsiveStyle", "order"]
 
-    @field_validator('font_family')
-    def font_family_validate_enum(cls, value):
-        """Validates the enum"""
+    @field_validator('text_color')
+    def text_color_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
         if value is None:
             return value
 
-        if value not in set(['System', 'Georgia', 'Times New Roman', 'Courier New', 'Inter', 'Roboto', 'Open Sans', 'Lato', 'Montserrat', 'Poppins', 'Raleway', 'Nunito', 'Space Grotesk', 'DM Sans', 'Work Sans', 'Outfit', 'Manrope', 'Plus Jakarta Sans', 'Sora', 'Figtree', 'Rubik', 'Karla', 'Mulish', 'Urbanist', 'Lexend', 'Barlow', 'IBM Plex Sans', 'Source Sans 3', 'Noto Sans', 'Quicksand', 'Josefin Sans', 'Archivo', 'Red Hat Display', 'Epilogue', 'Albert Sans', 'Onest', 'Instrument Sans', 'Bricolage Grotesque', 'Schibsted Grotesk', 'Playfair Display', 'Merriweather', 'Lora', 'Libre Baskerville', 'Cormorant Garamond', 'EB Garamond', 'Crimson Pro', 'DM Serif Display', 'Fraunces', 'Instrument Serif', 'Source Serif 4', 'Noto Serif', 'Bodoni Moda', 'Young Serif', 'Bebas Neue', 'Oswald', 'Anton', 'Archivo Black', 'Abril Fatface', 'Righteous', 'Unbounded', 'Syne', 'Lobster', 'Bungee', 'Monoton', 'Rubik Mono One', 'Dela Gothic One', 'Pacifico', 'Caveat', 'Dancing Script', 'Satisfy', 'Great Vibes', 'Permanent Marker', 'Shadows Into Light', 'Kalam', 'JetBrains Mono', 'Space Mono', 'IBM Plex Mono', 'Fira Code', 'DM Mono', 'Roboto Mono']):
-            raise ValueError("must be one of enum values ('System', 'Georgia', 'Times New Roman', 'Courier New', 'Inter', 'Roboto', 'Open Sans', 'Lato', 'Montserrat', 'Poppins', 'Raleway', 'Nunito', 'Space Grotesk', 'DM Sans', 'Work Sans', 'Outfit', 'Manrope', 'Plus Jakarta Sans', 'Sora', 'Figtree', 'Rubik', 'Karla', 'Mulish', 'Urbanist', 'Lexend', 'Barlow', 'IBM Plex Sans', 'Source Sans 3', 'Noto Sans', 'Quicksand', 'Josefin Sans', 'Archivo', 'Red Hat Display', 'Epilogue', 'Albert Sans', 'Onest', 'Instrument Sans', 'Bricolage Grotesque', 'Schibsted Grotesk', 'Playfair Display', 'Merriweather', 'Lora', 'Libre Baskerville', 'Cormorant Garamond', 'EB Garamond', 'Crimson Pro', 'DM Serif Display', 'Fraunces', 'Instrument Serif', 'Source Serif 4', 'Noto Serif', 'Bodoni Moda', 'Young Serif', 'Bebas Neue', 'Oswald', 'Anton', 'Archivo Black', 'Abril Fatface', 'Righteous', 'Unbounded', 'Syne', 'Lobster', 'Bungee', 'Monoton', 'Rubik Mono One', 'Dela Gothic One', 'Pacifico', 'Caveat', 'Dancing Script', 'Satisfy', 'Great Vibes', 'Permanent Marker', 'Shadows Into Light', 'Kalam', 'JetBrains Mono', 'Space Mono', 'IBM Plex Mono', 'Fira Code', 'DM Mono', 'Roboto Mono')")
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('background_color')
+    def background_color_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('button_color')
+    def button_color_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('accent_color')
+    def accent_color_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
+        return value
+
+    @field_validator('border_color')
+    def border_color_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not re.match(r"^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$", value):
+            raise ValueError(r"must validate the regular expression /^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]+(?:\([0-9a-zA-Z.%+\-\/,\s]*\))?)$/")
         return value
 
     @field_validator('align')
@@ -71,6 +132,16 @@ class BlocksCreateRequestStyle(BaseModel):
 
         if value not in set(['none', 'in-fade', 'in-up', 'in-zoom', 'pulse', 'wiggle', 'bounce', 'glow']):
             raise ValueError("must be one of enum values ('none', 'in-fade', 'in-up', 'in-zoom', 'pulse', 'wiggle', 'bounce', 'glow')")
+        return value
+
+    @field_validator('reveal')
+    def reveal_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['fade', 'up', 'down', 'left', 'right', 'zoom', 'blur', 'none']):
+            raise ValueError("must be one of enum values ('fade', 'up', 'down', 'left', 'right', 'zoom', 'blur', 'none')")
         return value
 
     @field_validator('device')
@@ -124,13 +195,54 @@ class BlocksCreateRequestStyle(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of font_family
+        if self.font_family:
+            _dict['fontFamily'] = self.font_family.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of look
+        if self.look:
+            _dict['look'] = self.look.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of media_load
+        if self.media_load:
+            _dict['mediaLoad'] = self.media_load.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of surface
+        if self.surface:
+            _dict['surface'] = self.surface.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of animation_options
+        if self.animation_options:
+            _dict['animationOptions'] = self.animation_options.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of effects
+        if self.effects:
+            _dict['effects'] = self.effects.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in item_effects (list)
+        _items = []
+        if self.item_effects:
+            for _item_item_effects in self.item_effects:
+                if _item_item_effects:
+                    _items.append(_item_item_effects.to_dict())
+            _dict['itemEffects'] = _items
         # override the default output from pydantic by calling `to_dict()` of responsive
         if self.responsive:
             _dict['responsive'] = self.responsive.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of responsive_style
+        if self.responsive_style:
+            _dict['responsiveStyle'] = self.responsive_style.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of order
+        if self.order:
+            _dict['order'] = self.order.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
                 _dict[_key] = _value
+
+        # set to None if accent_color (nullable) is None
+        # and model_fields_set contains the field
+        if self.accent_color is None and "accent_color" in self.model_fields_set:
+            _dict['accentColor'] = None
+
+        # set to None if border_color (nullable) is None
+        # and model_fields_set contains the field
+        if self.border_color is None and "border_color" in self.model_fields_set:
+            _dict['borderColor'] = None
 
         return _dict
 
@@ -151,11 +263,23 @@ class BlocksCreateRequestStyle(BaseModel):
             "borderColor": obj.get("borderColor"),
             "radius": obj.get("radius"),
             "padding": obj.get("padding"),
-            "fontFamily": obj.get("fontFamily"),
+            "spaceAbove": obj.get("spaceAbove"),
+            "spaceBelow": obj.get("spaceBelow"),
+            "fontFamily": BlocksCreateRequestStyleFontFamily.from_dict(obj["fontFamily"]) if obj.get("fontFamily") is not None else None,
             "align": obj.get("align"),
+            "look": BlocksCreateRequestStyleLook.from_dict(obj["look"]) if obj.get("look") is not None else None,
+            "mediaLoad": BlocksCreateRequestStyleMediaLoad.from_dict(obj["mediaLoad"]) if obj.get("mediaLoad") is not None else None,
+            "surface": BlocksCreateRequestStyleSurface.from_dict(obj["surface"]) if obj.get("surface") is not None else None,
             "animation": obj.get("animation"),
+            "animationOptions": BlocksCreateRequestStyleAnimationOptions.from_dict(obj["animationOptions"]) if obj.get("animationOptions") is not None else None,
+            "reveal": obj.get("reveal"),
+            "itemStagger": obj.get("itemStagger"),
+            "effects": BlocksCreateRequestStyleEffects.from_dict(obj["effects"]) if obj.get("effects") is not None else None,
+            "itemEffects": [BlocksCreateRequestStyleItemEffectsInner.from_dict(_item) for _item in obj["itemEffects"]] if obj.get("itemEffects") is not None else None,
             "device": obj.get("device"),
-            "responsive": BlocksCreateRequestStyleResponsive.from_dict(obj["responsive"]) if obj.get("responsive") is not None else None
+            "responsive": BlocksCreateRequestStyleResponsive.from_dict(obj["responsive"]) if obj.get("responsive") is not None else None,
+            "responsiveStyle": BlocksCreateRequestStyleResponsiveStyle.from_dict(obj["responsiveStyle"]) if obj.get("responsiveStyle") is not None else None,
+            "order": BlocksCreateRequestStyleOrder.from_dict(obj["order"]) if obj.get("order") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():
